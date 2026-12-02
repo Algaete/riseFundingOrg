@@ -1,0 +1,267 @@
+{
+  "reviewedAt": "2026-12-02",
+  "purpose": "Decisiones editoriales, no resultados de un modelo ni postulaciones enviadas.",
+  "decisions": [
+    {
+      "name": "FONDAVE Valdivia 2027",
+      "decision": "publish",
+      "reason": "Abierto hasta 11-12-2026 14:00, entrega presencial; sólo entidades habilitadas y actividades de Valdivia.",
+      "sources": [
+        "https://munivaldivia.cl/postulacion-fondave/"
+      ]
+    },
+    {
+      "name": "GFCF notas conceptuales",
+      "decision": "publish",
+      "reason": "Consultas durante el año; filantropía comunitaria de Latinoamérica, propuesta completa por invitación.",
+      "sources": [
+        "https://globalfundcommunityfoundations.org/what-we-do/grants/"
+      ]
+    },
+    {
+      "name": "ANID IDeA I+D 2027",
+      "decision": "publish",
+      "reason": "Portal oficial abierto hasta 12-01-2027 17:00; beneficiarias I+D, no cualquier ONG ni asociadas receptoras.",
+      "sources": [
+        "https://post.anid.gob.cl/frontend.php/postulacion/concurso"
+      ]
+    },
+    {
+      "name": "Chillán subvenciones 2027",
+      "decision": "hold_primary_evidence",
+      "reason": "Prensa informa cierre 18-12, pero página municipal consultada sólo presenta formularios de 2014; falta documentación primaria vigente.",
+      "sources": [
+        "https://www.municipalidadchillan.cl/sitio/menu/tramites/sub_municipales.php",
+        "https://radiocontacto.cl/2026/11/06/chillan-abre-postulaciones-a-subvenciones-municipales-2027-organizaciones-podran-presentar-proyectos-hasta-diciembre/"
+      ]
+    },
+    {
+      "name": "Concepción subvenciones 2027",
+      "decision": "closed",
+      "reason": "Recepción 19-10 a 30-11-2026; las fechas de ejecución 2027 no implican apertura.",
+      "sources": [
+        "https://concepcion.cl/subvenciones-municipales/"
+      ]
+    },
+    {
+      "name": "ICATCH 2027–2030",
+      "decision": "exclude_geography",
+      "reason": "Limitado a países de ingresos bajos o medianos bajos; no Chile.",
+      "sources": [
+        "https://www.aap.org/en/get-involved/aap-sections/global-health/icatch/how-to-apply?form=donate"
+      ]
+    },
+    {
+      "name": "Echoing Green Talent Platform 2027",
+      "decision": "hold_not_grant_intake",
+      "reason": "Ingreso a plataforma precede una posible invitación a fellowship; no equivale a postulación monetaria abierta.",
+      "sources": [
+        "https://echoinggreen.org/fellowship/talent-platform/"
+      ]
+    },
+    {
+      "name": "Tinker Institutional 2027",
+      "decision": "upcoming",
+      "reason": "La recepción comienza el 06-01-2027, no vigente el 02-12-2026.",
+      "sources": [
+        "https://tinker.org/es/subvenciones-institucionales-inscribase/"
+      ]
+    },
+    {
+      "name": "Fundación Emmanuel 2027",
+      "decision": "closed",
+      "reason": "Recepción 1–28 septiembre de 2026.",
+      "sources": [
+        "https://www.misionmultiplica.cl/post/convocatoria-proyectos-fundaci%C3%B3n-emmanuel-2027"
+      ]
+    },
+    {
+      "name": "Caja 18 fondos concursables",
+      "decision": "hold_scope",
+      "reason": "Beneficiarios son agrupaciones de trabajadores afiliados, no subvención directa general a ONG.",
+      "sources": [
+        "https://www.caja18.cl/trabajadores/fondos-concursables/"
+      ]
+    },
+    {
+      "name": "Bayer Women Entrepreneurs 2027",
+      "decision": "exclude_scope",
+      "reason": "Apertura futura; excluye entidades benéficas registradas y condiciona otras entidades sin lucro a conversión comercial.",
+      "sources": [
+        "https://bayerfoundation-wea.com/"
+      ]
+    },
+    {
+      "name": "Awesome Without Borders",
+      "decision": "closed",
+      "reason": "Aviso oficial de cierre permanente prevalece sobre antiguas instrucciones de recepción continua.",
+      "sources": [
+        "https://awesomewithoutborders.org/faq/"
+      ]
+    },
+    {
+      "name": "Awesome Libraries",
+      "decision": "inactive",
+      "reason": "Capítulo marcado inactivo; botón de postulación no prueba convocatoria actual.",
+      "sources": [
+        "https://www.awesomefoundation.org/fr/chapters/libraries"
+      ]
+    },
+    {
+      "name": "FIFA Global Citizen Education Fund ciclo 2",
+      "decision": "closed",
+      "reason": "Página oficial indica cierre de postulaciones.",
+      "sources": [
+        "https://www.globalcitizen.org/de/projects/fifa-global-citizen-education-fund/apply/"
+      ]
+    },
+    {
+      "name": "Children’s Prize",
+      "decision": "hold_current_cycle",
+      "reason": "Información de 2025; no convocatoria 2026/27 comprobada.",
+      "sources": [
+        "https://childrensprize.org/",
+        "https://childrensprize.org/faq/"
+      ]
+    },
+    {
+      "name": "KidsRights International Children’s Peace Prize",
+      "decision": "hold_current_cycle",
+      "reason": "Premio 2026 ya resuelto; no apertura 2027 comprobada.",
+      "sources": [
+        "https://www.kidsrights.org/what-we-do/young-changemakers/the-international-childrens-peace-prize/"
+      ]
+    },
+    {
+      "name": "Rest Haven Children’s Health",
+      "decision": "exclude_geography",
+      "reason": "San Diego e Imperial, Estados Unidos; tampoco confundir inicio de proyecto con cierre de recepción.",
+      "sources": [
+        "https://resthavenchf.org/childrens-health-foundation-signature-grants/"
+      ]
+    },
+    {
+      "name": "ProtectDefenders",
+      "decision": "hold_referral",
+      "reason": "Vía central deriva solicitudes a socios; no contar como un nuevo fondo de recepción propia.",
+      "sources": [
+        "https://protectdefenders.eu/protecting-defenders/"
+      ]
+    },
+    {
+      "name": "Lighthouse Global Protection Fund",
+      "decision": "hold_referral",
+      "reason": "Derivación a socios, algunos ya publicados; evitar duplicación.",
+      "sources": [
+        "https://lighthousedefenders.org/looking-for-support"
+      ]
+    },
+    {
+      "name": "Draper Richards Kaplan",
+      "decision": "exclude_geography",
+      "reason": "FAQ actual limita operaciones a África, Europa, India y Estados Unidos.",
+      "sources": [
+        "https://www.drkfoundation.org/apply/faq/"
+      ]
+    },
+    {
+      "name": "Roddenberry Catalyst",
+      "decision": "closed",
+      "reason": "FAQ actual dice que ningún programa recibe propuestas; prevalece sobre portada histórica del Catalyst.",
+      "sources": [
+        "https://apply.roddenberryfoundation.org/app/main/faqs",
+        "https://apply.roddenberryfoundation.org/app/catalyst"
+      ]
+    },
+    {
+      "name": "Nando and Elsa Peretti Foundation",
+      "decision": "invitation_only",
+      "reason": "No recibe solicitudes de financiación no solicitadas.",
+      "sources": [
+        "https://www.nandoandelsaperettifoundation.org/get-in-touch/"
+      ]
+    },
+    {
+      "name": "Eurofins Foundation 2026",
+      "decision": "closed",
+      "reason": "Cierre 01-09-2026; evaluación continua se limitaba al período de recepción.",
+      "sources": [
+        "https://www.eurofins.com/en/eurofins-foundation/submit/"
+      ]
+    },
+    {
+      "name": "NED",
+      "decision": "hold_geography",
+      "reason": "Recepción abierta, pero excluye ejecución en democracias establecidas; no se acreditó elegibilidad de proyectos en Chile.",
+      "sources": [
+        "https://www.ned.org/apply-for-grant/en/"
+      ]
+    },
+    {
+      "name": "Emergent Ventures",
+      "decision": "hold_scope",
+      "reason": "Solicitantes individuales; exige idea propia y prohíbe redacción con IA salvo corrección. No se publica como fondo institucional de ONG.",
+      "sources": [
+        "https://www.mercatus.org/emergent-ventures"
+      ]
+    },
+    {
+      "name": "SeaWorld Busch Gardens",
+      "decision": "hold_primary_evidence",
+      "reason": "Página de recepción principal no accesible; no se comprobó convocatoria actual para organizaciones chilenas.",
+      "sources": [
+        "https://www.swbg-conservationfund.org/grant-seekers/"
+      ]
+    },
+    {
+      "name": "Mohamed bin Zayed Species Conservation Fund",
+      "decision": "hold_current_cycle",
+      "reason": "Fuentes secundarias describen ventana futura de enero; falta corroboración primaria de recepción actual.",
+      "sources": [
+        "https://www.speciesconservation.org/"
+      ]
+    },
+    {
+      "name": "GORE Antofagasta FRPD",
+      "decision": "hold_stage",
+      "reason": "Anuncio de abril no prueba nueva apertura; fechas de segunda etapa no habilitan necesariamente nuevos postulantes.",
+      "sources": [
+        "https://goreantofagasta.cl/notable-participacion-tuvo-el-lanzamiento-del-fondo-regional-para-la/goreantofagasta/2026-04-07/212646.html"
+      ]
+    },
+    {
+      "name": "Thrasher — Investigación clínica pediátrica 2027",
+      "decision": "publish",
+      "reason": "Notas conceptuales para investigación clínica pediátrica, desde instituciones de cualquier país. Cierre: 12 de enero de 2027, mediodía Mountain Time. Investigador principal con formación de nivel doctoral y experiencia pertinente, respaldado por una institución. Chile puede participar; revisar equivalencia de la formación y capacidad de investigación.",
+      "sources": [
+        "https://www.thrasherresearch.org/al-thrasher-award?lang=eng"
+      ]
+    },
+    {
+      "name": "Thrasher — Investigación pediátrica de carrera inicial 2027",
+      "decision": "publish",
+      "reason": "Investigación de salud infantil con mentor: hasta US$25.000 directos más 7% indirectos, máximo total US$26.750. Nota conceptual hasta el 16 de marzo de 2027. Médicos en residencia/fellowship o egresados hasta un año antes del cierre; posdoctorados con doctorado obtenido hasta tres años antes. El fondo calcula elegibilidad por año y contempla extensiones autorizadas.",
+      "sources": [
+        "https://www.thrasherresearch.org/early-career-award?lang=eng"
+      ]
+    },
+    {
+      "name": "Hilton Humanitarian Prize 2028 — Nominaciones",
+      "decision": "publish",
+      "reason": "Premio humanitario anunciado de US$3 millones para una organización. Nominaciones de terceros hasta el 30 de abril de 2027 corresponden a la edición 2028. Organización independiente, legalmente establecida al menos cinco años, con cinco ejercicios consecutivos auditados y gastos superiores a US$750.000 en cada uno de sus dos últimos ejercicios auditados.",
+      "sources": [
+        "https://www.hiltonfoundation.org/work/humanitarian-prize/nominations/",
+        "https://www.hiltonfoundation.org/work/humanitarian-prize/our-prize/"
+      ]
+    },
+    {
+      "name": "Amphibian Ark — Emergencias de conservación ex situ",
+      "decision": "publish",
+      "reason": "Ayuda durante el año para emergencias de conservación de anfibios fuera de su hábitat natural. La guía exige revisar antecedentes de financiación previa de AArk. Organizaciones e instituciones de cualquier país, incluidas ONG, con programas ex situ. La guía de emergencia se refiere a beneficiarios anteriores de AArk; confirmar con el fondo la admisibilidad de un rescate nuevo.",
+      "sources": [
+        "https://www.amphibianark.org/our-response/aark-granting-program/",
+        "https://www.amphibianark.org/fileadmin/uploads/aark/AArk_Templates/AArk_Emergency_Grants_Guidelines.pdf"
+      ]
+    }
+  ]
+}

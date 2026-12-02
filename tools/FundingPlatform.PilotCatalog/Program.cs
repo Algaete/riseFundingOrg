@@ -1,6 +1,8 @@
 using Dapper;
 using Microsoft.Data.SqlClient;
 using FundingPlatform.Infrastructure.Persistence.Migrations;
+if (args.Length == 1 && args[0] is "--preview-community" or "--apply-community" or "--verify-community-local")
+    return await CommunityCatalog.RunAsync(args[0]);
 if (args.Length == 1 && args[0] is "--preview-december" or "--apply-december" or "--verify-december-local")
     return await DecemberCatalog.RunAsync(args[0]);
 if (args.Length == 1 && args[0] is "--preview-regions" or "--apply-regions" or "--verify-regions-local")
