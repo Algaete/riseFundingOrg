@@ -122,6 +122,9 @@ function supportingResponse(url: string) {
 }
 
 describe('administración editorial de fondos', () => {
+  // Editor behavior should not depend on cold lazy-route import time on a busy runner.
+  // Keep the default query timeout and all save/reset assertions unchanged.
+  beforeAll(async () => { await import('./admin-funding-pages') })
   beforeEach(setAdminSession)
   afterEach(() => vi.unstubAllGlobals())
 
