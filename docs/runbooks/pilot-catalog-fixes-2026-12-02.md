@@ -35,7 +35,7 @@ de fechas no sustituye una nueva revisión de todas las bases oficiales.
 
 ## Validación y publicación
 
-Pruebas locales realizadas: 1.287 tests frontend; lint, build y tipos E2E; SQL
+Pruebas locales realizadas: 1.183 unitarias .NET, 497 de integración y 1.287 tests frontend; lint, build y tipos E2E; SQL
 local con preflight revertido, aplicación de una migración, reapply cero y 68
 smokes correctos. El primer arranque local se reintentó después de esperar que SQL
 estuviera listo; el contenedor se detiene al terminar. Pruebas HTTP comprueban que
@@ -52,3 +52,8 @@ se conserva en `artifacts/pilot-fixes-20261202/`, no versionado. Esta descripci�
 del procedimiento no afirma que una etapa pendiente ya se haya publicado.
 
 No se activan IA pagada, descubrimiento periódico, adjuntos, cobros ni dominio.
+
+El workflow de CI admite también ejecución manual del mismo conjunto de pruebas.
+Se añade porque el PR 39 no generó checks al crearse ni al reabrirse pese a tener
+Actions y el workflow activos. No se cambian permisos ni se omiten jobs. Antes de
+publicar se exige CI correcto para el SHA exacto, con independencia del disparador.
