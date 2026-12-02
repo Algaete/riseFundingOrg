@@ -1,5 +1,9 @@
 # Ajustes del catálogo del piloto — 2 de diciembre de 2026
 
+Este registro conserva la preparación y las verificaciones previas a la publicación.
+Los pendientes descritos abajo corresponden a ese corte; el resultado efectivo del
+release se registra por commit y etapa en `artifacts/pilot-fixes-20261202/validation.json`.
+
 ## Problema y cambio
 
 Al abrir una ficha desde una lista desplazada, se conservaba la posición vertical.
