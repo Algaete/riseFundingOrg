@@ -1,5 +1,7 @@
 # Evaluación offline de extracción — piloto Chile
 
+Para la prueba posterior con **tres PDF completos (115 páginas)**, el parser real y citas ligadas al texto extraído, consultar [la evaluación de documentos completos](../../docs/runbooks/full-document-evaluation-2026-12-02.md). Esa prueba detecta documentos que necesitan OCR; tampoco ejecuta un modelo ni acredita su precisión.
+
 Este primer banco comprueba el contrato de resultados y errores editoriales críticos sobre **15 notas resumidas y revisadas**, fechadas al 02-12-2026. No es un extractor de páginas/PDF, no prueba OCR ni la calidad de un modelo real. Las fuentes y descartes están en `database/Curation/chile-catalog-research-2026-12-02.json`.
 
 El programa solo lee archivos locales. No consulta redes, proveedores, credenciales, perfiles de ONG ni SQL, y no publica fichas. La IA y el matching semántico continúan desactivados. Está separado de las evaluaciones de ranking semántico existentes: mide extracción editorial, no Recall@10 ni calidad de recomendaciones.

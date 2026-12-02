@@ -98,6 +98,9 @@ public sealed class SecurePdfTextExtractor : ISourceDocumentTextExtractor
                 truncated = true;
             }
             normalized = LimitUtf8(normalized, policy.MaximumUtf8Bytes, ref truncated);
+            // Image-only multi-page PDFs contain our page separators, not extracted content.
+            // Keep the persisted count, hash and no-text outcome consistent with an empty PDF.
+            if (string.IsNullOrWhiteSpace(normalized)) normalized = string.Empty;
             var textBytes = Encoding.UTF8.GetBytes(normalized);
             return new SourceDocumentTextExtraction(
                 normalized,

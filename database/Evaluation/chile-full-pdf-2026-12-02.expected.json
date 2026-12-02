@@ -1,0 +1,27 @@
+{
+  "datasetVersion": "chile-full-pdf-2026-12-02-v1",
+  "cases": [
+    {
+      "id": "fondave-2027-pdf",
+      "expectedReadiness": "hold",
+      "fields": {}
+    },
+    {
+      "id": "anid-idea-2027-pdf",
+      "expectedReadiness": "reviewable-text",
+      "fields": {
+        "cashMax": 230000000,
+        "currency": "CLP",
+        "eligibleForChile": true,
+        "privateInstitutionMinimumYears": 2,
+        "beneficiaryPercentOfRequestedSubsidy": 30,
+        "associatedPercentOfRequestedSubsidy": 15
+      }
+    },
+    {
+      "id": "amphibian-emergency-pdf",
+      "expectedReadiness": "hold",
+      "fields": {}
+    }
+  ]
+}

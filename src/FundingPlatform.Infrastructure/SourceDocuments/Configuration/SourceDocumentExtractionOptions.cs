@@ -6,6 +6,7 @@ namespace FundingPlatform.Infrastructure.SourceDocuments.Configuration;
 public sealed class SourceDocumentExtractionOptions
 {
     public const string SectionName = "DocumentExtraction";
+    public const string ParserVersion = "2-pdfpig-0.1.15";
 
     public long MaximumBytes { get; set; } = 10_485_760;
     public int MaximumPages { get; set; } = 250;
@@ -25,9 +26,9 @@ public sealed class SourceDocumentExtractionOptions
         TimeSpan.FromSeconds(TimeoutSeconds),
         TimeSpan.FromSeconds(LeaseSeconds),
         "fundingplatform-pdf-text",
-        "1-pdfpig-0.1.15",
+        ParserVersion,
         SourceDocumentExtractionSettings.ComputeHash(
-            "fundingplatform-pdf-text", "1-pdfpig-0.1.15", MaximumCharacters,
+            "fundingplatform-pdf-text", ParserVersion, MaximumCharacters,
             MaximumPages, MaximumUtf8Bytes, MaximumStackDepth, MaximumBytes));
 }
 

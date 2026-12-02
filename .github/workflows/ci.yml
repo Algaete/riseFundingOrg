@@ -50,7 +50,9 @@ jobs:
 
       - name: Validate offline extraction fixtures and scoring safeguards (no AI calls)
         run: |
+          dotnet build tools/FundingPlatform.DocumentEvaluation --configuration Release -m:1 /nodeReuse:false
           python3 tools/offline_ai/evaluate.py validate
+          python3 tools/offline_ai/full_documents.py validate
           python3 -m unittest discover -s tests/offline_ai -v
 
       - name: Integration tests
