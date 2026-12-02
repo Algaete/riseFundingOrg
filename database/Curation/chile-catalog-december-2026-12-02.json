@@ -1,0 +1,426 @@
+{
+  "batchId": "chile-catalog-december-2026-12-02",
+  "reviewedAt": "2026-12-02",
+  "funds": [
+    {
+      "id": "c8882026-0000-4000-8000-000000000001",
+      "slug": "dirac-artistas-2027",
+      "title": "DIRAC 2027 — Circulación cultural internacional",
+      "funder": "Ministerio de Relaciones Exteriores — DIRAC",
+      "url": "https://www.dirac.gob.cl/noticias/diplomacia-cultural/dirac-abre-su-convocatoria-2027-para-llevar-el-arte-y-la-cultura-chilena-al",
+      "application": "https://www.dirac.gob.cl/noticias/diplomacia-cultural/dirac-abre-su-convocatoria-2027-para-llevar-el-arte-y-la-cultura-chilena-al",
+      "expectedVersion": 0,
+      "currency": "USD",
+      "minAmount": null,
+      "maxAmount": 12000,
+      "amountStatus": 1,
+      "opened": null,
+      "closed": "2026-12-04",
+      "closeUtc": "2026-12-05T02:59:00",
+      "zone": "America/Santiago",
+      "deadlineType": 1,
+      "deadlinePrecision": 2,
+      "globalScope": false,
+      "countryIds": [
+        152
+      ],
+      "regionIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "categories": [
+        5
+      ],
+      "organizationTypes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "legalEntityTypes": [],
+      "beneficiaries": [],
+      "projectTypes": [],
+      "languages": [
+        1
+      ],
+      "minimumOperatingYears": null,
+      "requiresLegalEntity": null,
+      "requiresPriorExperience": null,
+      "requiresCofunding": true,
+      "sourceVerifiedDate": "2026-12-02",
+      "fundingTypeId": 1,
+      "sources": [
+        "https://www.dirac.gob.cl/noticias/diplomacia-cultural/dirac-abre-su-convocatoria-2027-para-llevar-el-arte-y-la-cultura-chilena-al",
+        "https://www.dirac.gob.cl/dirac/site/docs/20261109/20261109123729/65711_11_2026apruebabasesconcursoanualdeproyectosdiracao2027.pdf"
+      ],
+      "evidence": [
+        {
+          "field": "deadline",
+          "sourceUrl": "https://www.dirac.gob.cl/dirac/site/docs/20261109/20261109123729/65711_11_2026apruebabasesconcursoanualdeproyectosdiracao2027.pdf",
+          "note": "Página 8: cierre 4 de diciembre de 2026 a las 23:59 de Chile continental."
+        },
+        {
+          "field": "amount",
+          "sourceUrl": "https://www.dirac.gob.cl/dirac/site/docs/20261109/20261109123729/65711_11_2026apruebabasesconcursoanualdeproyectosdiracao2027.pdf",
+          "note": "Páginas 6, 21–22: máximo por disciplina; el 25% se calcula sobre el costo total. No se infiere un aporte mínimo."
+        },
+        {
+          "field": "eligibility",
+          "sourceUrl": "https://www.dirac.gob.cl/dirac/site/docs/20261109/20261109123729/65711_11_2026apruebabasesconcursoanualdeproyectosdiracao2027.pdf",
+          "note": "Páginas 10–11: agrupaciones sin personalidad jurídica permitidas bajo condiciones; inhabilidad de beneficiarios 2026."
+        }
+      ],
+      "funderUrl": "https://www.dirac.gob.cl/",
+      "summary": "Apoyo a la circulación de obras chilenas en el extranjero; hasta US$12.000 según disciplina, con cofinanciamiento mínimo del 25%.",
+      "description": "Línea Artistas para actividades culturales sin fines de lucro. Topes: danza y teatro US$12.000; música US$10.000; arquitectura, diseño, artes visuales, artesanía y patrimonio US$6.000; cine y literatura US$5.000. El aporte cubre hasta el 75% del costo total.",
+      "eligibility": "Admite personas jurídicas chilenas, corporaciones culturales municipales y agrupaciones culturales que cumplan las condiciones de nacionalidad o residencia de las bases.",
+      "requirements": "Presentar obra terminada o justificar las excepciones previstas, invitación del exterior, presupuesto, respaldo del cofinanciamiento y declaraciones exigidas.",
+      "restrictions": "No financia producción general de obras nuevas. Excluye beneficiarios DIRAC 2026 y otros impedimentos del numeral 2.2. Los aportes complementarios deben proceder de terceros admitidos; no se aceptan aportes de personas naturales.",
+      "eligibilityPolicy": {
+        "sourceUrl": "https://www.dirac.gob.cl/noticias/diplomacia-cultural/dirac-abre-su-convocatoria-2027-para-llevar-el-arte-y-la-cultura-chilena-al",
+        "projectBudgetLimit": null,
+        "organizationAnnualBudgetLimit": null,
+        "requiredCategoryIds": [],
+        "requiredBeneficiaryTypeIds": [],
+        "manualRequirements": [
+          "Verificar disciplina, tope correspondiente, invitación y circulación en el exterior.",
+          "Acreditar cofinanciamiento admisible de al menos 25% del costo total y ausencia de inhabilidades."
+        ]
+      }
+    },
+    {
+      "id": "c8882026-0000-4000-8000-000000000002",
+      "slug": "cisco-youth-leadership-2027",
+      "title": "Cisco Youth Leadership Award 2027",
+      "funder": "Global Citizen",
+      "url": "https://www.globalcitizen.org/en/prize/youth-leadership/",
+      "application": "https://www.globalcitizen.org/en/prize/youth-leadership/",
+      "expectedVersion": 0,
+      "currency": "USD",
+      "minAmount": 225000,
+      "maxAmount": 225000,
+      "amountStatus": 1,
+      "opened": "2026-11-11",
+      "closed": "2026-12-18",
+      "closeUtc": "2026-12-18T22:00:00",
+      "zone": "America/New_York",
+      "deadlineType": 1,
+      "deadlinePrecision": 2,
+      "globalScope": false,
+      "countryIds": [
+        152
+      ],
+      "regionIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "categories": [
+        3,
+        8
+      ],
+      "organizationTypes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "legalEntityTypes": [],
+      "beneficiaries": [],
+      "projectTypes": [],
+      "languages": [
+        2
+      ],
+      "minimumOperatingYears": null,
+      "requiresLegalEntity": null,
+      "requiresPriorExperience": true,
+      "requiresCofunding": null,
+      "sourceVerifiedDate": "2026-12-02",
+      "fundingTypeId": 2,
+      "sources": [
+        "https://www.globalcitizen.org/en/prize/youth-leadership/",
+        "https://www.globalcitizen.org/en/terms/cyla-27/"
+      ],
+      "evidence": [
+        {
+          "field": "amount",
+          "sourceUrl": "https://www.globalcitizen.org/en/terms/cyla-27/",
+          "note": "Cláusulas 5–6: US$225.000 monetarios por ganador para su organización; hasta US$25.000 en productos separados."
+        },
+        {
+          "field": "deadline",
+          "sourceUrl": "https://www.globalcitizen.org/en/terms/cyla-27/",
+          "note": "Cláusula 4: 18 de diciembre de 2026 a las 17:00 EST."
+        },
+        {
+          "field": "eligibility",
+          "sourceUrl": "https://www.globalcitizen.org/en/terms/cyla-27/",
+          "note": "Cláusula 3: edad del postulante, alcance mundial y exclusión por financiación previa de Cisco. Los 3–5 años de impacto son criterio de evaluación, no edad institucional mínima."
+        }
+      ],
+      "funderUrl": "https://www.globalcitizen.org/",
+      "summary": "Premio para jóvenes líderes: US$225.000 en dinero a su organización y productos Cisco por hasta US$25.000 adicionales.",
+      "description": "Reconoce impacto social apoyado en tecnología y vinculado a los Objetivos de Desarrollo Sostenible. El dinero se entrega a la organización representada; el componente en productos no puede convertirse en efectivo.",
+      "eligibility": "Personas de 18 a 35 años al 31 de diciembre de 2026 que operen o trabajen para una organización existente. Admite participantes de Chile, sujetos a las condiciones del premio.",
+      "requirements": "Postular en inglés, demostrar impacto y proyección, presentar video y antecedentes de la organización. La tecnología debe ser central. Las personas premiadas asumen informes trimestrales y compromisos de difusión durante tres años.",
+      "restrictions": "No pueden participar personas u organizaciones que hayan recibido antes premios o subvenciones directas de Cisco, ni quienes incurran en las demás exclusiones de las bases. No es financiamiento general para cualquier ONG.",
+      "eligibilityPolicy": {
+        "sourceUrl": "https://www.globalcitizen.org/en/prize/youth-leadership/",
+        "projectBudgetLimit": null,
+        "organizationAnnualBudgetLimit": null,
+        "requiredCategoryIds": [],
+        "requiredBeneficiaryTypeIds": [],
+        "manualRequirements": [
+          "Verificar edad del líder al 31-12-2026 y organización existente.",
+          "Revisar financiación previa de Cisco y demás exclusiones.",
+          "Demostrar impacto y tecnología central; revisar obligaciones posteriores del premio."
+        ]
+      }
+    },
+    {
+      "id": "c8882026-0000-4000-8000-000000000003",
+      "slug": "conservation-food-health-diciembre-2026",
+      "title": "Conservation, Food & Health — Notas conceptuales",
+      "funder": "The Conservation, Food & Health Foundation",
+      "url": "https://cfhfoundation.grantsmanagement08.com/",
+      "application": "https://www.grantinterface.com/Home/Logon?urlkey=gma",
+      "expectedVersion": 0,
+      "currency": null,
+      "minAmount": null,
+      "maxAmount": null,
+      "amountStatus": 0,
+      "opened": "2026-10-15",
+      "closed": "2026-12-22",
+      "closeUtc": null,
+      "zone": null,
+      "deadlineType": 1,
+      "deadlinePrecision": 1,
+      "globalScope": false,
+      "countryIds": [
+        152
+      ],
+      "regionIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "categories": [
+        1,
+        4,
+        11
+      ],
+      "organizationTypes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "legalEntityTypes": [],
+      "beneficiaries": [],
+      "projectTypes": [],
+      "languages": [
+        2
+      ],
+      "minimumOperatingYears": null,
+      "requiresLegalEntity": null,
+      "requiresPriorExperience": null,
+      "requiresCofunding": null,
+      "sourceVerifiedDate": "2026-12-02",
+      "fundingTypeId": 1,
+      "sources": [
+        "https://cfhfoundation.grantsmanagement08.com/",
+        "https://cfhfoundation.grantsmanagement08.com/?page_id=6"
+      ],
+      "evidence": [
+        {
+          "field": "amount",
+          "sourceUrl": "https://cfhfoundation.grantsmanagement08.com/",
+          "note": "Las directrices niegan límites mínimo y máximo; los montos anuales citados son habituales."
+        },
+        {
+          "field": "deadline",
+          "sourceUrl": "https://cfhfoundation.grantsmanagement08.com/?page_id=6",
+          "note": "Calendario vigente publicado en 2026: notas conceptuales del 15 de octubre al 22 de diciembre; no publica hora ni zona. La etapa completa es por invitación."
+        },
+        {
+          "field": "eligibility",
+          "sourceUrl": "https://cfhfoundation.grantsmanagement08.com/",
+          "note": "América Latina incluida sin excluir Chile por nivel de ingresos. Las preferencias temáticas no se convierten en nuevas prohibiciones."
+        },
+        {
+          "field": "currency",
+          "sourceUrl": "https://cfhfoundation.grantsmanagement08.com/",
+          "note": "La moneda se conserva en el texto; el contrato SQL exige currency=null cuando no hay límites monetarios publicados."
+        }
+      ],
+      "funderUrl": "https://cfhfoundation.grantsmanagement08.com/",
+      "summary": "Primera etapa para proyectos de conservación, alimentación y salud pública en América Latina. No establece aporte mínimo ni máximo.",
+      "description": "Apoya investigación aplicada, pilotos, capacitación e iniciativas nuevas. Espera aportes habituales de US$25.000–50.000 anuales, sin convertir ese rango en un límite. Las propuestas completas requieren invitación; el segundo año de apoyo es condicional.",
+      "eligibility": "Organizaciones locales, regionales y comunitarias de América Latina, incluido Chile, que acrediten carácter no gubernamental o finalidad benéfica.",
+      "requirements": "Presentar nota conceptual en el portal durante el ciclo vigente. Las directrices indican una propuesta por organización y año; confirmar disponibilidad si ya se participó en otro ciclo.",
+      "restrictions": "Organismos gubernamentales y religiosos pueden ser socios, pero no receptores directos. Habitualmente no financia operación general, infraestructura ni ayuda alimentaria, clínica o humanitaria directa; prioriza prevención y salud pública.",
+      "eligibilityPolicy": {
+        "sourceUrl": "https://cfhfoundation.grantsmanagement08.com/",
+        "projectBudgetLimit": null,
+        "organizationAnnualBudgetLimit": null,
+        "requiredCategoryIds": [],
+        "requiredBeneficiaryTypeIds": [],
+        "manualRequirements": [
+          "Comprobar encaje en investigación, pilotos o fortalecimiento; la atención clínica directa no es la prioridad.",
+          "Acreditar carácter no gubernamental o finalidad benéfica.",
+          "Revisar la regla anual de propuestas antes de iniciar otra solicitud."
+        ]
+      }
+    },
+    {
+      "id": "c8882026-0000-4000-8000-000000000004",
+      "slug": "patrimonio-mundial-2027",
+      "title": "Subsidios de Patrimonio Mundial 2027",
+      "funder": "Servicio Nacional del Patrimonio Cultural",
+      "url": "https://www.sfgp.gob.cl/fondos/subsidios-de-sitios-de-patrimonio-mundial/convocatorias/fondo-subsidios-de-patrimonio-0",
+      "application": "https://www.fondos.gob.cl/ficha/serpat/fspm/",
+      "expectedVersion": 0,
+      "currency": null,
+      "minAmount": null,
+      "maxAmount": null,
+      "amountStatus": 0,
+      "opened": "2026-12-02",
+      "closed": "2027-01-14",
+      "closeUtc": "2027-01-15T02:59:00",
+      "zone": "America/Santiago",
+      "deadlineType": 1,
+      "deadlinePrecision": 2,
+      "globalScope": false,
+      "countryIds": [
+        152
+      ],
+      "regionIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "categories": [
+        5
+      ],
+      "organizationTypes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "legalEntityTypes": [],
+      "beneficiaries": [],
+      "projectTypes": [],
+      "languages": [
+        1
+      ],
+      "minimumOperatingYears": null,
+      "requiresLegalEntity": true,
+      "requiresPriorExperience": null,
+      "requiresCofunding": null,
+      "sourceVerifiedDate": "2026-12-02",
+      "fundingTypeId": 1,
+      "sources": [
+        "https://www.sfgp.gob.cl/fondos/subsidios-de-sitios-de-patrimonio-mundial/convocatorias/fondo-subsidios-de-patrimonio-0",
+        "https://www.sfgp.gob.cl/sites/www.sfgp.gob.cl/files/2026-12/REX%201934%20-%20Asigna%20Subsidios%20SPM%202027%20-%2030-11-26_0.pdf"
+      ],
+      "evidence": [
+        {
+          "field": "deadline",
+          "sourceUrl": "https://www.sfgp.gob.cl/sites/www.sfgp.gob.cl/files/2026-12/REX%201934%20-%20Asigna%20Subsidios%20SPM%202027%20-%2030-11-26_0.pdf",
+          "note": "Páginas 3–4: cierre digital 23:59 continental, presencial 17:00; se representa el plazo digital."
+        },
+        {
+          "field": "amount",
+          "sourceUrl": "https://www.sfgp.gob.cl/sites/www.sfgp.gob.cl/files/2026-12/REX%201934%20-%20Asigna%20Subsidios%20SPM%202027%20-%2030-11-26_0.pdf",
+          "note": "Página 18: presupuesto agregado y límite específico para nominaciones. No se inventa máximo universal por proyecto."
+        },
+        {
+          "field": "eligibility",
+          "sourceUrl": "https://www.sfgp.gob.cl/sites/www.sfgp.gob.cl/files/2026-12/REX%201934%20-%20Asigna%20Subsidios%20SPM%202027%20-%2030-11-26_0.pdf",
+          "note": "Página 6: administración/gestión reconocida o futura administración y nominación validada; dos años se refiere al periodo de gestiones, no a antigüedad mínima de la entidad."
+        },
+        {
+          "field": "currency",
+          "sourceUrl": "https://www.sfgp.gob.cl/fondos/subsidios-de-sitios-de-patrimonio-mundial/convocatorias/fondo-subsidios-de-patrimonio-0",
+          "note": "La moneda se conserva en el texto; el contrato SQL exige currency=null cuando no hay límites monetarios publicados."
+        }
+      ],
+      "funderUrl": "https://www.patrimoniocultural.gob.cl/",
+      "summary": "Subsidios para entidades privadas que administran o gestionan sitios chilenos de Patrimonio Mundial o bienes elegibles de la Lista Tentativa.",
+      "description": "Financia fortalecimiento, inversión, operación, manejo y preparación de nominaciones. Los $1.515.645.000 anunciados son el presupuesto estimado total del concurso, sujeto a disponibilidad; no representan el aporte por proyecto.",
+      "eligibility": "Persona jurídica privada administradora o gestora reconocida del sitio. Para Lista Tentativa debe acreditar futura administración y trabajo de nominación activo, validado por el Estado.",
+      "requirements": "Adjuntar acreditación institucional, reconocimiento y consentimientos según corresponda, proyecto, presupuesto y anexos. El cierre digital es el 14 de enero de 2027 a las 23:59 de Chile continental; la entrega presencial excepcional termina a las 17:00.",
+      "restrictions": "Las nominaciones de Lista Tentativa tienen tope de $25.000.000 por bien. Una entidad no puede recibir más de cinco proyectos ni más del 50% de los recursos disponibles. No es un fondo cultural general.",
+      "eligibilityPolicy": {
+        "sourceUrl": "https://www.sfgp.gob.cl/fondos/subsidios-de-sitios-de-patrimonio-mundial/convocatorias/fondo-subsidios-de-patrimonio-0",
+        "projectBudgetLimit": null,
+        "organizationAnnualBudgetLimit": null,
+        "requiredCategoryIds": [],
+        "requiredBeneficiaryTypeIds": [],
+        "manualRequirements": [
+          "Acreditar administración o gestión del sitio y consentimientos necesarios.",
+          "En Lista Tentativa, comprobar nominación activa validada y tope de $25.000.000 por bien.",
+          "Aplicar límites acumulados por entidad y revisar vía de entrega elegida."
+        ]
+      }
+    }
+  ]
+}

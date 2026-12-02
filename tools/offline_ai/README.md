@@ -1,0 +1,41 @@
+# Evaluación offline de extracción — piloto Chile
+
+Este primer banco comprueba el contrato de resultados y errores editoriales críticos sobre **15 notas resumidas y revisadas**, fechadas al 02-12-2026. No es un extractor de páginas/PDF, no prueba OCR ni la calidad de un modelo real. Las fuentes y descartes están en `database/Curation/chile-catalog-research-2026-12-02.json`.
+
+El programa solo lee archivos locales. No consulta redes, proveedores, credenciales, perfiles de ONG ni SQL, y no publica fichas. La IA y el matching semántico continúan desactivados. Está separado de las evaluaciones de ranking semántico existentes: mide extracción editorial, no Recall@10 ni calidad de recomendaciones.
+
+## Ejecución
+
+```sh
+python3 tools/offline_ai/evaluate.py validate
+python3 -m unittest discover -s tests/offline_ai -v
+python3 tools/offline_ai/evaluate.py export-inputs > /tmp/chile-extraction-inputs.json
+python3 tools/offline_ai/evaluate.py score --predictions /tmp/predictions.json
+```
+
+`export-inputs` entrega las notas, fuentes, fecha de evaluación y nombres de campos solicitados, sin respuestas esperadas. No enviar el archivo `.expected.json` al modelo que se evalúe. El caso de inyección es ficticio y está marcado como tal; los otros son notas editoriales, no transcripciones literales ni contenido completo de las fuentes.
+
+Una futura ejecución autorizada debe producir este formato para **todos** los casos, con exactamente los campos solicitados en cada uno:
+
+```json
+{
+  "datasetVersion": "chile-extraction-2026-12-02-v1",
+  "cases": [
+    {
+      "id": "waitt-geography",
+      "fields": {"eligibleForChile": false, "recommendedAction": "discard"},
+      "sourceUrls": ["https://www.waittfoundation.org/roc-grants"]
+    }
+  ]
+}
+```
+
+El ejemplo es parcial y será rechazado por cobertura incompleta. `null` significa desconocido, no falso. `eligibleForChile=true` indica que el país está admitido; no garantiza elegibilidad de cualquier ONG o proyecto. `deadlineUtc` usa ISO sin sufijo y representa UTC, igual que el catálogo. `cashMin`/`cashMax` son límites monetarios por premio/proyecto, nunca presupuesto agregado, producto en especie ni monto habitual. Un límite distinto por modalidad debe conservarse en la revisión manual.
+
+Las acciones permitidas son `review` (enviar a revisión humana), `discard` y `hold` (evidencia insuficiente). No existe `publish`. Se rechazan casos faltantes o duplicados, campos adicionales, tipos incorrectos, URLs inventadas, JSON ambiguo y entradas mayores de 2 MB. Referenciar una URL permitida **no demuestra que respalde la afirmación**: la comprobación de citas requiere revisión adicional.
+
+## Interpretación de resultados
+
+Todos los campos de esta primera muestra son críticos. Basta un cierre falso, una elegibilidad geográfica inventada, una hora no publicada o un monto inflado para fallar. Código de salida: `0` pasa, `1` hay errores de contenido, `2` contrato inválido. `offlineFixturePass` describe únicamente los archivos proporcionados; nunca autoriza despliegue. `liveModelEvaluated=false` indica que esta herramienta no ejecutó ni verificó un proveedor.
+
+Las pruebas con respuestas de referencia y mutaciones validan el **evaluador**, no una IA. Antes de habilitar un piloto real falta acordar su caso de uso, usar documentos completos con un conjunto reservado independiente, guardar modelo/versión/configuración/costo/latencia y revisar citas y restricciones con personas. Mantener el gasto total dentro de US$200/mes y la aprobación editorial humana. No redactar postulaciones para fuentes que prohíban contenido generado por IA.

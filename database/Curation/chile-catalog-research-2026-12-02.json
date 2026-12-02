@@ -1,0 +1,186 @@
+{
+  "reviewedAt": "2026-12-02",
+  "target": "50–60 oportunidades vigentes para ONG chilenas",
+  "expectedResult": {
+    "previousPublicCount": 55,
+    "newFundingLines": 4,
+    "resultingPublicCount": 59,
+    "openAsOfReview": 43,
+    "minimumTargetGap": 7
+  },
+  "notice": "Conteos previstos a la fecha; contrastar con verificación pública posterior. Las restricciones manuales siguen aplicando.",
+  "decisions": [
+    {
+      "program": "DIRAC 2027 — Circulación cultural internacional",
+      "status": "publish-reviewed",
+      "slug": "dirac-artistas-2027",
+      "url": "https://www.dirac.gob.cl/noticias/diplomacia-cultural/dirac-abre-su-convocatoria-2027-para-llevar-el-arte-y-la-cultura-chilena-al",
+      "reason": "Ver ficha, evidencia y requisitos manuales en el lote diciembre; revisión editorial completada."
+    },
+    {
+      "program": "Cisco Youth Leadership Award 2027",
+      "status": "publish-reviewed",
+      "slug": "cisco-youth-leadership-2027",
+      "url": "https://www.globalcitizen.org/en/prize/youth-leadership/",
+      "reason": "Ver ficha, evidencia y requisitos manuales en el lote diciembre; revisión editorial completada."
+    },
+    {
+      "program": "Conservation, Food & Health — Notas conceptuales",
+      "status": "publish-reviewed",
+      "slug": "conservation-food-health-diciembre-2026",
+      "url": "https://cfhfoundation.grantsmanagement08.com/",
+      "reason": "Ver ficha, evidencia y requisitos manuales en el lote diciembre; revisión editorial completada."
+    },
+    {
+      "program": "Subsidios de Patrimonio Mundial 2027",
+      "status": "publish-reviewed",
+      "slug": "patrimonio-mundial-2027",
+      "url": "https://www.sfgp.gob.cl/fondos/subsidios-de-sitios-de-patrimonio-mundial/convocatorias/fondo-subsidios-de-patrimonio-0",
+      "reason": "Ver ficha, evidencia y requisitos manuales en el lote diciembre; revisión editorial completada."
+    },
+    {
+      "program": "Waitt Rapid Ocean Conservation",
+      "status": "excluded-geography",
+      "url": "https://www.waittfoundation.org/roc-grants",
+      "reason": "La lista actual de territorios no incluye Chile, aunque la recepción sea continua."
+    },
+    {
+      "program": "Fondeporte 2027",
+      "status": "closed",
+      "url": "https://ind.cl/noticias/ind-cumple-tus-suenos-deportivos-se-abren-las-postulaciones-a-proyectos-fondeporte-2027/",
+      "reason": "Cierre de solicitudes: 06-11-2026, 17:00. El año 2027 identifica la ejecución."
+    },
+    {
+      "program": "ADIPA Salud Mental 2026",
+      "status": "closed",
+      "url": "https://fondoconcursable.adipa.ai/",
+      "reason": "Postulación cerró el 06-09-2026. El 30-12-2026 corresponde al informe final, aunque permanezca el botón de postular."
+    },
+    {
+      "program": "Fondation Ensemble — Threatened Animal Species",
+      "status": "hold-stale",
+      "url": "https://www.fondationensemble.org/en/submit-proposal/threatened-animal-species-fund/intro-calendar/",
+      "reason": "El calendario disponible termina en febrero de 2022; la recurrencia anual no acredita una convocatoria 2026."
+    },
+    {
+      "program": "Cultural Survival — Youth Fellowship 2027",
+      "status": "closed",
+      "url": "https://www.culturalsurvival.org/news/2027-indigenous-youth-fellowship-call-project-proposals?form=donateNow",
+      "reason": "Cierre 25-10-2026; el 4 de diciembre corresponde a resultados."
+    },
+    {
+      "program": "Spencer Foundation",
+      "status": "hold-no-current-call",
+      "url": "https://www.spencer.org/application-deadlines",
+      "reason": "No se verificó recepción abierta; la renovación de programas pausa sus principales líneas durante enero–junio de 2027."
+    },
+    {
+      "program": "John Templeton Foundation",
+      "status": "invitation-only",
+      "url": "https://www.templeton.org/grants/grant-calendar",
+      "reason": "La primera etapa cerró el 15-07-2026. El plazo de diciembre es para propuestas completas invitadas."
+    },
+    {
+      "program": "Seacology",
+      "status": "not-unsolicited",
+      "url": "https://www.seacology.org/about/working-with-seacology/",
+      "reason": "Las propuestas se canalizan por representantes de campo; no recibe postulaciones espontáneas."
+    },
+    {
+      "program": "Prince Bernhard Nature Fund",
+      "status": "hold-no-current-call",
+      "url": "https://www.pbnf.nl/grantseekers/",
+      "reason": "Solo llamadas de Conservation Connect; no se verificó una convocatoria abierta concreta para Chile."
+    },
+    {
+      "program": "Awesome Homelessness",
+      "status": "inactive",
+      "url": "https://www.awesomefoundation.org/en/chapters/homelessness",
+      "reason": "La cabecera indica capítulo inactivo, pese al texto histórico mensual."
+    },
+    {
+      "program": "Awesome San Antonio",
+      "status": "excluded-geography",
+      "url": "https://www.awesomefoundation.org/en/chapters/sanantonio",
+      "reason": "Restringido al área de San Antonio; no implica cobertura en Chile."
+    },
+    {
+      "program": "Mozilla Human Scale AI 2027",
+      "status": "closed",
+      "url": "https://www.mozillafoundation.org/en/what-we-do/grantmaking/incubator/human-scale-ai/call-for-proposals/",
+      "reason": "Cierre 20-11-2026; no usar el año de la cohorte ni un rótulo abierto desactualizado."
+    },
+    {
+      "program": "UNESCO Aschberg 2026–2027",
+      "status": "closed",
+      "url": "https://www.unesco.org/creativity/en/programmes/aschberg",
+      "reason": "Cierre 23-02-2026; 2027 corresponde al periodo de proyectos."
+    },
+    {
+      "program": "Subvenciones Concepción 2027",
+      "status": "hold-unavailable",
+      "url": "https://concepcion.cl/subvenciones-municipales/",
+      "reason": "Página en mantenimiento; el resultado del buscador no basta para confirmar plazo."
+    },
+    {
+      "program": "Research Software Catalyst Fund",
+      "status": "hold-unavailable",
+      "url": "https://researchsoftwarecatalyst.fund/apply",
+      "reason": "Fuente oficial respondió 403; no se publica a partir de menciones secundarias ni se elude el bloqueo."
+    },
+    {
+      "program": "Lifeline",
+      "status": "hold-unavailable",
+      "url": "https://www.csolifeline.org/",
+      "reason": "No se pudo confirmar recepción actual en la fuente primaria."
+    },
+    {
+      "program": "Dignity for All",
+      "status": "hold-unverified-intake",
+      "url": "https://freedomhouse.org/programs/LGBTI-assistance",
+      "reason": "La descripción institucional no confirmó una convocatoria actualmente abierta."
+    },
+    {
+      "program": "ProtectDefenders — apoyo individual",
+      "status": "hold-channel",
+      "url": "https://protectdefenders.eu/protecting-defenders/",
+      "reason": "La vía central individual deriva a socios; no equivale a una convocatoria directa de fondos institucionales."
+    },
+    {
+      "program": "Mesas Regionales de Artesanía",
+      "status": "not-funding",
+      "url": "https://www.fondosdecultura.cl/fondos/ffop/lineas-de-concurso/convocatoria-candidaturas-representantes-de-las-mesas-regionales-de-artesania/",
+      "reason": "La fecha abierta corresponde a candidaturas de representación, no a subvenciones."
+    },
+    {
+      "program": "CNCR Asesorías 2027",
+      "status": "hold-scope",
+      "url": "https://www.cncr.gob.cl/noticias/se-amplia-el-plazo-de-postulacion-los-servicios-de-asesoria-e-intervencion-patrimonial",
+      "reason": "Convocatoria de servicios técnicos; no se presenta como dinero ni se publica sin definir inclusión de apoyos en especie."
+    },
+    {
+      "program": "NLnet Restack",
+      "status": "hold-conditional-geography",
+      "url": "https://nlnet.nl/restack/eligibility/",
+      "reason": "Exige dimensión europea fuerte; proyectos externos solo excepcionalmente por calidad y pericia únicas. No tratar Chile como elegible sin condiciones."
+    },
+    {
+      "program": "NLnet CodeSupply",
+      "status": "hold-eligibility-review",
+      "url": "https://nlnet.nl/codesupply/",
+      "reason": "Calendario vigente, pero falta cerrar revisión específica de elegibilidad internacional. No se heredan reglas de otros programas."
+    }
+  ],
+  "conflicts": [
+    {
+      "program": "Patrimonio Mundial 2027",
+      "preferredSource": "https://www.sfgp.gob.cl/fondos/subsidios-de-sitios-de-patrimonio-mundial/convocatorias/fondo-subsidios-de-patrimonio-0",
+      "otherSource": "https://www.propiedadintelectual.gob.cl/fondos/subsidios-de-sitios-de-patrimonio-mundial/convocatorias/fondo-subsidios-de-patrimonio-0",
+      "resolution": "La réplica indica cerrada; el propietario SFGP y las bases REX 1934 confirman apertura 02-12-2026 y cierre 14-01-2027. Se usan propietario y bases."
+    },
+    {
+      "program": "Cisco Youth Leadership 2027",
+      "resolution": "FAQ y términos discrepan en cantidad de finalistas; ese dato no se incorpora a la ficha. Reglas monetarias, elegibilidad y fechas se toman de los términos."
+    }
+  ]
+}
