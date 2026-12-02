@@ -155,6 +155,32 @@ registerEngagementTests(expectNoSeriousAccessibilityViolations)
 registerOrganizationVerificationTests(expectNoSeriousAccessibilityViolations)
 
 for (const width of [1280, 390]) {
+  test(`opening a funding detail from a scrolled list starts at the top at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    const base = { publicId: '11111111-1111-4111-8111-111111111111', slug: 'scroll-fund', title: 'Fondo de navegación',
+      summary: 'Convocatoria sintética para comprobar navegación.', sponsorName: 'Entidad de prueba',
+      currency: 'USD', minimumAmount: null, maximumAmount: 2500, openDate: null, closeDate: null,
+      deadlineType: 2, deadlinePrecision: 0, sourceName: 'Fuente de prueba', sourceUrl: 'https://example.invalid/fund',
+      publishedAtUtc: '2026-11-01T12:00:00Z', dataQualityScore: 95 }
+    await page.route('**/api/v1/funding-opportunities?*', route => route.fulfill({ json: {
+      items: Array.from({ length: 12 }, (_, index) => ({ ...base, publicId: String(index), title: `${base.title} ${index + 1}` })),
+      totalCount: 12, pageNumber: 1, pageSize: 12 } }))
+    await page.route('**/api/v1/funding-opportunities/scroll-fund*', route => route.fulfill({ json: {
+      ...base, description: 'Detalle sintético.', sponsorUrl: null, applicationUrl: null, eligibilityDescription: null,
+      requirements: null, objectives: null, requiresCofunding: null, externalId: null,
+      lastVerifiedAtUtc: '2026-11-01T12:00:00Z', funders: [] } }))
+    await page.goto('/funding')
+    const link = page.getByRole('link', { name: 'Ver ficha completa', exact: true }).last()
+    await link.scrollIntoViewIfNeeded()
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(300)
+    await link.click()
+    await expect(page.getByRole('heading', { name: base.title, exact: true })).toBeVisible()
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  })
+}
+
+for (const width of [1280, 390]) {
   test(`SQL resume shows a helpful wait and recovers at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 })
     let release!: () => void

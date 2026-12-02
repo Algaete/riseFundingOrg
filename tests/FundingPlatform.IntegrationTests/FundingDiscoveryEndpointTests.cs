@@ -22,7 +22,7 @@ public sealed class FundingDiscoveryEndpointTests(ApiFactory factory) : IClassFi
         var id = Guid.NewGuid();
         var classification = new FundingDiscoveryData(2, false, true, "https://example.invalid/evidence");
         var repository = new Repository { Items = [new(id, "original", "Original", "Summary", "Source",
-            "https://example.invalid", DateTimeOffset.UtcNow, 100, 200, "AUD", new(2027,1,1), classification, 5)] };
+            "https://example.invalid", DateTimeOffset.UtcNow, 100, 200, "AUD", new(2027,1,1), classification, 5, DeadlineType: 1, DeadlinePrecision: 2, CloseAtUtc: new DateTimeOffset(2027, 1, 1, 23, 59, 0, TimeSpan.Zero), DeadlineTimeZoneId: "Europe/London")] };
         var translations = new SummaryRepository();
         await using var app = factory.WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
         {
@@ -38,6 +38,10 @@ public sealed class FundingDiscoveryEndpointTests(ApiFactory factory) : IClassFi
         Assert.Equal(enabled && locale is not null ? "Traducido" : "Original", result!.Items[0].Title);
         Assert.Equal(classification, result.Items[0].Classification);
         Assert.Equal("AUD", result.Items[0].Currency);
+        Assert.Equal(1, result.Items[0].DeadlineType);
+        Assert.Equal(2, result.Items[0].DeadlinePrecision);
+        Assert.Equal(new DateTimeOffset(2027, 1, 1, 23, 59, 0, TimeSpan.Zero), result.Items[0].CloseAtUtc);
+        Assert.Equal("Europe/London", result.Items[0].DeadlineTimeZoneId);
         Assert.Equal(id, result.Items[0].Id);
         Assert.Equal(2, result.Page);
         Assert.Equal("agua", repository.Filters!.Query);

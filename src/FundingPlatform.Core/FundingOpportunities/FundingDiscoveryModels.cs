@@ -13,7 +13,8 @@ public sealed record FundingDiscoveryAdmin(Guid OpportunityId, string Title, int
 public sealed record FundingDiscoveryItem(Guid Id, string Slug, string Title, string? Summary, string SourceName,
     string SourceUrl, DateTimeOffset? LastVerifiedAtUtc, decimal? MinimumAmount, decimal? MaximumAmount,
     string? Currency, DateOnly? CloseDate, FundingDiscoveryData? Classification,
-    int ContentVersion = 0, FundingTranslationLocalization? Localization = null);
+    int ContentVersion = 0, FundingTranslationLocalization? Localization = null,
+    int DeadlineType = 0, int DeadlinePrecision = 0, DateTimeOffset? CloseAtUtc = null, string? DeadlineTimeZoneId = null);
 public sealed record FundingDiscoveryPage(IReadOnlyList<FundingDiscoveryItem> Items, long TotalCount, int Page, int PageSize)
 {
     // SQL FOR JSON omits empty subqueries. Keep the public contract as an array,

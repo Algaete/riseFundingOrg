@@ -1,6 +1,7 @@
+import { formatDate, formatDeadline, formatAmount } from './funding-display'
 import { FundingCover } from './funding-cover'
 import { FundingListLanguageNotice, FundingListTranslationLabel } from './funding-list-language'
-import { formatDateValue, formatMoneyValue } from '@/i18n/formats'
+import { formatDateValue } from '@/i18n/formats'
 import { FundingContentLanguageNotice } from './funding-content-language'
 import { useFundingContentLanguage } from './use-funding-content-language'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
@@ -35,33 +36,6 @@ import {
 
 const pageSize = 12
 
-function parseDate(value: string) {
-  return /^\d{4}-\d{2}-\d{2}$/.test(value)
-    ? new Date(`${value}T12:00:00Z`)
-    : new Date(value)
-}
-
-function formatDate(value: string | null) {
-  if (!value) return i18n.t('fundingCatalog.noDate')
-  const date = parseDate(value)
-  if (Number.isNaN(date.getTime())) return i18n.t('fundingCatalog.invalidDate')
-  return formatDateValue(value, {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  })
-}
-
-function formatDeadline(item: FundingOpportunityListItem) {
-  if (item.deadlineType === 2) return i18n.t('fundingCatalog.rollingIntake')
-  if (item.deadlinePrecision === 2 && item.closeAtUtc && item.deadlineTimeZoneId) {
-    const formatted = formatDateValue(item.closeAtUtc, { dateStyle: 'medium', timeStyle: 'short', hourCycle: 'h23', timeZone: item.deadlineTimeZoneId })
-    if (formatted !== i18n.t('formats.invalidDate')) return `${formatted} (${item.deadlineTimeZoneId})`
-  }
-  return formatDate(item.closeDate)
-}
-
 function formatDateTime(value: string | null) {
   if (!value) return i18n.t('fundingCatalog.noVerification')
   const date = new Date(value)
@@ -70,17 +44,6 @@ function formatDateTime(value: string | null) {
     dateStyle: 'medium',
     timeStyle: 'short',
   })
-}
-
-function formatAmount(opportunity: FundingOpportunityListItem) {
-  const { minimumAmount, maximumAmount, currency } = opportunity
-  const missing = i18n.t('fundingCatalog.noAmount')
-  const minimum = formatMoneyValue(minimumAmount, currency, missing)
-  const maximum = formatMoneyValue(maximumAmount, currency, missing)
-  if (minimum !== missing && maximum !== missing) return `${minimum} – ${maximum}`
-  if (maximum !== missing) return i18n.t('fundingCatalog.upTo', { amount: maximum })
-  if (minimum !== missing) return i18n.t('fundingCatalog.fromAmount', { amount: minimum })
-  return missing
 }
 
 function availability(opportunity: FundingOpportunityListItem) {
