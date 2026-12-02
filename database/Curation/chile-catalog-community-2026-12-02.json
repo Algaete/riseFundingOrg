@@ -288,6 +288,392 @@
         ]
       },
       "remoteApplication": 2
+    },
+    {
+      "id": "c9992026-0000-4000-8000-000000000004",
+      "slug": "thrasher-investigacion-pediatrica-2027",
+      "title": "Thrasher — Investigación clínica pediátrica 2027",
+      "funder": "Thrasher Research Fund",
+      "url": "https://www.thrasherresearch.org/al-thrasher-award?lang=eng",
+      "application": "https://portal.thrasherresearch.org/",
+      "expectedVersion": 0,
+      "currency": null,
+      "minAmount": null,
+      "maxAmount": null,
+      "amountStatus": 0,
+      "opened": null,
+      "closed": "2027-01-12",
+      "closeUtc": "2027-01-12T19:00:00",
+      "zone": "America/Denver",
+      "deadlineType": 1,
+      "deadlinePrecision": 2,
+      "globalScope": false,
+      "countryIds": [
+        152
+      ],
+      "regionIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "categories": [
+        4,
+        8
+      ],
+      "organizationTypes": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "legalEntityTypes": [],
+      "beneficiaries": [],
+      "projectTypes": [],
+      "languages": [
+        2
+      ],
+      "minimumOperatingYears": null,
+      "requiresLegalEntity": null,
+      "requiresPriorExperience": null,
+      "requiresCofunding": null,
+      "sourceVerifiedDate": "2026-12-02",
+      "fundingTypeId": 1,
+      "sources": [
+        "https://www.thrasherresearch.org/al-thrasher-award?lang=eng"
+      ],
+      "evidence": [
+        {
+          "field": "deadline",
+          "sourceUrl": "https://www.thrasherresearch.org/al-thrasher-award?lang=eng",
+          "note": "Ciclo Fall Decision 2027: concepto hasta 12-01-2027 a las 12:00 Mountain; no confundir con decisión de septiembre."
+        },
+        {
+          "field": "amount",
+          "sourceUrl": "https://www.thrasherresearch.org/al-thrasher-award?lang=eng",
+          "note": "La mediana y el monto generalmente no superado no son mínimos/máximos obligatorios."
+        }
+      ],
+      "funderUrl": "https://www.thrasherresearch.org/",
+      "summary": "Notas conceptuales para investigación clínica pediátrica, desde instituciones de cualquier país. Cierre: 12 de enero de 2027, mediodía Mountain Time.",
+      "description": "E.W. Al Thrasher: hasta tres años de investigación con hipótesis y aplicación clínica. Monto según presupuesto; mediana 2020–2025 de US$420.000 y aportes generalmente bajo US$600.000, sin límite rígido publicado.",
+      "eligibility": "Investigador principal con formación de nivel doctoral y experiencia pertinente, respaldado por una institución. Chile puede participar; revisar equivalencia de la formación y capacidad de investigación.",
+      "requirements": "Enviar nota conceptual; propuesta completa sólo por invitación. Estudios fuera del país del investigador deben incluir coinvestigador de cada país participante. Indirectos hasta 7% de costos directos.",
+      "restrictions": "No financia atención general, capacitación, programas conductuales, gastos generales, construcción, préstamos ni investigación sólo de mecanismos, tejidos fetales, células o modelos animales.",
+      "eligibilityPolicy": {
+        "sourceUrl": "https://www.thrasherresearch.org/al-thrasher-award?lang=eng",
+        "projectBudgetLimit": null,
+        "organizationAnnualBudgetLimit": null,
+        "requiredCategoryIds": [],
+        "requiredBeneficiaryTypeIds": [],
+        "manualRequirements": [
+          "Verificar investigador con nivel doctoral, experiencia y respaldo institucional; investigación clínica con resultados de salud infantil.",
+          "La primera etapa es conceptual; propuesta completa sólo por invitación. Revisar exclusiones y coinvestigadores locales."
+        ]
+      },
+      "remoteApplication": 2
+    },
+    {
+      "id": "c9992026-0000-4000-8000-000000000005",
+      "slug": "thrasher-early-career-2027",
+      "title": "Thrasher — Investigación pediátrica de carrera inicial 2027",
+      "funder": "Thrasher Research Fund",
+      "url": "https://www.thrasherresearch.org/early-career-award?lang=eng",
+      "application": "https://portal.thrasherresearch.org/",
+      "expectedVersion": 0,
+      "currency": "USD",
+      "minAmount": null,
+      "maxAmount": 26750,
+      "amountStatus": 1,
+      "opened": null,
+      "closed": "2027-03-16",
+      "closeUtc": "2027-03-16T18:00:00",
+      "zone": "America/Denver",
+      "deadlineType": 1,
+      "deadlinePrecision": 2,
+      "globalScope": false,
+      "countryIds": [
+        152
+      ],
+      "regionIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "categories": [
+        4,
+        8
+      ],
+      "organizationTypes": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "legalEntityTypes": [],
+      "beneficiaries": [],
+      "projectTypes": [],
+      "languages": [
+        2
+      ],
+      "minimumOperatingYears": null,
+      "requiresLegalEntity": null,
+      "requiresPriorExperience": null,
+      "requiresCofunding": null,
+      "sourceVerifiedDate": "2026-12-02",
+      "fundingTypeId": 1,
+      "sources": [
+        "https://www.thrasherresearch.org/early-career-award?lang=eng"
+      ],
+      "evidence": [
+        {
+          "field": "amount",
+          "sourceUrl": "https://www.thrasherresearch.org/early-career-award?lang=eng",
+          "note": "Presupuesto total máximo explícito USD26.750: 25.000 directos y hasta 7% indirectos."
+        },
+        {
+          "field": "eligibility/deadline",
+          "sourceUrl": "https://www.thrasherresearch.org/early-career-award?lang=eng",
+          "note": "Spring2027: 16-03-2027 a las 12:00 Mountain (horario de verano); mentor, trayectoria individual e institución internacional."
+        }
+      ],
+      "funderUrl": "https://www.thrasherresearch.org/",
+      "summary": "Investigación de salud infantil con mentor: hasta US$25.000 directos más 7% indirectos, máximo total US$26.750. Nota conceptual hasta el 16 de marzo de 2027.",
+      "description": "Financia hasta dos años de investigación de carrera inicial desde instituciones de cualquier país. El investigador, su mentor y la propuesta científica son evaluados; no es ayuda general a ONG.",
+      "eligibility": "Médicos en residencia/fellowship o egresados hasta un año antes del cierre; posdoctorados con doctorado obtenido hasta tres años antes. El fondo calcula elegibilidad por año y contempla extensiones autorizadas.",
+      "requirements": "Mentor obligatorio, con un solo beneficiario Early Career a la vez. Postular concepto al mediodía Mountain Time; propuesta completa por invitación. Aprobación ética IRB dentro de seis meses de la notificación del premio.",
+      "restrictions": "Excluye beneficiarios previos de este programa y ciertos apoyos NIH K/K12 o CTSA. Salario del investigador hasta US$12.500; revisar límites de viajes, publicaciones, equipos y exclusión de tejido fetal.",
+      "eligibilityPolicy": {
+        "sourceUrl": "https://www.thrasherresearch.org/early-career-award?lang=eng",
+        "projectBudgetLimit": null,
+        "organizationAnnualBudgetLimit": null,
+        "requiredCategoryIds": [],
+        "requiredBeneficiaryTypeIds": [],
+        "manualRequirements": [
+          "Validar etapa y fechas de formación del investigador con las reglas del fondo, mentor y respaldo institucional.",
+          "Revisar financiación NIH/CTSA, premios anteriores, costos admisibles y ética; propuesta completa sólo tras invitación."
+        ]
+      },
+      "remoteApplication": 2
+    },
+    {
+      "id": "c9992026-0000-4000-8000-000000000006",
+      "slug": "hilton-humanitarian-prize-2028",
+      "title": "Hilton Humanitarian Prize 2028 — Nominaciones",
+      "funder": "Conrad N. Hilton Foundation",
+      "url": "https://www.hiltonfoundation.org/work/humanitarian-prize/nominations/",
+      "application": "https://www.hiltonfoundation.org/work/humanitarian-prize/nominations/",
+      "expectedVersion": 0,
+      "currency": "USD",
+      "minAmount": 3000000,
+      "maxAmount": 3000000,
+      "amountStatus": 1,
+      "opened": "2026-05-01",
+      "closed": "2027-04-30",
+      "closeUtc": null,
+      "zone": null,
+      "deadlineType": 1,
+      "deadlinePrecision": 1,
+      "globalScope": false,
+      "countryIds": [
+        152
+      ],
+      "regionIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "categories": [
+        3,
+        4,
+        6
+      ],
+      "organizationTypes": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "legalEntityTypes": [],
+      "beneficiaries": [],
+      "projectTypes": [],
+      "languages": [
+        2
+      ],
+      "minimumOperatingYears": 5,
+      "requiresLegalEntity": true,
+      "requiresPriorExperience": true,
+      "requiresCofunding": null,
+      "sourceVerifiedDate": "2026-12-02",
+      "fundingTypeId": 2,
+      "sources": [
+        "https://www.hiltonfoundation.org/work/humanitarian-prize/nominations/",
+        "https://www.hiltonfoundation.org/work/humanitarian-prize/our-prize/"
+      ],
+      "evidence": [
+        {
+          "field": "deadline/eligibility",
+          "sourceUrl": "https://www.hiltonfoundation.org/work/humanitarian-prize/nominations/",
+          "note": "Ventana01-05-2026 a30-04-2027 corresponde2028; tercero independiente y requisitos financieros auditados."
+        },
+        {
+          "field": "amount",
+          "sourceUrl": "https://www.hiltonfoundation.org/work/humanitarian-prize/our-prize/",
+          "note": "Monto vigente del premio anunciado: USD3millones. No usar históricos de2,5millones ni presupuestos anuales del financiador."
+        }
+      ],
+      "funderUrl": "https://www.hiltonfoundation.org/",
+      "summary": "Premio humanitario anunciado de US$3 millones para una organización. Nominaciones de terceros hasta el 30 de abril de 2027 corresponden a la edición 2028.",
+      "description": "Reconoce logros demostrados para aliviar el sufrimiento humano. Admite organizaciones internacionales con condición benéfica equivalente; no es una subvención automática ni una autopostulación.",
+      "eligibility": "Organización independiente, legalmente establecida al menos cinco años, con cinco ejercicios consecutivos auditados y gastos superiores a US$750.000 en cada uno de sus dos últimos ejercicios auditados.",
+      "requirements": "Un tercero habilitado debe nominar y presentar carta firmada en inglés. La organización responde después a las solicitudes del premio; primera fase normalmente en cinco días hábiles.",
+      "restrictions": "Fundadores, personal pagado y familiares excluidos como nominadores; directores o voluntarios no remunerados pueden nominar bajo condiciones. Excluye sucursales, miembros de entidades matrices, proyectos patrocinados, anteriores ganadores y otras categorías de las bases.",
+      "eligibilityPolicy": {
+        "sourceUrl": "https://www.hiltonfoundation.org/work/humanitarian-prize/nominations/",
+        "projectBudgetLimit": null,
+        "organizationAnnualBudgetLimit": null,
+        "requiredCategoryIds": [],
+        "requiredBeneficiaryTypeIds": [],
+        "manualRequirements": [
+          "Confirmar independencia, antigüedad legal, cinco ejercicios auditados y gasto superior a US$750.000 en cada uno de los dos últimos; es un mínimo de gasto, no un límite máximo de presupuesto.",
+          "Necesita nominador habilitado externo; revisar conflictos y exclusiones. Nominación actual corresponde a edición 2028."
+        ]
+      },
+      "remoteApplication": 2
+    },
+    {
+      "id": "c9992026-0000-4000-8000-000000000007",
+      "slug": "amphibian-ark-emergencias",
+      "title": "Amphibian Ark — Emergencias de conservación ex situ",
+      "funder": "Amphibian Ark",
+      "url": "https://www.amphibianark.org/our-response/aark-granting-program/",
+      "application": "https://www.amphibianark.org/our-response/aark-granting-program/",
+      "expectedVersion": 0,
+      "currency": null,
+      "minAmount": null,
+      "maxAmount": null,
+      "amountStatus": 0,
+      "opened": null,
+      "closed": null,
+      "closeUtc": null,
+      "zone": null,
+      "deadlineType": 2,
+      "deadlinePrecision": 0,
+      "globalScope": false,
+      "countryIds": [
+        152
+      ],
+      "regionIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "categories": [
+        1
+      ],
+      "organizationTypes": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "legalEntityTypes": [],
+      "beneficiaries": [],
+      "projectTypes": [],
+      "languages": [
+        2
+      ],
+      "minimumOperatingYears": null,
+      "requiresLegalEntity": null,
+      "requiresPriorExperience": true,
+      "requiresCofunding": null,
+      "sourceVerifiedDate": "2026-12-02",
+      "fundingTypeId": 1,
+      "sources": [
+        "https://www.amphibianark.org/our-response/aark-granting-program/",
+        "https://www.amphibianark.org/fileadmin/uploads/aark/AArk_Templates/AArk_Emergency_Grants_Guidelines.pdf"
+      ],
+      "evidence": [
+        {
+          "field": "deadline",
+          "sourceUrl": "https://www.amphibianark.org/our-response/aark-granting-program/",
+          "note": "Sección Emergency grants mantiene recepción anual continua, diferenciada de programas/talleres cerrados."
+        },
+        {
+          "field": "eligibility/amount",
+          "sourceUrl": "https://www.amphibianark.org/fileadmin/uploads/aark/AArk_Templates/AArk_Emergency_Grants_Guidelines.pdf",
+          "note": "Guía páginas1–2: beneficiarios previos, emergencia, institución, correo, presupuesto y aportes; no publica tope monetario."
+        }
+      ],
+      "funderUrl": "https://www.amphibianark.org/",
+      "summary": "Ayuda durante el año para emergencias de conservación de anfibios fuera de su hábitat natural. La guía exige revisar antecedentes de financiación previa de AArk.",
+      "description": "Atiende fallas imprevistas graves y rescate urgente de poblaciones en peligro inmediato. Fondos limitados; monto no publicado. Los ciclos generales de programas y talleres de 2026 están cerrados.",
+      "eligibility": "Organizaciones e instituciones de cualquier país, incluidas ONG, con programas ex situ. La guía de emergencia se refiere a beneficiarios anteriores de AArk; confirmar con el fondo la admisibilidad de un rescate nuevo.",
+      "requirements": "Contactar al correo oficial de subvenciones y enviar propuesta en inglés: hasta dos páginas, presupuesto de una página en USD, calendario, evidencia de la emergencia y carta institucional. Cuenta bancaria institucional e informe posterior.",
+      "restrictions": "No financia mantenimiento previsible, alimentación, dotación ni operación rutinaria. Otros aportes solicitados deben estar asegurados antes del desembolso. La ficha cubre sólo emergencias, no reabre concursos generales.",
+      "eligibilityPolicy": {
+        "sourceUrl": "https://www.amphibianark.org/our-response/aark-granting-program/",
+        "projectBudgetLimit": null,
+        "organizationAnnualBudgetLimit": null,
+        "requiredCategoryIds": [],
+        "requiredBeneficiaryTypeIds": [],
+        "manualRequirements": [
+          "Confirmar financiación previa de AArk, evaluación de conservación y emergencia ex situ admisible; consultar antes si es un rescate nuevo.",
+          "Acreditar respaldo y cuenta institucional, evidencia de emergencia y otros aportes asegurados."
+        ]
+      },
+      "remoteApplication": 2
     }
   ]
 }

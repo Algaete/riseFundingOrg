@@ -6,7 +6,7 @@ using Microsoft.Data.SqlClient;
 
 internal static class CommunityCatalog
 {
-    internal const string Confirmation = "PUBLISH-THREE-COMMUNITY-CHILE-OPPORTUNITIES-20261202";
+    internal const string Confirmation = "PUBLISH-SEVEN-COMMUNITY-CHILE-OPPORTUNITIES-20261202";
     private const string Batch = "chile-catalog-community-2026-12-02";
 
     internal static async Task<int> RunAsync(string mode)
@@ -66,9 +66,9 @@ internal static class CommunityCatalog
                 throw new InvalidOperationException("Previously reviewed catalog changed.");
             if (local)
             {
-                if (result != new BatchResult(3, 0, 0)) throw new InvalidOperationException("Unexpected catalog counts.");
+                if (result != new BatchResult(7, 0, 0)) throw new InvalidOperationException("Unexpected catalog counts.");
                 var replay = await connection.QuerySingleAsync<BatchResult>(sql, new { CatalogJson = json }, transaction);
-                if (replay != new BatchResult(0, 0, 3)) throw new InvalidOperationException("Replay changed the catalog.");
+                if (replay != new BatchResult(0, 0, 7)) throw new InvalidOperationException("Replay changed the catalog.");
                 using (var publicRows = await connection.QueryMultipleAsync(
                     "dbo.FundingPlatform_usp_FundingOpportunity_Public_List", new { PageSize = 100 }, transaction,
                     commandType: CommandType.StoredProcedure))
@@ -89,7 +89,7 @@ internal static class CommunityCatalog
                             row.DeadlineTimeZoneId != fund.GetProperty("zone").GetString())
                             throw new InvalidOperationException($"Public SQL lost reviewed fields: {row.Slug}.");
                     }
-                    if (count != 62) throw new InvalidOperationException("Unexpected public catalog total.");
+                    if (count != 66) throw new InvalidOperationException("Unexpected public catalog total.");
                 }
                 await connection.ExecuteAsync("""
                     IF NOT EXISTS(SELECT 1 FROM dbo.FundingPlatform_FundingOpportunities WHERE PublicId='c9992026-0000-4000-8000-000000000001' AND MaxAmount=3000000 AND MinAmount IS NULL AND RequiresLegalEntity=1 AND RemoteApplication=1 AND CloseAtUtc='2026-12-11T17:00:00' AND EligibilityDescription LIKE N'%Valdivia%' AND Requirements LIKE N'%5%')
@@ -98,7 +98,15 @@ internal static class CommunityCatalog
                       THROW 57721,N'GFCF typical range confused with hard bounds or concept-note stage lost.',1;
                     IF NOT EXISTS(SELECT 1 FROM dbo.FundingPlatform_FundingOpportunities WHERE PublicId='c9992026-0000-4000-8000-000000000003' AND MaxAmount=230000000 AND RequiresCofunding=1 AND MinimumOperatingYears=2 AND RequiresPriorExperience IS NULL AND CloseAtUtc='2027-01-12T20:00:00' AND Requirements LIKE N'%30 días%' AND Restrictions LIKE N'%no reciben subsidio%')
                       THROW 57722,N'ANID prerequisites, requested cap or associated-entity restriction lost.',1;
-                    IF (SELECT COUNT(*) FROM dbo.FundingPlatform_FundingSources WHERE JSON_VALUE(ConfigurationJson,'$.curation')=N'chile-catalog-community-2026-12-02' AND JSON_VALUE(ConfigurationJson,'$.manualOnly')=N'true' AND ScheduleCron IS NULL)<>3
+                    IF NOT EXISTS(SELECT 1 FROM dbo.FundingPlatform_FundingOpportunities WHERE PublicId='c9992026-0000-4000-8000-000000000004' AND AmountStatus=0 AND MaxAmount IS NULL AND CloseAtUtc='2027-01-12T19:00:00' AND Requirements LIKE N'%invitación%')
+                      THROW 57724,N'Thrasher typical amounts or concept-paper deadline changed.',1;
+                    IF NOT EXISTS(SELECT 1 FROM dbo.FundingPlatform_FundingOpportunities WHERE PublicId='c9992026-0000-4000-8000-000000000005' AND MaxAmount=26750 AND CloseAtUtc='2027-03-16T18:00:00' AND Requirements LIKE N'%Mentor%' AND Restrictions LIKE N'%NIH%')
+                      THROW 57725,N'Early Career total cap, DST deadline or eligibility changed.',1;
+                    IF NOT EXISTS(SELECT 1 FROM dbo.FundingPlatform_FundingOpportunities WHERE PublicId='c9992026-0000-4000-8000-000000000006' AND MinAmount=3000000 AND MaxAmount=3000000 AND FundingTypeId=2 AND CloseAtUtc IS NULL AND DeadlinePrecision=1 AND CloseDate='2027-04-30' AND Title LIKE N'%2028%' AND EligibilityDescription LIKE N'%750.000%')
+                      THROW 57726,N'Hilton nomination cycle, cash prize or audit threshold changed.',1;
+                    IF NOT EXISTS(SELECT 1 FROM dbo.FundingPlatform_FundingOpportunities WHERE PublicId='c9992026-0000-4000-8000-000000000007' AND AmountStatus=0 AND DeadlineType=2 AND CloseDate IS NULL AND EligibilityDescription LIKE N'%anteriores de AArk%' AND Restrictions LIKE N'%rutinaria%')
+                      THROW 57727,N'AArk emergency eligibility confused with open general grant.',1;
+                    IF (SELECT COUNT(*) FROM dbo.FundingPlatform_FundingSources WHERE JSON_VALUE(ConfigurationJson,'$.curation')=N'chile-catalog-community-2026-12-02' AND JSON_VALUE(ConfigurationJson,'$.manualOnly')=N'true' AND ScheduleCron IS NULL)<>7
                       THROW 57723,N'Unexpected automated funding source.',1;
                     """, transaction: transaction);
                 using var batchDocument = JsonDocument.Parse(json);

@@ -33,7 +33,7 @@ if [[ "$mode" == '--apply-december' ]]; then
   [[ "${RF_CATALOG_DECEMBER_CONFIRMATION:-}" == 'PUBLISH-FOUR-REVIEWED-CHILE-OPPORTUNITIES-20261202' ]] || exit 64
 fi
 if [[ "$mode" == '--apply-community' ]]; then
-  [[ "${RF_CATALOG_COMMUNITY_CONFIRMATION:-}" == 'PUBLISH-THREE-COMMUNITY-CHILE-OPPORTUNITIES-20261202' ]] || exit 64
+  [[ "${RF_CATALOG_COMMUNITY_CONFIRMATION:-}" == 'PUBLISH-SEVEN-COMMUNITY-CHILE-OPPORTUNITIES-20261202' ]] || exit 64
 fi
 task_group='rg-rf-dev-ag26rf01'
 task_server='sql-rf-dev-ag26rf01-centralus'

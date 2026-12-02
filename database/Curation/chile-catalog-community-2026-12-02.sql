@@ -1,4 +1,4 @@
--- Three new reviewed funding lines. Existing catalog, profiles and history remain unchanged.
+-- Seven new reviewed funding lines. Existing catalog, profiles and history remain unchanged.
 -- Does not read user profiles or enable automatic harvesting.
 -- Must run in one caller-owned transaction. Exact IDs and versions fail closed.
 SET NOCOUNT ON;
@@ -13,20 +13,24 @@ DECLARE @Expected TABLE(PublicId UNIQUEIDENTIFIER PRIMARY KEY,Slug NVARCHAR(180)
 INSERT @Expected VALUES
  ('c9992026-0000-4000-8000-000000000001',N'fondave-valdivia-2027',0,0),
  ('c9992026-0000-4000-8000-000000000002',N'gfcf-filantropia-comunitaria-notas-conceptuales',0,0),
- ('c9992026-0000-4000-8000-000000000003',N'anid-idea-id-2027',0,0);
+ ('c9992026-0000-4000-8000-000000000003',N'anid-idea-id-2027',0,0),
+ ('c9992026-0000-4000-8000-000000000004',N'thrasher-investigacion-pediatrica-2027',0,0),
+ ('c9992026-0000-4000-8000-000000000005',N'thrasher-early-career-2027',0,0),
+ ('c9992026-0000-4000-8000-000000000006',N'hilton-humanitarian-prize-2028',0,0),
+ ('c9992026-0000-4000-8000-000000000007',N'amphibian-ark-emergencias',0,0);
 DECLARE @Input TABLE(PublicId UNIQUEIDENTIFIER PRIMARY KEY,Slug NVARCHAR(180),ExpectedVersion INT,Data NVARCHAR(MAX),IsCorrection BIT);
 INSERT @Input
  SELECT CONVERT(UNIQUEIDENTIFIER,JSON_VALUE(value,'$.id')),JSON_VALUE(value,'$.slug'),CONVERT(INT,JSON_VALUE(value,'$.expectedVersion')),value,0 FROM OPENJSON(@CatalogJson,'$.funds');
-IF (SELECT COUNT(*) FROM @Input)<>3 OR EXISTS(SELECT * FROM (SELECT PublicId,Slug,ExpectedVersion,IsCorrection FROM @Input EXCEPT SELECT * FROM @Expected) bad)
+IF (SELECT COUNT(*) FROM @Input)<>7 OR EXISTS(SELECT * FROM (SELECT PublicId,Slug,ExpectedVersion,IsCorrection FROM @Input EXCEPT SELECT * FROM @Expected) bad)
  THROW 56912,N'Catalog differs from exact reviewed targets.',1;
 DECLARE @Applied INT=(SELECT COUNT(*) FROM dbo.FundingPlatform_FundingOpportunityEditorialEvents ev WITH(UPDLOCK,HOLDLOCK)
  JOIN dbo.FundingPlatform_FundingOpportunities o ON o.Id=ev.FundingOpportunityId JOIN @Expected e ON e.PublicId=o.PublicId
  WHERE ev.IdempotencyKeyHash=@Key);
 IF @Applied>0
 BEGIN
- IF @Applied<>3 OR EXISTS(SELECT 1 FROM dbo.FundingPlatform_FundingOpportunityEditorialEvents ev JOIN dbo.FundingPlatform_FundingOpportunities o ON o.Id=ev.FundingOpportunityId JOIN @Expected e ON e.PublicId=o.PublicId WHERE ev.IdempotencyKeyHash=@Key AND ev.RequestHash<>@Hash)
+ IF @Applied<>7 OR EXISTS(SELECT 1 FROM dbo.FundingPlatform_FundingOpportunityEditorialEvents ev JOIN dbo.FundingPlatform_FundingOpportunities o ON o.Id=ev.FundingOpportunityId JOIN @Expected e ON e.PublicId=o.PublicId WHERE ev.IdempotencyKeyHash=@Key AND ev.RequestHash<>@Hash)
   THROW 56913,N'Partial or changed catalog batch detected.',1;
- SELECT 0 AS InsertedCount,0 AS UpdatedCount,3 AS AlreadyAppliedCount;
+ SELECT 0 AS InsertedCount,0 AS UpdatedCount,7 AS AlreadyAppliedCount;
  RETURN;
 END;
 IF EXISTS(SELECT 1 FROM @Expected e LEFT JOIN dbo.FundingPlatform_FundingOpportunities o WITH(UPDLOCK,HOLDLOCK) ON o.PublicId=e.PublicId
@@ -149,6 +153,6 @@ CROSS APPLY(SELECT (SELECT @Batch AS curation,JSON_QUERY(o.EligibilityPolicyJson
  JSON_QUERY(c.Data) AS editorialReview FOR JSON PATH,WITHOUT_ARRAY_WRAPPER) AS SnapshotJson) s;
 INSERT dbo.FundingPlatform_FundingOpportunityEditorialEvents(EventId,FundingOpportunityId,ContentVersion,FromStatus,ToStatus,ActionCode,ActorUserId,Reason,IdempotencyKeyHash,RequestHash,ResultRowVersion,ResultPublishedAtUtc,ResultReviewedAtUtc,CreatedAtUtc)
 SELECT NEWID(),o.Id,o.ContentVersion,CASE WHEN c.WasNew=1 THEN 0 ELSE 2 END,o.PublicationStatus,N'CuratedBatch',NULL,@Batch,@Key,@Hash,o.RowVersion,o.PublishedAtUtc,o.ReviewedAtUtc,@Now FROM @Changed c JOIN dbo.FundingPlatform_FundingOpportunities o ON o.Id=c.Id;
-IF (SELECT COUNT(*) FROM @Changed c JOIN dbo.FundingPlatform_ifn_FundingOpportunityPublicReady() p ON p.FundingOpportunityId=c.Id)<>3
+IF (SELECT COUNT(*) FROM @Changed c JOIN dbo.FundingPlatform_ifn_FundingOpportunityPublicReady() p ON p.FundingOpportunityId=c.Id)<>7
  THROW 56919,N'Edited opportunities failed publication readiness; roll back.',1;
 SELECT SUM(CONVERT(INT,WasNew)) AS InsertedCount,SUM(CASE WHEN WasNew=0 THEN 1 ELSE 0 END) AS UpdatedCount,0 AS AlreadyAppliedCount FROM @Changed;
