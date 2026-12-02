@@ -21,6 +21,35 @@ public sealed class SecurePdfTextExtractorTests
         Assert.Equal(1, result.PageCount);
     }
 
+    [Theory]
+    [InlineData(2)]
+    [InlineData(20)]
+    public async Task Page_separators_do_not_make_an_image_only_pdf_readable(int pages)
+    {
+        var bytes = BuildPdf(null, pages);
+        await using var source = Read(bytes);
+        var result = await new SecurePdfTextExtractor().ExtractPdfAsync(
+            source, Policy(bytes.Length) with { MaximumPages = 25 }, CancellationToken.None);
+
+        Assert.Equal(string.Empty, result.Text);
+        Assert.Equal(0, result.CharacterCount);
+        Assert.True(result.CompletedWithErrors);
+        Assert.Equal(pages, result.PageCount);
+        Assert.Equal(System.Security.Cryptography.SHA256.HashData([]), result.ExtractedTextHash);
+    }
+
+    [Fact]
+    public async Task Meaningful_text_on_multiple_pages_is_preserved()
+    {
+        var bytes = BuildPdf("Funding requirements", 2);
+        await using var source = Read(bytes);
+        var result = await new SecurePdfTextExtractor().ExtractPdfAsync(
+            source, Policy(bytes.Length), CancellationToken.None);
+
+        Assert.Equal("Funding requirements\nFunding requirements", result.Text);
+        Assert.False(result.CompletedWithErrors);
+    }
+
     [Fact]
     public async Task Extracted_text_is_bounded_after_pdf_materialization()
     {
@@ -64,34 +93,38 @@ public sealed class SecurePdfTextExtractorTests
                 source, Policy(bytes.Length), cancellation.Token));
     }
 
-    private static byte[] BuildPdf(string? text)
+    private static byte[] BuildPdf(string? text, int pages = 1)
     {
         var content = text is null
             ? string.Empty
             : $"BT /F1 12 Tf 40 760 Td ({text}) Tj ET";
-        var objects = new[]
+        var kids = string.Join(' ', Enumerable.Range(0, pages).Select(i => $"{4 + i * 2} 0 R"));
+        var objects = new List<string>
         {
             "<< /Type /Catalog /Pages 2 0 R >>",
-            "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-            "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] " +
-            "/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
-            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-            $"<< /Length {Encoding.ASCII.GetByteCount(content)} >>\nstream\n{content}\nendstream"
+            $"<< /Type /Pages /Kids [{kids}] /Count {pages} >>",
+            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"
         };
+        for (var index = 0; index < pages; index++)
+        {
+            objects.Add("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] " +
+                        $"/Resources << /Font << /F1 3 0 R >> >> /Contents {5 + index * 2} 0 R >>");
+            objects.Add($"<< /Length {Encoding.ASCII.GetByteCount(content)} >>\nstream\n{content}\nendstream");
+        }
         var pdf = new StringBuilder("%PDF-1.4\n");
         var offsets = new List<int> { 0 };
-        for (var index = 0; index < objects.Length; index++)
+        for (var index = 0; index < objects.Count; index++)
         {
             offsets.Add(Encoding.ASCII.GetByteCount(pdf.ToString()));
             pdf.Append(index + 1).Append(" 0 obj\n")
                 .Append(objects[index]).Append("\nendobj\n");
         }
         var xrefOffset = Encoding.ASCII.GetByteCount(pdf.ToString());
-        pdf.Append("xref\n0 6\n0000000000 65535 f \n");
-        for (var index = 1; index <= 5; index++)
+        pdf.Append($"xref\n0 {objects.Count + 1}\n0000000000 65535 f \n");
+        for (var index = 1; index <= objects.Count; index++)
             pdf.Append(offsets[index].ToString("D10", System.Globalization.CultureInfo.InvariantCulture))
                 .Append(" 00000 n \n");
-        pdf.Append("trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n")
+        pdf.Append($"trailer\n<< /Size {objects.Count + 1} /Root 1 0 R >>\nstartxref\n")
             .Append(xrefOffset).Append("\n%%EOF\n");
         return Encoding.ASCII.GetBytes(pdf.ToString());
     }
@@ -106,7 +139,7 @@ public sealed class SecurePdfTextExtractorTests
     private static SourceDocumentExtractionPolicy Policy(long maximumBytes)
     {
         const string code = "fundingplatform-pdf-text";
-        const string version = "1-pdfpig-0.1.15";
+        const string version = FundingPlatform.Infrastructure.SourceDocuments.Configuration.SourceDocumentExtractionOptions.ParserVersion;
         const int maximumCharacters = 500;
         const int maximumPages = 10;
         const int maximumUtf8Bytes = 2_000;

@@ -1,0 +1,43 @@
+{
+  "datasetVersion": "chile-full-pdf-2026-12-02-v1",
+  "asOf": "2026-12-02",
+  "cases": [
+    {
+      "id": "fondave-2027-pdf",
+      "file": "fondave.pdf",
+      "sourceUrl": "https://munivaldivia.cl/wp-content/uploads/2026/11/Bases-FONDAVE-2027_compressed-1.pdf",
+      "sourceSha256": "ffada8e5fb7813fc9835a9611d4d5eb4ab2fee97b80ebd0fb022d49c79604b1c",
+      "pageCount": 20,
+      "requestedFields": [
+        "cashMax",
+        "currency"
+      ]
+    },
+    {
+      "id": "anid-idea-2027-pdf",
+      "file": "anid.pdf",
+      "sourceUrl": "https://s3.us-east-1.amazonaws.com/documentos.anid.cl/investigacion-aplicada/2027/IDeAID/Bases_IDeA_ID_2027_consolidado.pdf",
+      "sourceSha256": "a722f3d714ed80bbd51053587f4608199f48788b4f45a8433532143897f638e0",
+      "pageCount": 93,
+      "requestedFields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "privateInstitutionMinimumYears",
+        "beneficiaryPercentOfRequestedSubsidy",
+        "associatedPercentOfRequestedSubsidy"
+      ]
+    },
+    {
+      "id": "amphibian-emergency-pdf",
+      "file": "amphibian-emergency.pdf",
+      "sourceUrl": "https://www.amphibianark.org/fileadmin/uploads/aark/AArk_Templates/AArk_Emergency_Grants_Guidelines.pdf",
+      "sourceSha256": "27c617163a4034c3aa19087df46129250a164dc364a13ff77007db2f2e049c11",
+      "pageCount": 2,
+      "requestedFields": [
+        "cashMax",
+        "currency"
+      ]
+    }
+  ]
+}
