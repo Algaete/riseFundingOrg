@@ -53,7 +53,15 @@ del procedimiento no afirma que una etapa pendiente ya se haya publicado.
 
 No se activan IA pagada, descubrimiento periódico, adjuntos, cobros ni dominio.
 
-El workflow de CI admite también ejecución manual del mismo conjunto de pruebas.
-Se añade porque el PR 39 no generó checks al crearse ni al reabrirse pese a tener
-Actions y el workflow activos. No se cambian permisos ni se omiten jobs. Antes de
-publicar se exige CI correcto para el SHA exacto, con independencia del disparador.
+## Bloqueo externo de publicación
+
+GitHub reportó el 02-12-2026 una incidencia de Webhooks y Actions, con ejecuciones
+que se retrasan o no arrancan: [incidente oficial](https://www.githubstatus.com/incidents/121bhnw0ptrb).
+El PR 39 no generó checks al crearse ni al reabrirse. Se probó un disparo manual,
+aceptado por la API, pero sin ejecución visible; no se conserva un cambio al
+workflow porque la causa está en el servicio externo. No se fusiona ni se publica
+sin las comprobaciones del commit exacto.
+
+El preflight real de Azure fue correcto: 1 migración/1 lote, 68 smokes, 23 checks
+de mapa y 13 de traducciones. Todos los cambios se revirtieron y la regla temporal
+de una IP se retiró. La migración 068 aún no está aplicada definitivamente.
