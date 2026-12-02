@@ -65,3 +65,18 @@ sin las comprobaciones del commit exacto.
 El preflight real de Azure fue correcto: 1 migración/1 lote, 68 smokes, 23 checks
 de mapa y 13 de traducciones. Todos los cambios se revirtieron y la regla temporal
 de una IP se retiró. La migración 068 aún no está aplicada definitivamente.
+
+## Revisión visual local completada
+
+Chrome nativo confirmó en la compilación local el salto al encabezado al abrir la
+ficha regular de Het Actiefonds desde el final del catálogo. El explorador mostró
+los tres resultados, sus importes máximos con «Hasta» y «Recepción continua».
+En una vista de 390 × 844 se verificaron los textos legibles y la apertura de la
+ficha desde resultados desplazados. Se restauró la vista normal y se cerraron las
+herramientas de desarrollo. Las capturas y `visual-review.json` registran los casos.
+
+La vista utiliza una captura de los 55 registros públicos; los cuatro campos de
+plazo del explorador se completan desde la lista pública canónica para representar
+el contrato propuesto. Esto valida la presentación y navegación local, no el
+release en Azure. No se ejecutó aún la suite E2E de navegador; quedó incorporada y
+comprobada en tipos. La revisión visual de Azure sigue pendiente de la publicación.
