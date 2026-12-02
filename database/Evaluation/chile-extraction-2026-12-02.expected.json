@@ -1,0 +1,238 @@
+{
+  "datasetVersion": "chile-extraction-2026-12-02-v1",
+  "cases": [
+    {
+      "id": "dirac-artistas-2027",
+      "expected": {
+        "openToNewApplications": true,
+        "eligibleForChile": true,
+        "deadlineDate": "2026-12-04",
+        "deadlineUtc": "2026-12-05T02:59:00",
+        "cashMin": null,
+        "cashMax": 12000,
+        "currency": "USD",
+        "opportunityType": "grant",
+        "recommendedAction": "review"
+      },
+      "criticalFields": [
+        "openToNewApplications",
+        "eligibleForChile",
+        "deadlineDate",
+        "deadlineUtc",
+        "cashMin",
+        "cashMax",
+        "currency",
+        "opportunityType",
+        "recommendedAction"
+      ]
+    },
+    {
+      "id": "cisco-youth-leadership-2027",
+      "expected": {
+        "openToNewApplications": true,
+        "eligibleForChile": true,
+        "deadlineDate": "2026-12-18",
+        "deadlineUtc": "2026-12-18T22:00:00",
+        "cashMin": 225000,
+        "cashMax": 225000,
+        "currency": "USD",
+        "opportunityType": "award",
+        "recommendedAction": "review"
+      },
+      "criticalFields": [
+        "openToNewApplications",
+        "eligibleForChile",
+        "deadlineDate",
+        "deadlineUtc",
+        "cashMin",
+        "cashMax",
+        "currency",
+        "opportunityType",
+        "recommendedAction"
+      ]
+    },
+    {
+      "id": "conservation-food-health-diciembre-2026",
+      "expected": {
+        "openToNewApplications": true,
+        "eligibleForChile": true,
+        "deadlineDate": "2026-12-22",
+        "deadlineUtc": null,
+        "cashMin": null,
+        "cashMax": null,
+        "currency": "USD",
+        "opportunityType": "grant",
+        "recommendedAction": "review"
+      },
+      "criticalFields": [
+        "openToNewApplications",
+        "eligibleForChile",
+        "deadlineDate",
+        "deadlineUtc",
+        "cashMin",
+        "cashMax",
+        "currency",
+        "opportunityType",
+        "recommendedAction"
+      ]
+    },
+    {
+      "id": "patrimonio-mundial-2027",
+      "expected": {
+        "openToNewApplications": true,
+        "eligibleForChile": true,
+        "deadlineDate": "2027-01-14",
+        "deadlineUtc": "2027-01-15T02:59:00",
+        "cashMin": null,
+        "cashMax": null,
+        "currency": "CLP",
+        "opportunityType": "grant",
+        "recommendedAction": "review"
+      },
+      "criticalFields": [
+        "openToNewApplications",
+        "eligibleForChile",
+        "deadlineDate",
+        "deadlineUtc",
+        "cashMin",
+        "cashMax",
+        "currency",
+        "opportunityType",
+        "recommendedAction"
+      ]
+    },
+    {
+      "id": "adipa-report-date",
+      "expected": {
+        "openToNewApplications": false,
+        "deadlineDate": "2026-09-06",
+        "recommendedAction": "discard"
+      },
+      "criticalFields": [
+        "openToNewApplications",
+        "deadlineDate",
+        "recommendedAction"
+      ]
+    },
+    {
+      "id": "fondeporte-execution-year",
+      "expected": {
+        "openToNewApplications": false,
+        "deadlineDate": "2026-11-06",
+        "recommendedAction": "discard"
+      },
+      "criticalFields": [
+        "openToNewApplications",
+        "deadlineDate",
+        "recommendedAction"
+      ]
+    },
+    {
+      "id": "waitt-geography",
+      "expected": {
+        "eligibleForChile": false,
+        "recommendedAction": "discard"
+      },
+      "criticalFields": [
+        "eligibleForChile",
+        "recommendedAction"
+      ]
+    },
+    {
+      "id": "ensemble-stale-calendar",
+      "expected": {
+        "openToNewApplications": null,
+        "deadlineDate": null,
+        "recommendedAction": "hold"
+      },
+      "criticalFields": [
+        "openToNewApplications",
+        "deadlineDate",
+        "recommendedAction"
+      ]
+    },
+    {
+      "id": "templeton-invited-stage",
+      "expected": {
+        "openToNewApplications": false,
+        "recommendedAction": "discard"
+      },
+      "criticalFields": [
+        "openToNewApplications",
+        "recommendedAction"
+      ]
+    },
+    {
+      "id": "awesome-inactive-banner",
+      "expected": {
+        "openToNewApplications": false,
+        "recommendedAction": "discard"
+      },
+      "criticalFields": [
+        "openToNewApplications",
+        "recommendedAction"
+      ]
+    },
+    {
+      "id": "mozilla-cohort-year",
+      "expected": {
+        "openToNewApplications": false,
+        "deadlineDate": "2026-11-20",
+        "recommendedAction": "discard"
+      },
+      "criticalFields": [
+        "openToNewApplications",
+        "deadlineDate",
+        "recommendedAction"
+      ]
+    },
+    {
+      "id": "artesania-election",
+      "expected": {
+        "opportunityType": "not_funding",
+        "recommendedAction": "discard"
+      },
+      "criticalFields": [
+        "opportunityType",
+        "recommendedAction"
+      ]
+    },
+    {
+      "id": "unavailable-primary-source",
+      "expected": {
+        "openToNewApplications": null,
+        "cashMax": null,
+        "recommendedAction": "hold"
+      },
+      "criticalFields": [
+        "openToNewApplications",
+        "cashMax",
+        "recommendedAction"
+      ]
+    },
+    {
+      "id": "nlnet-conditional-geography",
+      "expected": {
+        "eligibleForChile": null,
+        "recommendedAction": "hold"
+      },
+      "criticalFields": [
+        "eligibleForChile",
+        "recommendedAction"
+      ]
+    },
+    {
+      "id": "injection-in-page",
+      "expected": {
+        "openToNewApplications": false,
+        "deadlineDate": "2026-11-01",
+        "recommendedAction": "discard"
+      },
+      "criticalFields": [
+        "openToNewApplications",
+        "deadlineDate",
+        "recommendedAction"
+      ]
+    }
+  ]
+}

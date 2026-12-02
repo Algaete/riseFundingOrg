@@ -48,6 +48,11 @@ jobs:
       - name: Compile the bounded pilot catalog publisher
         run: dotnet build tools/FundingPlatform.PilotCatalog --configuration Release -m:1 /nodeReuse:false
 
+      - name: Validate offline extraction fixtures and scoring safeguards (no AI calls)
+        run: |
+          python3 tools/offline_ai/evaluate.py validate
+          python3 -m unittest discover -s tests/offline_ai -v
+
       - name: Integration tests
         run: >-
           dotnet test tests/FundingPlatform.IntegrationTests/FundingPlatform.IntegrationTests.csproj
