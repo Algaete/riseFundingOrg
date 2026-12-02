@@ -10,6 +10,7 @@ export interface DiscoveryClassification { funderKind: number | null; requiresCo
 export interface ClassificationAdmin { opportunityId: string; title: string; contentVersion: number; reviewedContentVersion: number | null; data: DiscoveryClassification | null; eTag: string | null; sourceUrls: string[] }
 export interface FundingExplorerPage { items: { id: string; title: string; slug: string; summary: string | null; sourceName: string; sourceUrl: string; lastVerifiedAtUtc: string | null;
   minimumAmount: number | null; maximumAmount: number | null; currency: string | null; closeDate: string | null; classification: DiscoveryClassification | null;
+  deadlineType?: number; deadlinePrecision?: number; closeAtUtc?: string | null; deadlineTimeZoneId?: string | null;
   localization?: FundingLocalization | null }[]; totalCount: number; page: number; pageSize: number }
 export const fundingDiscoveryApi = {
   catalogs: (signal?: AbortSignal) => apiClient.get<FundingDiscoveryCatalogs>('funding-discovery/catalogs', { signal }),

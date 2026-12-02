@@ -4,6 +4,8 @@
 
 **Propósito:** reunir las decisiones que debe tomar la dueña del producto antes del lanzamiento. Este documento no incluye programación, infraestructura ni configuraciones técnicas.
 
+**Decisiones confirmadas en la conversación, incorporadas el 02-12-2026:** piloto exclusivamente en Chile; eslogan «Conectamos tu causa con oportunidades»; presupuesto máximo total de infraestructura y servicios de US$200 mensuales, excluyendo desarrollo y comisiones por ventas. Nombre definitivo, dominio y fecha del piloto siguen pendientes.
+
 **Instrucciones:** completar cada sección con respuestas breves. Si una decisión aún no está tomada, indicar `Pendiente` y una fecha estimada.
 
 ---
@@ -11,9 +13,9 @@
 ## 1. Identidad del producto
 
 - **Nombre definitivo de la plataforma:**
-- **Frase o eslogan principal:**
+- **Frase o eslogan principal:** Conectamos tu causa con oportunidades.
 - **Nombre de la empresa o persona responsable:**
-- **País principal de operación:**
+- **País principal de operación:** Chile durante la marcha blanca.
 - **Dominio web deseado:**
 - **Alternativas de dominio, si el primero no está disponible:**
 - **Logo disponible:** Sí / No
@@ -32,7 +34,7 @@
   - Emprendimientos sociales
   - Personas naturales
   - Otras:
-- ¿La plataforma comenzará solamente en Chile o incluirá otros países?
+- ¿La plataforma comenzará solamente en Chile o incluirá otros países? Exclusivamente Chile durante el piloto.
 - ¿Qué tamaños de organización son prioritarios?
 - ¿Quién será el usuario habitual dentro de una organización?
 - ¿Cuál es el principal problema que la plataforma debe resolver para ese usuario?

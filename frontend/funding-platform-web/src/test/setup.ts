@@ -27,3 +27,6 @@ Object.defineProperty(window, 'matchMedia', {
     dispatchEvent: vi.fn(),
   })),
 })
+
+// JSDOM does not implement viewport movement; browser tests cover actual scrolling.
+window.scrollTo = vi.fn()

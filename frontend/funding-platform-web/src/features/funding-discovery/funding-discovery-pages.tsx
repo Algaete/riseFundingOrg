@@ -7,7 +7,8 @@ import { useTranslation } from 'react-i18next'
 import { Field, Feedback, LoadState, Paging, button, control, panel, useCollaborationActor } from '@/features/collaboration/collaboration-ui'
 import { executeEditorialCommand } from '@/features/funding/editorial-command-cache'
 import { catalogName } from '@/i18n/catalog-labels'
-import { formatDateValue, formatMoneyValue } from '@/i18n/formats'
+import { formatDateValue } from '@/i18n/formats'
+import { formatAmount, formatDeadline } from '@/features/funding/funding-display'
 import { fundingDiscoveryApi, type ClassificationAdmin, type DiscoveryClassification } from './funding-discovery-api'
 
 import { PartnerGeographyFields } from './partner-geography-fields'
@@ -55,8 +56,8 @@ export function FundingExplorerPage() {
         <FundingListTranslationLabel localization={item.localization} />
         <p>{item.classification?.funderKind ? t(`fundingDiscovery.kinds.${item.classification.funderKind as 1 | 2 | 3 | 4 | 5 | 6}`) : t('fundingDiscovery.unknown')}</p>
         {booleanFields.map(key => <p key={key}>{t(`fundingDiscovery.${key}`)}: {t(`fundingDiscovery.${item.classification?.[key] === null || item.classification?.[key] === undefined ? 'unknown' : item.classification[key] ? 'yes' : 'no'}`)}</p>)}
-        <p>{item.minimumAmount === null && item.maximumAmount === null ? t('fundingDiscovery.unknown') : `${item.minimumAmount === null ? '—' : formatMoneyValue(item.minimumAmount, item.currency)} – ${item.maximumAmount === null ? '—' : formatMoneyValue(item.maximumAmount, item.currency)}`}</p>
-        <p>{t('fundingDiscovery.closingTo')}: {item.closeDate ? formatDateValue(item.closeDate) : t('fundingDiscovery.unknown')}</p>
+        <p>{formatAmount(item)}</p>
+        <p>{t('fundingDiscovery.closingTo')}: {formatDeadline(item)}</p>
         <p>{item.lastVerifiedAtUtc ? t('fundingDiscovery.updated', { date: formatDateValue(item.lastVerifiedAtUtc) }) : t('fundingDiscovery.neverVerified')}</p>
         <SafeSource url={item.sourceUrl} label={`${t('fundingDiscovery.source')}: ${item.sourceName}`} />
         <nav className="flex flex-wrap gap-3"><Link className={button} to={`/funding/${encodeURIComponent(item.slug)}`}>{t('fundingDiscovery.view')}</Link><Link className={button} to={`/matching/ecosystem?kind=4&id=${item.id}`}>{t('fundingDiscovery.matching')}</Link></nav>

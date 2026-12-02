@@ -1,6 +1,6 @@
 import { ChevronDown, LayoutDashboard, LogIn, Menu, Search, X } from 'lucide-react'
 import { useRef, useState } from 'react'
-import { Link, Outlet, useLocation } from 'react-router-dom'
+import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import { BrandMark } from '@/components/brand-mark'
@@ -91,6 +91,7 @@ export function PublicLayout() {
       {/* Until their translation block is complete, inner pages remain Spanish. */}
       <main lang={translatedDiscovery || /^\/stories\/[^/]+\/?$/.test(pathname) || translatedPaths.has(pathname.toLowerCase().replace(/\/+$/, '') || '/') ? undefined : 'es'}>
         <Outlet />
+        <ScrollRestoration />
       </main>
       {isHome ? <footer className="home-footer"><strong>{t('home.footer.title')}</strong><span>{t('home.footer.subtitle')}</span><ContactLink /></footer>
         : <footer className="space-y-3 border-t px-4 py-8 text-center text-sm text-muted-foreground"><p>{t('layout.footer')}</p><ContactLink /></footer>}
