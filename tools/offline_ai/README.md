@@ -4,9 +4,11 @@ Para la prueba posterior con **tres PDF completos (115 páginas)**, el parser re
 
 La siguiente etapa añade [OCR local y revisión visual de los dos PDF escaneados](../../docs/runbooks/local-ocr-evaluation-2026-12-03.md): 22 páginas, correcciones explícitas y exportación bloqueada si quedan páginas retenidas. Las capturas originales se conservan y no se confunde la confianza del OCR con precisión comprobada.
 
+El [ensayo acotado con proveedor](../../docs/runbooks/bounded-model-evaluation-2026-12-03.md) ya está preparado para esos documentos: cinco consultas y 32 comprobaciones críticas. `model_evaluation.py prepare`, `plan` y `score` son locales; **solo su comando explícito `run` accede a OpenAI**, con credencial y huella del plan revisado. No está conectado al runtime ni a CI. La ejecución real sigue pendiente de configurar la cuenta de API; las pruebas simuladas no acreditan precisión de IA.
+
 Este primer banco comprueba el contrato de resultados y errores editoriales críticos sobre **15 notas resumidas y revisadas**, fechadas al 02-12-2026. No es un extractor de páginas/PDF, no prueba OCR ni la calidad de un modelo real. Las fuentes y descartes están en `database/Curation/chile-catalog-research-2026-12-02.json`.
 
-El programa solo lee archivos locales. No consulta redes, proveedores, credenciales, perfiles de ONG ni SQL, y no publica fichas. La IA y el matching semántico continúan desactivados. Está separado de las evaluaciones de ranking semántico existentes: mide extracción editorial, no Recall@10 ni calidad de recomendaciones.
+El programa `evaluate.py` solo lee archivos locales. No consulta redes, proveedores, credenciales, perfiles de ONG ni SQL, y no publica fichas. La IA y el matching semántico continúan desactivados. Está separado de las evaluaciones de ranking semántico existentes: mide extracción editorial, no Recall@10 ni calidad de recomendaciones.
 
 ## Ejecución
 

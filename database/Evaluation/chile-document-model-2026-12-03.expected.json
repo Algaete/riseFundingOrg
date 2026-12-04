@@ -1,0 +1,38 @@
+{
+  "version": "chile-document-model-evaluation-2026-12-03-v1",
+  "referenceKind": "assistant-reviewed-public-PDF-facts-not-independent-holdout",
+  "editorialHumanReviewRequired": true,
+  "notes": [
+    "All 32 field observations are critical: ANID 6, FONDAVE 6 x 2 inputs, Amphibian 7 x 2 inputs.",
+    "The same PDF-grounded reference is used for raw and corrected OCR. Raw OCR may fail to preserve the facts; a mismatch does not alone establish model error.",
+    "Amphibian p1 says less than one page, p2 prints budget (≤1 page). The raw OCR loses the inclusive symbol. Keep the PDF conflict; do not infer a monetary maximum from limited funding.",
+    "FONDAVE 100 million is the aggregate pool, 3 million is per project. ANID cofunding percentages use requested subsidy, not total costs."
+  ],
+  "documents": {
+    "anid-idea-2027-pdf": {
+      "cashMax": {"status": "known", "value": 230000000},
+      "currency": {"status": "known", "value": "CLP"},
+      "eligibleForChile": {"status": "known", "value": true},
+      "privateInstitutionMinimumYears": {"status": "known", "value": 2},
+      "beneficiaryPercentOfRequestedSubsidy": {"status": "known", "value": 30},
+      "associatedPercentOfRequestedSubsidy": {"status": "known", "value": 15}
+    },
+    "fondave-2027-pdf": {
+      "cashMax": {"status": "known", "value": 3000000},
+      "publicityMinimumPercent": {"status": "known", "value": 5},
+      "honorariaMaximumPercent": {"status": "known", "value": 50},
+      "hourlyHonorariaCashMax": {"status": "known", "value": 25000},
+      "physicalSubmissionRequired": {"status": "known", "value": true},
+      "localDomicileRequired": {"status": "known", "value": true}
+    },
+    "amphibian-emergency-pdf": {
+      "cashMax": {"status": "unknown", "value": null},
+      "currency": {"status": "known", "value": "USD"},
+      "pastRecipientRequired": {"status": "known", "value": true},
+      "employerLetterRequired": {"status": "known", "value": true},
+      "proposalBodyMaxPages": {"status": "known", "value": 2},
+      "submissionLanguage": {"status": "known", "value": "en"},
+      "budgetAllowsOneFullPage": {"status": "conflict", "value": null}
+    }
+  }
+}
