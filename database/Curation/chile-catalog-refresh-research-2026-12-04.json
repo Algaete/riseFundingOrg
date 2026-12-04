@@ -1,0 +1,67 @@
+{
+  "reviewedAt": "2026-12-04",
+  "purpose": "Reponer convocatorias vigentes con fuentes primarias; no se enviaron postulaciones, correos ni consultas a financiadores.",
+  "expectedResult": {
+    "previousPublicCount": 66,
+    "previousOpenCountObserved": 49,
+    "newFundingLines": 3,
+    "fundersInBatch": 2,
+    "resultingPublicCount": 69,
+    "expectedOpenCountBeforeNextTwoClosures": 52,
+    "expectedOpenCountAfterNextTwoClosures": 50
+  },
+  "notice": "Conteos esperados, sujetos a comprobación en la API y al momento efectivo de publicación. Las tres oportunidades tienen condiciones específicas; no toda ONG es elegible.",
+  "decisions": [
+    {
+      "program": "HABRI Annual Request for Proposals 2027",
+      "status": "publish-reviewed",
+      "slug": "habri-salud-vinculo-humano-animal-2027",
+      "url": "https://habri.org/grants/funding-opportunities/rfp-addressing-evidence-based-health-benefits-of-hai",
+      "reason": "Instituciones académicas y sin fines de lucro internacionales admitidas; investigación sobre salud y vínculo humano-animal, no operación de programas. Cierre 18-02-2027 23:59 Eastern; monto sin tope rígido publicado. Bases y FAQ oficiales archivados y páginas críticas revisadas visualmente."
+    },
+    {
+      "program": "HABRI Special Request for Proposals — Pet-Inclusive Rental Housing 2027",
+      "status": "publish-reviewed-conditional",
+      "slug": "habri-arriendos-mascotas-investigacion-2027",
+      "url": "https://habri.org/grants/funding-opportunities/rfp-pet-inclusive-rental-housing",
+      "reason": "La convocatoria admite solicitantes fuera de EE.UU. si justifican cómo su investigación se aplica a viviendas en arriendo estadounidenses. Esa condición queda en título, resumen, elegibilidad y revisión manual. Línea separada de la anual; no acepta la misma propuesta en ambas. No es financiación general para viviendas en Chile."
+    },
+    {
+      "program": "TiME Land Purchase Grant Program",
+      "status": "publish-reviewed-conditional",
+      "slug": "time-compra-terrenos-conservacion",
+      "url": "https://this-is-my-earth.org/grants/",
+      "reason": "ONG internacionales, recepción continua, capacidad local y jurídica para comprar y conservar un predio. La aprobación inicia una campaña de recaudación con votación; el desembolso depende de fondos suficientes, plan de gestión y contrato. No se publica como aporte garantizado ni se convierte el monto típico en tope."
+    },
+    {
+      "program": "Fundación Olivo — Semillero 2027",
+      "status": "closed",
+      "url": "https://olivo.org/semillero2027/",
+      "reason": "La página oficial confirma cierre el 30-10-2026. El 04-12-2026 es anuncio de preselección; el formulario visible no acredita recepción abierta."
+    },
+    {
+      "program": "Taiwan Foundation for Democracy — International Grants",
+      "status": "hold-primary-evidence",
+      "url": "https://www.tfd.org.tw/en/grants/application",
+      "reason": "La fuente oficial sólo entrega aviso de JavaScript en las lecturas disponibles; el control de navegador no inicia. No se publica desde fechas y montos de agregadores sin revisar la fuente primaria completa."
+    },
+    {
+      "program": "JTI Foundation",
+      "status": "hold-current-intake",
+      "url": "https://jtifoundation.org/",
+      "reason": "La página explica alianzas y trabajo en desastres, pero no confirma una recepción abierta de propuestas nuevas. Un enlace de contacto no se trata como convocatoria."
+    },
+    {
+      "program": "NLnet CodeSupply",
+      "status": "hold-current-intake-and-geography",
+      "url": "https://nlnet.nl/codesupply/",
+      "reason": "Portada consultada indica primera ronda cerrada el 03-11-2026; guía menciona llamadas continuas, pero falta corroborar la ronda actual y elegibilidad territorial específica. No se heredan reglas de otros programas NLnet."
+    },
+    {
+      "program": "Coefficient Giving — Programs and Events on GCR",
+      "status": "hold-geography",
+      "url": "https://coefficientgiving.org/funds/global-catastrophic-risks-opportunities/funding-for-programs-and-events-on-global-catastrophic-risk-effective-altruism-and-other-topics/",
+      "reason": "Recepción continua confirmada; la página revisada no resuelve de forma suficiente la elegibilidad territorial para Chile. Se mantiene pendiente sin añadir otra ficha."
+    }
+  ]
+}

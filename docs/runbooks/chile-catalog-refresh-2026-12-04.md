@@ -1,0 +1,23 @@
+# Reposición del catálogo — 04-12-2026
+
+Lote de **tres programas de dos financiadores**: HABRI investigación anual, HABRI investigación de vivienda y TiME compra de terrenos para conservación. Se preservan las 66 fichas anteriores. Con las 49 abiertas observadas antes del lote se esperan 52 vigentes; después de los cierres próximos de Erase Indifference y DIRAC quedarían 50, si no hay otros cambios. Confirmar siempre con la API tras publicar. No toda ONG cumple los requisitos de cada programa.
+
+## Decisiones editoriales
+
+- **HABRI anual:** instituciones académicas y organizaciones sin fines de lucro internacionales; capacidad de investigación y de recibir pagos desde EE.UU. No es financiamiento operativo de una ONG. Ética IRB/IACUC según corresponda antes del desembolso, sin procedimientos invasivos. Propuesta única PDF hasta 20 MB; presupuesto en USD y declaración de contenido generado con IA. Máximo tres años, sujeto a revisión anual. La fuente no fija tope monetario: su promedio histórico no se convierte en un máximo.
+- **HABRI vivienda:** convocatoria distinta con guía y asunto de correo propios; no permite presentar la misma propuesta en ambas líneas. Extranjeros deben justificar aplicabilidad a viviendas en arriendo de Estados Unidos. Se conserva esta condición en título, resumen, elegibilidad y `manualRequirements`; no se presenta como fondo general de vivienda para Chile. Financiamiento de investigación, sin compras/construcción ni operación general. Sin tope monetario publicado.
+- **Ambas HABRI:** apertura 05-10-2026, cierre 18-02-2027 23:59 Eastern (`America/New_York`), equivalente a `2027-02-19T04:59:00Z`. El día del cierre oficial sigue siendo 18 en `CloseDate`; no confundirlo con el día UTC. Los gastos indirectos están limitados al 10% del presupuesto anual y rigen restricciones de equipos y remuneraciones.
+- **TiME:** recepción continua internacional para ONG con capacidad jurídica y de trabajo local. Predio futuro, disponible para compra, amenazado y de valor de conservación. La selección conduce a recaudación colectiva y votación; se transfiere sólo tras reunir fondos suficientes, aprobar gestión y firmar contrato. Plan de diez años y reportes; no reembolsa compras anteriores. Los montos habituales no son un tope ni un compromiso. El formulario oficial inicial fue consultado sin rellenarlo ni enviarlo.
+
+Las tres fichas mantienen montos y moneda estructurados nulos (`amountStatus=0`), con explicación de presupuesto en texto. No se inventan mínimos de antigüedad, cofinanciamiento o experiencia. Las guías/formularios están en inglés; no se impone una restricción lingüística estructurada que la fuente no declara. La revisión se apoya en ocho archivos primarios archivados, entre ellos cinco PDF; se inspeccionaron visualmente nueve páginas críticas. Fuentes y evidencia por campo están en `database/Curation/chile-catalog-refresh-2026-12-04.json` y los descartes en el JSON de investigación del lote.
+
+## Validación y publicación
+
+1. Compilar `tools/FundingPlatform.PilotCatalog`. Ejecutar `--verify-refresh-local` sólo contra la base descartable `res` en `127.0.0.1,14363`, con `RF_CATALOG_SQL_TEST_CONFIRMATION=DISPOSABLE-LOCAL-SQL`. Verifica tres altas, repetición sin cambios, rechazo de lote alterado, 69 públicas, dos identidades de financiador, 66 anteriores intactas, restricciones y filtros de 16 regiones; todo revierte. Este control pasó localmente el 04-12-2026 y el contenedor se detuvo.
+2. Integrar el PR después de los tres controles obligatorios, verificar árbol integrado y CI de main. Es una publicación de datos: no requiere republicar API ni frontend.
+3. Capturar la API pública antes y ejecutar `bash infra/scripts/curate-pilot-dev.sh --preview-refresh`. Revisa en una transacción revertida, con regla temporal restringida a una IP y limpieza al terminar.
+4. Publicar con `RF_CATALOG_REFRESH_CONFIRMATION=PUBLISH-THREE-REVIEWED-CHILE-OPPORTUNITIES-20261204` y `--apply-refresh`. Repetir para comprobar idempotencia. El wrapper conserva comprobación de recuperación PITR y retira su regla temporal.
+5. Comprobar por API las 66 anteriores, tres fichas nuevas, fechas, requisitos, ES/EN, regiones y categorías. Contar las vigentes según el instante de consulta; separar ese conteo de las 69 fichas históricas totales.
+6. Confirmar limpieza de firewall, misma capacidad de SQL y misma revisión de API/frontend. Guardar evidencia en `artifacts/catalog-refresh-20261204/`. No activar IA, scrapers programados ni servicios nuevos.
+
+El navegador nativo no estuvo disponible: `Sky Computer Use native pipe startup failed`. La validación de datos y la revisión visual de PDF no reemplazan la inspección de la web de Azure en escritorio/móvil. No declarar esa prueba visual aprobada.

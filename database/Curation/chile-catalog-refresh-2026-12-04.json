@@ -1,0 +1,312 @@
+{
+  "batchId": "chile-catalog-refresh-2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "funds": [
+    {
+      "id": "ca042026-0000-4000-8000-000000000001",
+      "slug": "habri-salud-vinculo-humano-animal-2027",
+      "title": "HABRI 2027 — Salud y vínculo entre personas y animales",
+      "funder": "Human Animal Bond Research Institute (HABRI)",
+      "funderUrl": "https://habri.org/",
+      "url": "https://habri.org/grants/funding-opportunities/rfp-addressing-evidence-based-health-benefits-of-hai",
+      "application": "https://habri.org/grants/funding-opportunities/rfp-addressing-evidence-based-health-benefits-of-hai",
+      "expectedVersion": 0,
+      "currency": null,
+      "minAmount": null,
+      "maxAmount": null,
+      "amountStatus": 0,
+      "opened": "2026-10-05",
+      "closed": "2027-02-18",
+      "closeUtc": "2027-02-19T04:59:00",
+      "zone": "America/New_York",
+      "deadlineType": 1,
+      "deadlinePrecision": 2,
+      "globalScope": false,
+      "countryIds": [
+        152
+      ],
+      "regionIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "categories": [
+        4,
+        8
+      ],
+      "organizationTypes": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "legalEntityTypes": [],
+      "beneficiaries": [],
+      "projectTypes": [],
+      "languages": [],
+      "minimumOperatingYears": null,
+      "requiresLegalEntity": null,
+      "requiresPriorExperience": null,
+      "requiresCofunding": null,
+      "sourceVerifiedDate": "2026-12-04",
+      "fundingTypeId": 1,
+      "remoteApplication": 2,
+      "sources": [
+        "https://habri.org/grants/funding-opportunities/rfp-addressing-evidence-based-health-benefits-of-hai",
+        "https://habri.org/assets/uploads/HABRI-2027-Request-for-Proposals.pdf",
+        "https://habri.org/assets/uploads/HABRI_2027_Proposal_Guidelines.pdf",
+        "https://habri.org/assets/uploads/HABRI_FAQ_2027.pdf"
+      ],
+      "evidence": [
+        {
+          "field": "deadline/eligibility",
+          "sourceUrl": "https://habri.org/assets/uploads/HABRI-2027-Request-for-Proposals.pdf",
+          "note": "RFP páginas 1 y 3: cierre Eastern e instituciones sin fines de lucro internacionales. FAQ página 2: apertura 05-10-2026 y pagos desde EE.UU."
+        },
+        {
+          "field": "amount/restrictions",
+          "sourceUrl": "https://habri.org/assets/uploads/HABRI-2027-Request-for-Proposals.pdf",
+          "note": "RFP página 3: no hay tope; promedio histórico no es límite. Páginas 2–3: investigación, exclusiones y revisión."
+        },
+        {
+          "field": "requirements",
+          "sourceUrl": "https://habri.org/assets/uploads/HABRI_2027_Proposal_Guidelines.pdf",
+          "note": "Guía páginas 1, 4 y 5 revisadas visualmente: PDF 20 MB, hasta tres años, ética, IA, presupuesto e indirectos."
+        }
+      ],
+      "eligibilityPolicy": {
+        "sourceUrl": "https://habri.org/grants/funding-opportunities/rfp-addressing-evidence-based-health-benefits-of-hai",
+        "projectBudgetLimit": null,
+        "organizationAnnualBudgetLimit": null,
+        "requiredCategoryIds": [],
+        "requiredBeneficiaryTypeIds": [],
+        "manualRequirements": [
+          "Verificar capacidad investigadora, respaldo institucional y facultad legal de recibir pagos desde Estados Unidos; no es apoyo para operación general de una ONG.",
+          "Obtener aprobaciones éticas pertinentes antes del desembolso y revisar presupuesto, equipos, remuneraciones y declaración de IA.",
+          "Usar la convocatoria especial para investigación sobre arriendos que admitan mascotas; no duplicar la misma propuesta entre líneas."
+        ]
+      },
+      "summary": "Investigación sobre los efectos de la convivencia e interacción con animales en la salud. Admite instituciones y organizaciones sin fines de lucro internacionales; cierra el 18 de febrero de 2027 a las 23:59 Eastern.",
+      "description": "Convocatoria anual de HABRI para estudios rigurosos sobre salud infantil, envejecimiento, salud mental y física. Proyectos de hasta tres años, sujetos a revisión anual. No publica un tope: el promedio histórico cercano a US$50.000 no constituye un máximo ni un aporte garantizado.",
+      "eligibility": "Instituciones académicas y organizaciones sin fines de lucro, incluidas las de Chile, con equipo y capacidad de investigación. Estudiantes deben contar con mentor académico como coinvestigador. La institución debe poder recibir legalmente pagos desde Estados Unidos.",
+      "requirements": "Enviar a submissions@habri.org un único PDF de hasta 20 MB con propuesta, presupuesto en USD, anexos y asunto según la guía anual. Aprobaciones éticas institucionales IRB/IACUC, según corresponda, antes del desembolso; describir resguardos humanos y animales desde la postulación. Declarar el contenido generado con IA.",
+      "restrictions": "No financia procedimientos invasivos, proyectos de capital ni operación habitual de programas. Indirectos hasta 10% del presupuesto anual; revisar restricciones de equipos y remuneraciones. No enviar la misma propuesta a la convocatoria anual y a la especial de vivienda."
+    },
+    {
+      "id": "ca042026-0000-4000-8000-000000000002",
+      "slug": "habri-arriendos-mascotas-investigacion-2027",
+      "title": "HABRI 2027 — Investigación sobre arriendos con mascotas, enfoque en EE.UU.",
+      "funder": "Human Animal Bond Research Institute (HABRI)",
+      "funderUrl": "https://habri.org/",
+      "url": "https://habri.org/grants/funding-opportunities/rfp-pet-inclusive-rental-housing",
+      "application": "https://habri.org/grants/funding-opportunities/rfp-pet-inclusive-rental-housing",
+      "expectedVersion": 0,
+      "currency": null,
+      "minAmount": null,
+      "maxAmount": null,
+      "amountStatus": 0,
+      "opened": "2026-10-05",
+      "closed": "2027-02-18",
+      "closeUtc": "2027-02-19T04:59:00",
+      "zone": "America/New_York",
+      "deadlineType": 1,
+      "deadlinePrecision": 2,
+      "globalScope": false,
+      "countryIds": [
+        152
+      ],
+      "regionIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "categories": [
+        3,
+        4,
+        8
+      ],
+      "organizationTypes": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "legalEntityTypes": [],
+      "beneficiaries": [],
+      "projectTypes": [],
+      "languages": [],
+      "minimumOperatingYears": null,
+      "requiresLegalEntity": null,
+      "requiresPriorExperience": null,
+      "requiresCofunding": null,
+      "sourceVerifiedDate": "2026-12-04",
+      "fundingTypeId": 1,
+      "remoteApplication": 2,
+      "sources": [
+        "https://habri.org/grants/funding-opportunities/rfp-pet-inclusive-rental-housing",
+        "https://habri.org/assets/uploads/HABRI-2027-Special-Request-for-Proposals.pdf",
+        "https://habri.org/assets/uploads/HABRI_2027_Special_Request_Proposal_Guidelines.pdf",
+        "https://habri.org/assets/uploads/HABRI_FAQ_2027.pdf"
+      ],
+      "evidence": [
+        {
+          "field": "deadline/conditionalEligibility",
+          "sourceUrl": "https://habri.org/assets/uploads/HABRI-2027-Special-Request-for-Proposals.pdf",
+          "note": "RFP páginas 1–3: cierre, foco estadounidense y solicitantes extranjeros con justificación; no se interpreta como fondo general para vivienda en Chile."
+        },
+        {
+          "field": "distinctProgram",
+          "sourceUrl": "https://habri.org/assets/uploads/HABRI_FAQ_2027.pdf",
+          "note": "FAQ páginas 1–2: línea adicional concurrente; no admite la misma propuesta en ambas. Apertura 05-10-2026."
+        },
+        {
+          "field": "amount/requirements",
+          "sourceUrl": "https://habri.org/grants/funding-opportunities/rfp-pet-inclusive-rental-housing",
+          "note": "FAQ de la página oficial: sin tope de presupuesto, promedio orientativo y rechazo de apoyo de capital/operación. Guía especial página 5: indirectos y restricciones salariales."
+        }
+      ],
+      "eligibilityPolicy": {
+        "sourceUrl": "https://habri.org/grants/funding-opportunities/rfp-pet-inclusive-rental-housing",
+        "projectBudgetLimit": null,
+        "organizationAnnualBudgetLimit": null,
+        "requiredCategoryIds": [],
+        "requiredBeneficiaryTypeIds": [],
+        "manualRequirements": [
+          "CONDICIÓN TERRITORIAL: justificar expresamente cómo la investigación realizada por el equipo chileno se aplica a viviendas en arriendo de Estados Unidos; no basta un beneficio exclusivamente local.",
+          "Verificar respaldo institucional, capacidad investigadora y aprobaciones éticas; esta convocatoria no financia viviendas ni operación general.",
+          "Usar la guía especial y una propuesta distinta de la enviada a la línea anual; revisar límites de costos y declaración de IA."
+        ]
+      },
+      "summary": "Investigación sobre vivienda en arriendo que admita mascotas. Solicitantes fuera de EE.UU. deben justificar la aplicabilidad al mercado estadounidense. Cierra el 18 de febrero de 2027 a las 23:59 Eastern.",
+      "description": "Línea especial distinta de la convocatoria anual de salud: evidencia económica y social, barreras y recomendaciones para vivienda inclusiva con mascotas. No hay tope presupuestario publicado; el promedio histórico de US$50.000 no es una promesa. Duración máxima de tres años, con revisión anual.",
+      "eligibility": "Se orienta a investigadores, especialistas y alianzas académicas con grupos comunitarios que realizan investigación. Una organización chilena puede participar con capacidad investigadora y justificación explícita de cómo los resultados se aplican a los arriendos en Estados Unidos; la pertinencia sólo local no basta.",
+      "requirements": "Seguir las bases especiales y enviar a submissions@habri.org un único PDF de hasta 20 MB con el asunto de Housing Proposal indicado en la guía, presupuesto en USD y anexos. Justificar aplicabilidad a EE.UU., resguardos éticos y aprobación institucional antes del desembolso. Declarar contenido generado con IA.",
+      "restrictions": "No financia compra o construcción de viviendas ni apoyo operativo general a programas. Evaluar un programa existente puede ser admisible si el objetivo es investigación. Indirectos hasta 10% del presupuesto anual; revisar exclusiones presupuestarias. No presentar la misma propuesta a ambas líneas de HABRI."
+    },
+    {
+      "id": "ca042026-0000-4000-8000-000000000003",
+      "slug": "time-compra-terrenos-conservacion",
+      "title": "TiME — Compra de terrenos para conservación con recaudación colectiva",
+      "funder": "This Is My Earth (TiME)",
+      "funderUrl": "https://this-is-my-earth.org/",
+      "url": "https://this-is-my-earth.org/grants/",
+      "application": "https://docs.google.com/forms/d/e/1FAIpQLScoz-X4RjA3wLrddmsp3qL4he8P5lgNk-26qX5iXfNEB6v8EA/viewform",
+      "expectedVersion": 0,
+      "currency": null,
+      "minAmount": null,
+      "maxAmount": null,
+      "amountStatus": 0,
+      "opened": null,
+      "closed": null,
+      "closeUtc": null,
+      "zone": null,
+      "deadlineType": 2,
+      "deadlinePrecision": 0,
+      "globalScope": false,
+      "countryIds": [
+        152
+      ],
+      "regionIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "categories": [
+        1
+      ],
+      "organizationTypes": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "legalEntityTypes": [],
+      "beneficiaries": [],
+      "projectTypes": [],
+      "languages": [],
+      "minimumOperatingYears": null,
+      "requiresLegalEntity": true,
+      "requiresPriorExperience": null,
+      "requiresCofunding": null,
+      "sourceVerifiedDate": "2026-12-04",
+      "fundingTypeId": 1,
+      "remoteApplication": 2,
+      "sources": [
+        "https://this-is-my-earth.org/grants/",
+        "https://docs.google.com/forms/d/e/1FAIpQLScoz-X4RjA3wLrddmsp3qL4he8P5lgNk-26qX5iXfNEB6v8EA/viewform"
+      ],
+      "evidence": [
+        {
+          "field": "eligibility/deadline",
+          "sourceUrl": "https://this-is-my-earth.org/grants/",
+          "note": "Criterios, proceso y FAQ: organizaciones mundiales, capacidad legal/local y recepción continua."
+        },
+        {
+          "field": "amount/conditionalFunding",
+          "sourceUrl": "https://this-is-my-earth.org/grants/",
+          "note": "Sin máximo fijo; cifras habituales no son topes. Selección seguida por campaña con donaciones/votación; desembolso después de fondos suficientes, gestión y contrato."
+        },
+        {
+          "field": "application",
+          "sourceUrl": "https://docs.google.com/forms/d/e/1FAIpQLScoz-X4RjA3wLrddmsp3qL4he8P5lgNk-26qX5iXfNEB6v8EA/viewform",
+          "note": "Formulario oficial disponible, página inicial con identificación de organización y país; consultado sin completar ni enviar respuestas."
+        }
+      ],
+      "eligibilityPolicy": {
+        "sourceUrl": "https://this-is-my-earth.org/grants/",
+        "projectBudgetLimit": null,
+        "organizationAnnualBudgetLimit": null,
+        "requiredCategoryIds": [],
+        "requiredBeneficiaryTypeIds": [],
+        "manualRequirements": [
+          "Acreditar condición de ONG, capacidad jurídica para comprar y proteger el terreno, y capacidad de gestión local; identificar un predio futuro disponible y amenazado.",
+          "La aprobación conduce a una campaña de recaudación: no hay financiación garantizada. Revisar responsabilidades de promoción, títulos y plan de gestión de diez años."
+        ]
+      },
+      "summary": "Recepción continua para ONG que buscan adquirir terrenos amenazados de alto valor para la biodiversidad. La financiación depende de revisión, campaña de recaudación y fondos suficientes; no es una subvención garantizada.",
+      "description": "Programa internacional que permite a organizaciones locales comprar, poseer y proteger terrenos permanentemente. Tras evaluación científica, los proyectos seleccionados participan en una campaña anual con donaciones y votación. No fija un máximo: los rangos y montos habituales descritos por TiME son orientativos.",
+      "eligibility": "ONG o entidad sin fines de lucro con documentación legal, presencia o capacidad de trabajo local y facultades para adquirir, gestionar y proteger el terreno. Admite organizaciones de distintos países, incluido Chile. El predio debe estar disponible para compra, amenazado y tener alto valor de conservación.",
+      "requirements": "Identificar primero el predio; completar formulario online con información institucional, biodiversidad, título o situación legal, precio, presupuesto y plan de conservación. Participar activamente en la recaudación. Con fondos suficientes, presentar plan de gestión de diez años, obtener aprobación y firmar contrato antes de la transferencia.",
+      "restrictions": "Sólo compras futuras; no reembolsa adquisiciones ya realizadas. Prioriza zonas de alta biodiversidad y puede evaluar otras con alto valor de conservación. La aprobación inicial no asegura que se recaude el dinero ni habilita la transferencia inmediata. Exige seguimiento y reportes anuales."
+    }
+  ]
+}
