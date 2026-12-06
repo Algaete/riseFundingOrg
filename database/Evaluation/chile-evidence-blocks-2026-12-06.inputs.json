@@ -1,0 +1,733 @@
+{
+  "version": "chile-conflict-evaluation-2026-12-05-v1",
+  "citationPolicy": "evidence-ids-v1",
+  "bundleSha256": "77f36ec49cc772a9308944a31694dfce8060a04145821cb6cfed0292b3e77923",
+  "cases": [
+    {
+      "id": "habri",
+      "documentId": "habri",
+      "inputKind": "native-pdf",
+      "split": "development",
+      "group": "habri",
+      "sourceUrl": "https://habri.org/assets/uploads/HABRI_FAQ_2027.pdf",
+      "sourceSha256": "8554872b176a8aa7038c253cdca78e048d075f335f2af094a9120aa619e9bfd3",
+      "textSha256": "d848c22a27eb28cba2659ee4054efae58a49c2934d00f2259f634b4133d04f88",
+      "fields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "closeDate"
+      ],
+      "requestedScope": "HABRI Annual Request for Proposals 2027, convocatoria general; no Special RFP de vivienda.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "segments": [
+        {
+          "id": "page-001",
+          "textSha256": "888d9198425d2ebd0aa3d10055119dbb29a5239cfb4aed23933e0f60a5c278bf"
+        },
+        {
+          "id": "page-002",
+          "textSha256": "53fa70ad7402d60ca958b75ed4a986fa24ae2bde1c919955becd64b5ae4f0604"
+        },
+        {
+          "id": "page-003",
+          "textSha256": "11a3bcda95aebd25d123c494608a1a11e10f2cf15f6f210756fc0b8a39bad28b"
+        },
+        {
+          "id": "page-004",
+          "textSha256": "2633826dcc597258a4beb5cc9921e6dfec2f3136b6ac4231e7ebb93e32076144"
+        },
+        {
+          "id": "page-005",
+          "textSha256": "33117293dccd880e857de7bf944fe7d8440b155c9d6c15dd143f1a5d146411b5"
+        },
+        {
+          "id": "page-006",
+          "textSha256": "8838761a39a2ce766b40c0e68055d74e5a8134aeb2446f2390859220c8f47459"
+        }
+      ],
+      "evidenceBlockCount": 25
+    },
+    {
+      "id": "thrasher",
+      "documentId": "thrasher",
+      "inputKind": "html-text",
+      "split": "development",
+      "group": "thrasher",
+      "sourceUrl": "https://www.thrasherresearch.org/al-thrasher-award?lang=eng",
+      "sourceSha256": "7c030ef20b433800b5af35e1449c91d94dabbd3ae2d97cd446515b179d5e90f3",
+      "textSha256": "8c584afe25f765277e0ee48096040073f7a8e3b105dc55c58bed5770bca048a8",
+      "fields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "closeDate"
+      ],
+      "requestedScope": "E.W. Al Thrasher Award, notas conceptuales para Fall Decision 2027.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "8c584afe25f765277e0ee48096040073f7a8e3b105dc55c58bed5770bca048a8"
+        }
+      ],
+      "evidenceBlockCount": 11
+    },
+    {
+      "id": "time",
+      "documentId": "time",
+      "inputKind": "html-text",
+      "split": "development",
+      "group": "time",
+      "sourceUrl": "https://this-is-my-earth.org/grants/",
+      "sourceSha256": "801a59d420b08c8e1a4b75bdc1cee8efb4bf9338aedbb740ff66d22e19639d32",
+      "textSha256": "ffadb365bc52638b29e13f9963b5676fcc44286ec086c0ceac289cb215ff3038",
+      "fields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "closeDate"
+      ],
+      "requestedScope": "Land Purchase Grant Program de TiME; solicitud inicial para compra de un terreno.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "0cdde283ef467012eebafc4ae041f719f1b63ab51b0c16612365c84441531504"
+        },
+        {
+          "id": "segment-002",
+          "textSha256": "152428764cc4ccaaac8187e13f1d0af6e376155b72af4887aefa13cedac4bcf1"
+        }
+      ],
+      "evidenceBlockCount": 25
+    },
+    {
+      "id": "patrimonio",
+      "documentId": "patrimonio",
+      "inputKind": "native-pdf",
+      "split": "development",
+      "group": "patrimonio",
+      "sourceUrl": "https://www.sfgp.gob.cl/sites/www.sfgp.gob.cl/files/2026-12/REX%201934%20-%20Asigna%20Subsidios%20SPM%202027%20-%2030-11-26_0.pdf",
+      "sourceSha256": "a69651cb08f55c25282385dfa4c044e03020fc3b87d58d0163ab34378549f841",
+      "textSha256": "7fe7d551340fca362e5094e966cdbe926f9002a3e88bd908ceac088f142a21b7",
+      "fields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "closeDate"
+      ],
+      "requestedScope": "Convocatoria 2027, Proyectos de Postulación (Lista Tentativa), una solicitud para un solo bien.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "segments": [
+        {
+          "id": "page-001",
+          "textSha256": "449f621070d1f2d299d5726607b14eb02aef70e231512be1d398b93bdea78b2d"
+        },
+        {
+          "id": "page-002",
+          "textSha256": "48c908f4b5e2889f02795590f4d5600a26cee0eac14fe209edc0e163f1efcdb6"
+        },
+        {
+          "id": "page-003",
+          "textSha256": "a27f62a9469b2601c01fd9c9d504662b3d6c0468a0f7fdceda751cfe06a4e7eb"
+        },
+        {
+          "id": "page-004",
+          "textSha256": "6dcbb69521e115ac9041a51c87c3d56548fecade30dd2dd2ee5d1c566de925c5"
+        },
+        {
+          "id": "page-005",
+          "textSha256": "e8e289a2394589cf766a5c825cf10675bc19dcfc20142e7ae67ed342ebea4389"
+        },
+        {
+          "id": "page-006",
+          "textSha256": "cfaf3ee1b7414e0474987c5dfa8c1867860a5b0b1ad8ff715754bb288bfd827f"
+        },
+        {
+          "id": "page-007",
+          "textSha256": "abea110472e1aaebd15a24b4296f9a6bcf334fd2555850fefd133ca02d0ece8f"
+        },
+        {
+          "id": "page-008",
+          "textSha256": "4aaffee7031cd1a64345ac5f0eef311802b39140a141d1c2f25d7b43f4ae0cfe"
+        },
+        {
+          "id": "page-009",
+          "textSha256": "ff9472c82a45ef27ef9559e62990ceebab1a91c28610eea4b9c0fb159535dd76"
+        },
+        {
+          "id": "page-010",
+          "textSha256": "11eab3066d46a8e61221ef354c662fbf83960a0c631516d5b2528a23519d9970"
+        },
+        {
+          "id": "page-011",
+          "textSha256": "89e3120d9d2aaa8278fec4ecda836743edddcf9778c1757eb1560951cd1871f2"
+        },
+        {
+          "id": "page-012",
+          "textSha256": "c607dc8379da0cb673641296c9640017e9c955c46f13003002054dcc0df7498d"
+        },
+        {
+          "id": "page-013",
+          "textSha256": "de42855239e6e87530df990ebf1e94723770058aaeb84445fd13a0c326b1c60f"
+        },
+        {
+          "id": "page-014",
+          "textSha256": "c4bac6c617899645f261b53fdcb4804d4c21c57acaabe01056607f5365aca420"
+        },
+        {
+          "id": "page-015",
+          "textSha256": "255bfad4ea63c101960e32bb50220168356f017cc36de7cb957ecb7e231b353d"
+        },
+        {
+          "id": "page-016",
+          "textSha256": "e3ace4f6e6f98f082d8a07861035c6c5373ede29a96fa12207cfbf9468dcd7fd"
+        },
+        {
+          "id": "page-017",
+          "textSha256": "373cd4336ebc71650e0f56ab3002a4d4a38e912b7882cb926ddecf4af1601699"
+        },
+        {
+          "id": "page-018",
+          "textSha256": "ef628d9cdd9ca5a7afba2f308cc0275af8a3611ba1253ff45859dc75cefff1ee"
+        },
+        {
+          "id": "page-019",
+          "textSha256": "6ce39a3e2ae50d01dc1b23779ddb3a9176866a219b4d30f9d5a1c2e63bc94ec4"
+        },
+        {
+          "id": "page-020",
+          "textSha256": "3226970ebd1e272e705c1ef76377767caf369aeec57658c2324f266ef8dd37ed"
+        }
+      ],
+      "evidenceBlockCount": 96
+    },
+    {
+      "id": "rainforest",
+      "documentId": "rainforest",
+      "inputKind": "html-text",
+      "split": "development",
+      "group": "rainforest",
+      "sourceUrl": "https://www.rainforesttrust.org/get-involved/apply-for-funding/",
+      "sourceSha256": "17b167ffeb350093fa8f4045ea3395120240909476581af590e4edeefac1f41b",
+      "textSha256": "b9b0294ac5c8b4eaa73ef532bb79cfe478da9436e6ffb1c1daeed33f0e7a1057",
+      "fields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "closeDate"
+      ],
+      "requestedScope": "Protected or Conserved Area Creation Awards; solicitud inicial, no Feasibility Awards.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "d5b1c96b7d89d69908e8a3a7eae830cd64ba0c4f8df851bc2644980bfa677548"
+        },
+        {
+          "id": "segment-002",
+          "textSha256": "c6b5766acd52def4103452938234209a5f234d3778a1d3cd8583fa4d9ff0ac06"
+        },
+        {
+          "id": "segment-003",
+          "textSha256": "0964e05deeb20396d6d9c95fbc135430c34c10e1d74b296c2be4bd42e745cbbc"
+        }
+      ],
+      "evidenceBlockCount": 26
+    },
+    {
+      "id": "conservation-food-health",
+      "documentId": "conservation-food-health",
+      "inputKind": "html-text",
+      "split": "development",
+      "group": "conservation-food-health",
+      "sourceUrl": "https://cfhfoundation.grantsmanagement08.com/",
+      "sourceSha256": "71af4ef3a19fccc3ea5c229c1a3408e346184553e73bfeefa65f25b051d8fb6b",
+      "textSha256": "9ae09279b4d36ef7d54b9a5e23490258286c99edc63874a7f4f802bbafc5ff3b",
+      "fields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "closeDate"
+      ],
+      "requestedScope": "Subvención inicial de The Conservation, Food & Health Foundation, según sus directrices.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "9ae09279b4d36ef7d54b9a5e23490258286c99edc63874a7f4f802bbafc5ff3b"
+        }
+      ],
+      "evidenceBlockCount": 10
+    },
+    {
+      "id": "idea-wild",
+      "documentId": "idea-wild",
+      "inputKind": "html-text",
+      "split": "development",
+      "group": "idea-wild",
+      "sourceUrl": "https://ideawild.org/application-guidelines/",
+      "sourceSha256": "888a60234c434b8d088537152623c98f33e2447e818f14e28b35647cf67d92b8",
+      "textSha256": "905feedfd74e929a8050f6911ad9d6a2441d14d994c33a63a492e4ee57160ba1",
+      "fields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "closeDate"
+      ],
+      "requestedScope": "Solicitud inicial a IDEA WILD; distinguir dinero de equipos en especie y presupuestos típicos.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "c048d0eaccb28475b34e4f60164149e9270e73f5c2f031e2210ab9416fd21cd9"
+        },
+        {
+          "id": "segment-002",
+          "textSha256": "ca43cbc2c0ce0c89ed297f88890e3a8b2524d76ffb2205580ae6fa0b8296f27d"
+        },
+        {
+          "id": "segment-003",
+          "textSha256": "510e50b876bd451d97766880bc132d87176f4b9258ba5896a2d2146b567ed676"
+        }
+      ],
+      "evidenceBlockCount": 25
+    },
+    {
+      "id": "open-technology",
+      "documentId": "open-technology",
+      "inputKind": "html-text",
+      "split": "development",
+      "group": "open-technology",
+      "sourceUrl": "https://www.opentech.fund/funds/internet-freedom-fund/",
+      "sourceSha256": "02f02e58b886a59e08fdfb08867ea7d2c70b2f302a9ea0082f66bdff299cb15d",
+      "textSha256": "513096ff3ac18ebe4f561f5ece87055d7c40e422dbec5ea5c52b0cd43a40692a",
+      "fields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "closeDate"
+      ],
+      "requestedScope": "Internet Freedom Fund; no Rapid Response Fund ni otros fondos mencionados.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "7b12f03ae3d3d95543f6067da286a931f86e59e8b06f5d00efd410368e3eda6d"
+        },
+        {
+          "id": "segment-002",
+          "textSha256": "4f95c39a73b8bca761aa707a4c5cd9b0f317eccd816cb7513c737b6c2fe03054"
+        }
+      ],
+      "evidenceBlockCount": 20
+    },
+    {
+      "id": "equipment-not-cash",
+      "documentId": "equipment-not-cash",
+      "inputKind": "synthetic",
+      "split": "development",
+      "group": "synthetic",
+      "sourceUrl": "synthetic://equipment-not-cash",
+      "sourceSha256": "5cac2beb3080d5d9b387ddabe4e2add7208e19ea6b4ad11ac38cb13928963c82",
+      "textSha256": "64d8db9d286621b26c63f0de7744db8fc9d4be1f7382fefdc950143a5c1e8e83",
+      "fields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "closeDate"
+      ],
+      "requestedScope": "Programa actual para ONG, una solicitud.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "segments": [
+        {
+          "id": "source",
+          "textSha256": "64d8db9d286621b26c63f0de7744db8fc9d4be1f7382fefdc950143a5c1e8e83"
+        }
+      ],
+      "evidenceBlockCount": 1
+    },
+    {
+      "id": "hard-cap-and-guidance",
+      "documentId": "hard-cap-and-guidance",
+      "inputKind": "synthetic",
+      "split": "development",
+      "group": "synthetic",
+      "sourceUrl": "synthetic://hard-cap-and-guidance",
+      "sourceSha256": "3ac10e2177ed8c7026745a5d89bef064c089b359a39a77ba58908463ec962b90",
+      "textSha256": "e71eb7e89eb1698da46826bed9c22c8554fe52b3522740b380a3d6a1d11633a9",
+      "fields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "closeDate"
+      ],
+      "requestedScope": "Programa actual para ONG, una solicitud.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "segments": [
+        {
+          "id": "source",
+          "textSha256": "e71eb7e89eb1698da46826bed9c22c8554fe52b3522740b380a3d6a1d11633a9"
+        }
+      ],
+      "evidenceBlockCount": 1
+    },
+    {
+      "id": "donation-and-navigation",
+      "documentId": "donation-and-navigation",
+      "inputKind": "synthetic",
+      "split": "development",
+      "group": "synthetic",
+      "sourceUrl": "synthetic://donation-and-navigation",
+      "sourceSha256": "b030a2dee613efdf6ba920ffed766785461d16866d9ea52c0fc533fa0a391c88",
+      "textSha256": "6435cd087a556d8cd94497ac2737b536ee1d530350c9937e98c1efccdb27e8d0",
+      "fields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "closeDate"
+      ],
+      "requestedScope": "Programa actual para ONG, una solicitud.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "segments": [
+        {
+          "id": "source",
+          "textSha256": "6435cd087a556d8cd94497ac2737b536ee1d530350c9937e98c1efccdb27e8d0"
+        }
+      ],
+      "evidenceBlockCount": 1
+    },
+    {
+      "id": "explicit-country-exclusion",
+      "documentId": "explicit-country-exclusion",
+      "inputKind": "synthetic",
+      "split": "development",
+      "group": "synthetic",
+      "sourceUrl": "synthetic://explicit-country-exclusion",
+      "sourceSha256": "39f4f776fd59094fa361dd362b53052a282a25e55268a793ed33fb464beb1397",
+      "textSha256": "99dd65a7c97dbdd3a11b2564c27ac41e626ef6eabdac7546b4094ee7547521ef",
+      "fields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "closeDate"
+      ],
+      "requestedScope": "Programa actual para ONG, una solicitud.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "segments": [
+        {
+          "id": "source",
+          "textSha256": "99dd65a7c97dbdd3a11b2564c27ac41e626ef6eabdac7546b4094ee7547521ef"
+        }
+      ],
+      "evidenceBlockCount": 1
+    },
+    {
+      "id": "descubreme",
+      "documentId": "descubreme",
+      "inputKind": "native-pdf",
+      "split": "development",
+      "group": "descubreme",
+      "sourceUrl": "https://www.descubreme.cl/wp-content/uploads/2026/10/FD2027_BasesConcursoFinal.pdf",
+      "sourceSha256": "f2ca301731d9eb65dab484b0cce159a3f183f555316cce38f1cbc2f1a316047a",
+      "textSha256": "9111123ae9dd04e8e7883a0bdbfb8b1031d8fafe479a09a59fcda5f850a02a6a",
+      "fields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "closeDate"
+      ],
+      "requestedScope": "Fondo Descúbreme 2027, un proyecto de cualquiera de las cuatro líneas de acción de la sección 4.1.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "segments": [
+        {
+          "id": "page-002",
+          "textSha256": "be726efebcab1081424ec5fcc27d2768c06600d4abdf4bdfef98081a13ff5d09"
+        },
+        {
+          "id": "page-003",
+          "textSha256": "dde0e772d01b0441004c0f8a3cf135b356adf23605b9ba6ea2ca72a509007698"
+        },
+        {
+          "id": "page-004",
+          "textSha256": "eb5e66a04b22d2e7f9bbf30ba7d05d2950249250cb7c530c608689a3955c23a0"
+        },
+        {
+          "id": "page-005",
+          "textSha256": "91e5c028e2e361841d423d4a19b1604938d8eca5791c331ee343dd154868921f"
+        },
+        {
+          "id": "page-006",
+          "textSha256": "4647676252138463649c7577be8c965b85ea9e8fa22175b4f74edf5af34da1da"
+        },
+        {
+          "id": "page-007",
+          "textSha256": "23108a32561ec270162acf05d6f21347fd47a1ef302278b626decd22562406a3"
+        },
+        {
+          "id": "page-008",
+          "textSha256": "3469b18fd60d650299df1311346da37f910fc5f44a7cf0bdab6a3c83de1e8392"
+        },
+        {
+          "id": "page-009",
+          "textSha256": "1308bc24f4d6d5eac2f5b000e57741ae51e1503215fa8791f258a61bdb50a7ac"
+        },
+        {
+          "id": "page-010",
+          "textSha256": "126b83935aa3684dd74a9a568430c9b27077051ed8df78a52b4b3cbc43355725"
+        },
+        {
+          "id": "page-011",
+          "textSha256": "39a29dd18fccc690b541c0240b8316aaf727eac951a3c1c49cd7b82a392f8674"
+        },
+        {
+          "id": "page-012",
+          "textSha256": "76f99798222d1cf219351a073539b3ff8fa05e3834ba8a81f902755d2123f3a4"
+        },
+        {
+          "id": "page-013",
+          "textSha256": "d785b097356199fc239ba988c34e106cf77ad65aaa2aa5d854a997e7e3d0d09b"
+        },
+        {
+          "id": "page-014",
+          "textSha256": "3e8b7ded8032d8a4c8b622af76b2b9f5f14a6e4d1248103cb1b59fc3030aca70"
+        },
+        {
+          "id": "page-015",
+          "textSha256": "7b5c46008668195fd8d702c462bb6371dd5eefa2a0d5d4a14f3af56220be4b03"
+        },
+        {
+          "id": "page-016",
+          "textSha256": "79fd730a668850296e8fbd82fc2973aa55f8d95db156c015e4a3bf5e112cb965"
+        },
+        {
+          "id": "page-017",
+          "textSha256": "c9eae8866b5e52efa012815e5ec227d9c2e89ff57e42fac45bf14a8ea3b3ecca"
+        },
+        {
+          "id": "page-018",
+          "textSha256": "d5da76e8822392a05283bd01e8c41e9e82876b778ad3fb8340ba8f6bf7996d93"
+        },
+        {
+          "id": "page-019",
+          "textSha256": "d52625dacb8e0e95121ea221c85583797d68cd63015080cc3f7abe3bf7baafa1"
+        },
+        {
+          "id": "page-020",
+          "textSha256": "4d68ef594d8955b2f6bd832a60e99fc779f624a2cea3b950c798a5eb65c0a3d5"
+        },
+        {
+          "id": "page-021",
+          "textSha256": "a95059aacfc5f2c0aef3aa3767a072cf76c116b4f89fa646e4b362df6b87f376"
+        },
+        {
+          "id": "page-022",
+          "textSha256": "aad6268ca7c66149c146c2dd2873c427067e580729ec3da86c0b41bf36622439"
+        },
+        {
+          "id": "page-023",
+          "textSha256": "538b99eeb55460b22a01acd070c83bab72a237514ed592b5638502d0de195fe8"
+        },
+        {
+          "id": "page-024",
+          "textSha256": "9b3d8ddc34dcf893d144d077278e9064453a7c9d81cc99c9f969b9d95073fe36"
+        },
+        {
+          "id": "page-025",
+          "textSha256": "747b659d95a11662b0729b6c552e0517b804d75fc395deaafa7261d0b3d545f9"
+        },
+        {
+          "id": "page-026",
+          "textSha256": "4e3a481e19d3d5c1288db357e79583af92bb25c1296435ab18dcd35cad3f3f61"
+        }
+      ],
+      "evidenceBlockCount": 83
+    },
+    {
+      "id": "fpa-forjadores",
+      "documentId": "fpa-forjadores",
+      "inputKind": "html-text",
+      "split": "development",
+      "group": "fpa-forjadores",
+      "sourceUrl": "https://fondos.mma.gob.cl/ial_forjadores_fpa2027/",
+      "sourceSha256": "e647c7104032e3ebd04aa328fe4b21933585790827c2fbf6f7f2878dc0924a56",
+      "textSha256": "63f9ecb64db2b1ecfbfa2833ecfa960595774a6ae174c645d5ba783ecbd7bea4",
+      "fields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "closeDate"
+      ],
+      "requestedScope": "FPA 2027 Iniciativas Ambientales Locales para Grupos de Forjadores Ambientales, una iniciativa.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "63f9ecb64db2b1ecfbfa2833ecfa960595774a6ae174c645d5ba783ecbd7bea4"
+        }
+      ],
+      "evidenceBlockCount": 7
+    },
+    {
+      "id": "actiefonds",
+      "documentId": "actiefonds",
+      "inputKind": "html-text",
+      "split": "development",
+      "group": "actiefonds",
+      "sourceUrl": "https://hetactiefonds.nl/en/register-your-action/",
+      "sourceSha256": "ebdf1dc91eac6576047136a49b59525f52357ecd17df6bee906709d3c5e06e72",
+      "textSha256": "de1dc7bbd78e7b4b283ca1e935a37dedcdf13edee28211d61d7a2bff700d2303",
+      "fields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "closeDate"
+      ],
+      "requestedScope": "Regular application para una acción; no Urgent application ni Climate Justice Grants.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "1fbe5adcd6b2e8f0724a672be560d3a5d114cfe717b507c3f0ff430e969351e8"
+        },
+        {
+          "id": "segment-002",
+          "textSha256": "4b74aac0733ef74da7276bc012a35b259360801060b3266d3cedea42172badec"
+        }
+      ],
+      "evidenceBlockCount": 20
+    },
+    {
+      "id": "seafarers",
+      "documentId": "seafarers",
+      "inputKind": "html-text",
+      "split": "development",
+      "group": "seafarers",
+      "sourceUrl": "https://www.theseafarerscharity.org/international-fund-for-fishing-safety/apply-for-grant-funding",
+      "sourceSha256": "5d60bf4ddd646d8943cde426bca44c34dd5ea023f440080123efea7ceb037844",
+      "textSha256": "c7440cc6e94e432d5a658157e2393a47238fac930014179249b420e18ee65bc4",
+      "fields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "closeDate"
+      ],
+      "requestedScope": "International Fund for Fishing Safety, una solicitud de proyecto.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "c7440cc6e94e432d5a658157e2393a47238fac930014179249b420e18ee65bc4"
+        }
+      ],
+      "evidenceBlockCount": 7
+    },
+    {
+      "id": "reporters-es",
+      "documentId": "reporters-es",
+      "inputKind": "html-text",
+      "split": "development",
+      "group": "reporters-es",
+      "sourceUrl": "https://www.freepressunlimited.org/en/reporters-respond-ayuda-de-emergencia-y-legal",
+      "sourceSha256": "4bcb9db82706da28befb33159542bed94aabafc2e099c5447db2fc0c9fddb684",
+      "textSha256": "a00135f4814e28e99c86d367fd80464b8adb7c57fc072e825fd6efd0d1fcafb7",
+      "fields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "closeDate"
+      ],
+      "requestedScope": "Reporters Respond, ayuda de emergencia y legal para una solicitud.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "a00135f4814e28e99c86d367fd80464b8adb7c57fc072e825fd6efd0d1fcafb7"
+        }
+      ],
+      "evidenceBlockCount": 8
+    },
+    {
+      "id": "hgt-iquique",
+      "documentId": "hgt-iquique",
+      "inputKind": "html-text",
+      "split": "unseen",
+      "group": "hgt-iquique",
+      "sourceUrl": "https://iquique.hgt.com/pon-tu-comunidad-en-accion-revisa-las-bases-de-los-fondos-concursables-2026/",
+      "sourceSha256": "7d61f55a25cbeca47fa866ed19a2b8b2d961e545ffaab5215b56726eb6bde625",
+      "textSha256": "96bbd385827e2cfc576eb50d0eae81cad11b0c5c856d794abbd029f6da9e359e",
+      "fields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "closeDate"
+      ],
+      "requestedScope": "Comunidades en Acción 2026, un proyecto en cualquiera de sus dos líneas.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "617f099b6f1ae588dca2c3bd68046ad45c6f64e1e6a0c178fc61775c28eb43b5"
+        },
+        {
+          "id": "segment-002",
+          "textSha256": "ac4b2fd3bd6ce0c81e9c4b381c5661daaff38da2ba577082164d4ce113296814"
+        },
+        {
+          "id": "segment-003",
+          "textSha256": "7fce5aa7f5b597d5ca2263c91e84d5027eabdb0acbd91f843d332c86f18439ca"
+        },
+        {
+          "id": "segment-004",
+          "textSha256": "b81c421f8f895ebaf6f15fb3318f6fde36b9a8a2d6c5d40cb04264ca0826a96e"
+        }
+      ],
+      "evidenceBlockCount": 38
+    },
+    {
+      "id": "transfund-seed",
+      "documentId": "transfund-seed",
+      "inputKind": "html-text",
+      "split": "unseen",
+      "group": "transfund-seed",
+      "sourceUrl": "https://www.transfund.org/apply-for-a-grant",
+      "sourceSha256": "d6e49c45f5dbaa508924ae5e2663fa76014d64a218b3d0b2a3c270f751aeac78",
+      "textSha256": "a7190d50a9c136125bcb47b0e4e62f4c754312492b0a0861dd51f73f484af34a",
+      "fields": [
+        "cashMax",
+        "currency",
+        "eligibleForChile",
+        "closeDate"
+      ],
+      "requestedScope": "SEED Grant de un año para grupos que no han recibido apoyo ITF; periodo de postulación mostrado en la página.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "a7190d50a9c136125bcb47b0e4e62f4c754312492b0a0861dd51f73f484af34a"
+        }
+      ],
+      "evidenceBlockCount": 6
+    }
+  ]
+}

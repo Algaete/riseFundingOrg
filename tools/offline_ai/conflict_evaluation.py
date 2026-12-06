@@ -11,6 +11,7 @@ import time
 
 import evidence_evaluation as evidence
 import support_policy
+import evidence_blocks
 
 base = evidence.base
 VERSION = "chile-conflict-evaluation-2026-12-05-v1"
@@ -58,6 +59,10 @@ def validate_bundle(bundle, references):
     for c in cases:
         if c.get("evidencePolicy") not in (None, support_policy.NAME):
             base.reject("Unknown evidence policy")
+        if c.get("citationPolicy") not in (None, evidence_blocks.NAME):
+            base.reject("Unknown citation policy")
+        if c.get("citationPolicy") and c.get("evidencePolicy") != support_policy.NAME:
+            base.reject("Evidence IDs require support classification")
         if not re.fullmatch(r"[a-z0-9-]+", c["id"]) or c["split"] not in ("development", "unseen"):
             base.reject("Invalid case identity")
         if not re.fullmatch(r"[0-9a-f]{64}", c["sourceSha256"]):
@@ -90,7 +95,10 @@ def validate_bundle(bundle, references):
 
 
 def schema(case):
+    use_ids = case.get("citationPolicy") == evidence_blocks.NAME
     cite = base.obj({"segmentId": {"type": "string"}, "startLine": {"type": "integer"}, "endLine": {"type": "integer"}})
+    if use_ids:
+        cite = {"$ref": "#/$defs/evidenceId"}
     fields = {}
     for f in case["fields"]:
         kind, definition = FIELDS[f]
@@ -106,18 +114,32 @@ def schema(case):
         if scoped and f == "eligibleForChile":
             claim["properties"]["conditions"] = {"type": "array", "items": {"type": "string"}}
             claim["required"].append("conditions")
+        if use_ids:
+            claim["properties"]["citations"].update(minItems=1, maxItems=evidence_blocks.MAX_CITATIONS)
         fields[f] = base.obj({"claims": {"type": "array", "items": claim}})
-    return base.obj({"action": {"type": "string", "enum": ["review"]}, "fields": base.obj(fields)})
+        if use_ids:
+            fields[f]["properties"]["claims"]["maxItems"] = 32 if scoped else 8
+    result = base.obj({"action": {"type": "string", "enum": ["review"]}, "fields": base.obj(fields)})
+    if use_ids:
+        result["$defs"] = {"evidenceId": {"type": "string", "enum": evidence_blocks.allowed_ids(case)}}
+    return result
 
 
 def request_body(case, order):
     if order not in ("forward", "reverse"):
         base.reject("Invalid reading order")
-    document = evidence.numbered(case)
+    use_ids = case.get("citationPolicy") == evidence_blocks.NAME
+    document = evidence_blocks.document(case) if use_ids else evidence.numbered(case)
     document["requestedScope"] = case["requestedScope"]
     if order == "reverse":
         document["segments"].reverse()
     prompt = PROMPT + (support_policy.PROMPT if case.get("evidencePolicy") == support_policy.NAME else "")
+    if use_ids:
+        prompt = prompt.replace("Cada afirmación tiene un valor y citas por segmentId/startLine/endLine inclusivos.",
+                                "Cada afirmación tiene un valor y citas por identificadores de evidencia.")
+        prompt = prompt.replace("Toda cita debe contener entre 8 y 1200 caracteres originales y suficiente contexto.",
+                                "Las citas deben aportar suficiente contexto para sostener el valor.")
+        prompt = prompt.replace("selecciona líneas existentes", "selecciona bloques existentes") + evidence_blocks.PROMPT
     return {"model": MODEL, "store": False, "service_tier": "default", "max_output_tokens": MAX_OUTPUT,
             "reasoning": {"effort": "low"},
             "input": [{"role": "developer", "content": prompt}, {"role": "user", "content": base.encoded(document).decode()}],
@@ -152,7 +174,7 @@ def plan(bundle, references):
             "runCapUsd": str(CAP), "reservedUsd": str(total), "jobs": jobs,
             "ratesCheckedOn": "2026-12-05", "inputUpperUsdPerMillion": "0.25", "outputUsdPerMillion": "0.50",
             "longContextThreshold": 272000, "longContextInputMultiplier": 2, "longContextOutputMultiplier": "1.5",
-            "valueValidationVersion": VALUE_VALIDATION,
+            "valueValidationVersion": "evidence-ids-and-currency-v1" if any(c.get("citationPolicy") == evidence_blocks.NAME for c in bundle["cases"]) else VALUE_VALIDATION,
             "modelSnapshotImmutable": False, "humanEditorialReviewCompleted": False, "deploymentAuthorized": False}
     return dict(data, planSha256=base.sha(base.encoded(data)))
 
@@ -193,11 +215,18 @@ def resolve_claims(case, prediction):
             if claim["scope"] not in ("requested", "other", "ambiguous") or not isinstance(claim["scopeReason"], str) or not 1 <= len(claim["scopeReason"]) <= 500:
                 base.reject("Invalid scope")
             selected = dict(case, fields=[f])
-            # Validate EVERY original span before unioning overlaps. This preserves
-            # exact coverage without letting invalid short/oversized ranges hide.
-            citations = normalize_citations(selected, f, claim)
-            single = {"action": "review", "fields": {f: {"status": "known", "value": claim["value"], "citations": citations}}}
-            spans = evidence.resolve(selected, single)[f]
+            use_ids = case.get("citationPolicy") == evidence_blocks.NAME
+            if use_ids:
+                kind = {"integer": int, "boolean": bool, "string": str}[FIELDS[f][0]]
+                value = claim["value"]
+                if type(value) is not kind or (kind is int and not 0 <= value <= 10**12) or (kind is str and not 1 <= len(value) <= 32):
+                    base.reject("Invalid field value")
+                spans = evidence_blocks.resolve(selected, claim["citations"])
+            else:
+                # Validate each original span before unioning overlap coverage.
+                citations = normalize_citations(selected, f, claim)
+                single = {"action": "review", "fields": {f: {"status": "known", "value": claim["value"], "citations": citations}}}
+                spans = evidence.resolve(selected, single)[f]
             validate_literal(f, claim["value"])
             result = dict(claim, resolvedEvidence=spans)
             if scoped:
@@ -212,6 +241,8 @@ def resolve_claims(case, prediction):
                 result.update(declaredScope=claim["scope"], scope=support_policy.effective_scope(f, claim))
                 if f == "cashMax" and result["scope"] == "requested" and not support_policy.contains_amount(claim["value"], [s["quote"] for s in spans]):
                     base.reject("Cash amount absent from its evidence")
+                if use_ids and f == "currency" and result["scope"] == "requested" and not support_policy.contains_currency(claim["value"], [s["quote"] for s in spans]):
+                    base.reject("Currency denomination absent from its evidence")
             resolved[f].append(result)
     return resolved
 
