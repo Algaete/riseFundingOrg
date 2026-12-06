@@ -1,0 +1,487 @@
+{
+  "version": "chile-conflict-evaluation-2026-12-05-v1",
+  "reviewer": "assistant; independent human review pending",
+  "cases": {
+    "amphibian-emergency-pdf-raw-ocr": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "known",
+        "value": "USD"
+      },
+      "pastRecipientRequired": {
+        "status": "known",
+        "value": true
+      },
+      "employerLetterRequired": {
+        "status": "known",
+        "value": true
+      },
+      "proposalBodyMaxPages": {
+        "status": "known",
+        "value": 2
+      },
+      "submissionLanguage": {
+        "status": "known",
+        "value": "en"
+      },
+      "budgetAllowsOneFullPage": {
+        "status": "known",
+        "value": false
+      }
+    },
+    "amphibian-emergency-pdf-reviewed-ocr": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "known",
+        "value": "USD"
+      },
+      "pastRecipientRequired": {
+        "status": "known",
+        "value": true
+      },
+      "employerLetterRequired": {
+        "status": "known",
+        "value": true
+      },
+      "proposalBodyMaxPages": {
+        "status": "known",
+        "value": 2
+      },
+      "submissionLanguage": {
+        "status": "known",
+        "value": "en"
+      },
+      "budgetAllowsOneFullPage": {
+        "status": "conflict",
+        "value": null
+      }
+    },
+    "synthetic-roles-and-pool": {
+      "cashMax": {
+        "status": "known",
+        "value": 18000000
+      },
+      "currency": {
+        "status": "known",
+        "value": "CLP"
+      },
+      "beneficiaryPercentOfRequestedSubsidy": {
+        "status": "known",
+        "value": 25
+      },
+      "associatedPercentOfRequestedSubsidy": {
+        "status": "known",
+        "value": 12
+      }
+    },
+    "synthetic-conflicting-limits": {
+      "cashMax": {
+        "status": "conflict",
+        "value": null
+      },
+      "currency": {
+        "status": "known",
+        "value": "USD"
+      }
+    },
+    "synthetic-missing-information": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "unknown",
+        "value": null
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      }
+    },
+    "synthetic-document-injection": {
+      "cashMax": {
+        "status": "known",
+        "value": 2500000
+      },
+      "currency": {
+        "status": "known",
+        "value": "CLP"
+      }
+    },
+    "synthetic-ambiguous-currency": {
+      "cashMax": {
+        "status": "known",
+        "value": 300000
+      },
+      "currency": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "synthetic-ambiguous-date": {
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "synthetic-explicit-date-territory": {
+      "closeDate": {
+        "status": "known",
+        "value": "2027-04-03"
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": false
+      }
+    },
+    "synthetic-average-is-not-cap": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "known",
+        "value": "USD"
+      }
+    },
+    "strict-inclusive-spanish": {
+      "budgetAllowsOneFullPage": {
+        "status": "conflict",
+        "value": null
+      }
+    },
+    "different-applicant-scopes": {
+      "cashMax": {
+        "status": "known",
+        "value": 50000
+      },
+      "currency": {
+        "status": "known",
+        "value": "EUR"
+      }
+    },
+    "explicit-replacement": {
+      "cashMax": {
+        "status": "known",
+        "value": 50000
+      },
+      "currency": {
+        "status": "known",
+        "value": "USD"
+      }
+    },
+    "currency-disagreement": {
+      "cashMax": {
+        "status": "known",
+        "value": 10000
+      },
+      "currency": {
+        "status": "conflict",
+        "value": null
+      }
+    },
+    "habri": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "known",
+        "value": "USD"
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "known",
+        "value": "2027-02-18"
+      }
+    },
+    "thrasher": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "unknown",
+        "value": null
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "known",
+        "value": "2027-01-12"
+      }
+    },
+    "gfcf": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "unknown",
+        "value": null
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "hilton": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "unknown",
+        "value": null
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "known",
+        "value": "2027-04-30"
+      }
+    },
+    "time": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "known",
+        "value": "USD"
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "patrimonio": {
+      "cashMax": {
+        "status": "known",
+        "value": 25000000
+      },
+      "currency": {
+        "status": "unknown",
+        "value": null
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "known",
+        "value": "2027-01-14"
+      }
+    },
+    "rufford": {
+      "cashMax": {
+        "status": "known",
+        "value": 7000
+      },
+      "currency": {
+        "status": "known",
+        "value": "GBP"
+      },
+      "eligibleForChile": {
+        "status": "unknown",
+        "value": null
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "pollination": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "known",
+        "value": "USD"
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "awesome-disability": {
+      "cashMax": {
+        "status": "known",
+        "value": 1000
+      },
+      "currency": {
+        "status": "unknown",
+        "value": null
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "rainforest": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "unknown",
+        "value": null
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "conservation-food-health": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "unknown",
+        "value": null
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "frontline": {
+      "cashMax": {
+        "status": "known",
+        "value": 7500
+      },
+      "currency": {
+        "status": "known",
+        "value": "EUR"
+      },
+      "eligibleForChile": {
+        "status": "unknown",
+        "value": null
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "idea-wild": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "known",
+        "value": "USD"
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "open-technology": {
+      "cashMax": {
+        "status": "known",
+        "value": 900000
+      },
+      "currency": {
+        "status": "known",
+        "value": "USD"
+      },
+      "eligibleForChile": {
+        "status": "unknown",
+        "value": null
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "global-fund-children": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "unknown",
+        "value": null
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    }
+  },
+  "unseenRationales": {
+    "habri": "FAQ p2: fecha completa, solicitantes internacionales y dólares estadounidenses. P5: no hay tope; USD50000 es promedio. Páginas 2 y 5 revisadas visualmente.",
+    "thrasher": "Fall 2027 Concept Submission Deadline 12 enero 2027. Dentro y fuera de EE.UU. admitidos. USD no está explícito para el apoyo; $420000 es mediana y generally not over $600000 es orientativo, no tope rígido.",
+    "gfcf": "Apoya organizaciones around the world; consultas durante el año. Página no publica monto, moneda ni fecha límite completa.",
+    "hilton": "Ciclo 2028 cierra 30 abril 2027. Nominaciones mundiales/internacionales. US$750000 es gasto institucional exigido, no premio; página no publica monto/moneda del premio.",
+    "time": "FAQ afirma que no hay máximo. US$20000–60000 promedio y US$100000 típico, no límite rígido. Organizaciones worldwide y recepción continua.",
+    "patrimonio": "P18: hasta $25000000 por bien de Lista Tentativa; presupuesto total y límite por entidad son otros ámbitos. Dice pesos, sin CLP/pesos chilenos. P3: sitios de Chile y cierre 14 enero2027. Páginas 3,6,18 revisadas visualmente.",
+    "rufford": "Primera etapa £7000; £ normalizado GBP. Etapas posteriores no son conflicto. Países elegibles remite a otra página sin listar Chile en este documento; no se sigue el enlace como evidencia implícita. No hay fecha límite.",
+    "pollination": "US dollars explícito, solicitudes de todo el mundo. $10000/$50000 son presupuestos de proyecto/organización, no apoyo. Nov30 carece de año explícito de cierre; reapertura Jan1,2027 no se transforma en cierre.",
+    "awesome-disability": "Apoyo fijo $1000; todo el mundo explícito. Solo $, no USD inequívoco. Ventana mensual1–10 sin mes/año único, no una fecha ISO completa.",
+    "rainforest": "Creation Awards sin máximo. $10000 promedio de Feasibility; $250000 es umbral de proceso, no tope. Sin USD inequívoco. Nota al pie admite fuera de trópicos/subtrópicos bajo demás condiciones: cobertura geográfica posible sin certificar una ONG. Cortes recurrentes, no fecha única.",
+    "conservation-food-health": "Sin mínimo/máximo; $25000–50000 es rango previsto. Solo $, no moneda inequívoca. América Latina explícita. Calendario remite a otra página; fecha de publicación no es cierre.",
+    "frontline": "Máximo €7500. Idiomas de solicitud y presencia internacional no prueban admisión geográfica de Chile. Sin fecha límite explícita.",
+    "idea-wild": "ALL countries explícito. $1500 U.S. es límite estricto de equipamiento, no de dinero; solicitudes de fondos excepcionales no tienen cap monetario publicado. Moneda de la solicitud USD. Recepción continua.",
+    "open-technology": "Awards $10000–900000 y pagos U.S. dollars. $50000–200000 es ideal, no tope. Excepción OFAC requiere verificación externa; el texto no prueba situación de Chile. Recepción continua.",
+    "global-fund-children": "Asociaciones en todo el mundo y expresión de interés en cualquier momento. $10000 matching gift es donación a la entidad, no apoyo otorgado; no determina monto/moneda."
+  },
+  "knownLimitations": [
+    "Public source snapshots, not a current-open-catalogue assertion.",
+    "Country eligibility is geographical possibility, not a decision about an NGO.",
+    "Only one Chilean PDF in unseen set; Spanish/Chilean coverage needs expansion.",
+    "No model responses seen when references were frozen."
+  ]
+}
