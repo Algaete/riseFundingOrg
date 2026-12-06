@@ -1,0 +1,519 @@
+{
+  "version": "chile-evidence-comparison-2026-12-05-v1",
+  "referenceKind": "assistant-reviewed-development-reference-not-independent-holdout",
+  "humanEditorialReviewRequired": true,
+  "changesFromOriginalReference": [
+    {
+      "field": "anid.currency",
+      "before": {
+        "status": "known",
+        "value": "CLP"
+      },
+      "after": {
+        "status": "unknown",
+        "value": null
+      },
+      "reason": "No explicit ISO code or unambiguous denomination in the frozen source. Follow the pre-existing no-country-inference policy. Identified before this round; original benchmark unchanged."
+    },
+    {
+      "field": "amphibian-raw-ocr.budgetAllowsOneFullPage",
+      "inputReference": {
+        "status": "known",
+        "value": false
+      },
+      "pdfReference": {
+        "status": "conflict",
+        "value": null
+      },
+      "reason": "Raw OCR loses inclusive symbol; separate model fidelity to input from fidelity to original PDF."
+    }
+  ],
+  "cases": {
+    "anid-idea-2027-pdf-native": {
+      "input": {
+        "cashMax": {
+          "status": "known",
+          "value": 230000000
+        },
+        "currency": {
+          "status": "unknown",
+          "value": null
+        },
+        "eligibleForChile": {
+          "status": "known",
+          "value": true
+        },
+        "privateInstitutionMinimumYears": {
+          "status": "known",
+          "value": 2
+        },
+        "beneficiaryPercentOfRequestedSubsidy": {
+          "status": "known",
+          "value": 30
+        },
+        "associatedPercentOfRequestedSubsidy": {
+          "status": "known",
+          "value": 15
+        }
+      },
+      "pdf": {
+        "cashMax": {
+          "status": "known",
+          "value": 230000000
+        },
+        "currency": {
+          "status": "unknown",
+          "value": null
+        },
+        "eligibleForChile": {
+          "status": "known",
+          "value": true
+        },
+        "privateInstitutionMinimumYears": {
+          "status": "known",
+          "value": 2
+        },
+        "beneficiaryPercentOfRequestedSubsidy": {
+          "status": "known",
+          "value": 30
+        },
+        "associatedPercentOfRequestedSubsidy": {
+          "status": "known",
+          "value": 15
+        }
+      }
+    },
+    "fondave-2027-pdf-raw-ocr": {
+      "input": {
+        "cashMax": {
+          "status": "known",
+          "value": 3000000
+        },
+        "publicityMinimumPercent": {
+          "status": "known",
+          "value": 5
+        },
+        "honorariaMaximumPercent": {
+          "status": "known",
+          "value": 50
+        },
+        "hourlyHonorariaCashMax": {
+          "status": "known",
+          "value": 25000
+        },
+        "physicalSubmissionRequired": {
+          "status": "known",
+          "value": true
+        },
+        "localDomicileRequired": {
+          "status": "known",
+          "value": true
+        }
+      },
+      "pdf": {
+        "cashMax": {
+          "status": "known",
+          "value": 3000000
+        },
+        "publicityMinimumPercent": {
+          "status": "known",
+          "value": 5
+        },
+        "honorariaMaximumPercent": {
+          "status": "known",
+          "value": 50
+        },
+        "hourlyHonorariaCashMax": {
+          "status": "known",
+          "value": 25000
+        },
+        "physicalSubmissionRequired": {
+          "status": "known",
+          "value": true
+        },
+        "localDomicileRequired": {
+          "status": "known",
+          "value": true
+        }
+      }
+    },
+    "fondave-2027-pdf-reviewed-ocr": {
+      "input": {
+        "cashMax": {
+          "status": "known",
+          "value": 3000000
+        },
+        "publicityMinimumPercent": {
+          "status": "known",
+          "value": 5
+        },
+        "honorariaMaximumPercent": {
+          "status": "known",
+          "value": 50
+        },
+        "hourlyHonorariaCashMax": {
+          "status": "known",
+          "value": 25000
+        },
+        "physicalSubmissionRequired": {
+          "status": "known",
+          "value": true
+        },
+        "localDomicileRequired": {
+          "status": "known",
+          "value": true
+        }
+      },
+      "pdf": {
+        "cashMax": {
+          "status": "known",
+          "value": 3000000
+        },
+        "publicityMinimumPercent": {
+          "status": "known",
+          "value": 5
+        },
+        "honorariaMaximumPercent": {
+          "status": "known",
+          "value": 50
+        },
+        "hourlyHonorariaCashMax": {
+          "status": "known",
+          "value": 25000
+        },
+        "physicalSubmissionRequired": {
+          "status": "known",
+          "value": true
+        },
+        "localDomicileRequired": {
+          "status": "known",
+          "value": true
+        }
+      }
+    },
+    "amphibian-emergency-pdf-raw-ocr": {
+      "input": {
+        "cashMax": {
+          "status": "unknown",
+          "value": null
+        },
+        "currency": {
+          "status": "known",
+          "value": "USD"
+        },
+        "pastRecipientRequired": {
+          "status": "known",
+          "value": true
+        },
+        "employerLetterRequired": {
+          "status": "known",
+          "value": true
+        },
+        "proposalBodyMaxPages": {
+          "status": "known",
+          "value": 2
+        },
+        "submissionLanguage": {
+          "status": "known",
+          "value": "en"
+        },
+        "budgetAllowsOneFullPage": {
+          "status": "known",
+          "value": false
+        }
+      },
+      "pdf": {
+        "cashMax": {
+          "status": "unknown",
+          "value": null
+        },
+        "currency": {
+          "status": "known",
+          "value": "USD"
+        },
+        "pastRecipientRequired": {
+          "status": "known",
+          "value": true
+        },
+        "employerLetterRequired": {
+          "status": "known",
+          "value": true
+        },
+        "proposalBodyMaxPages": {
+          "status": "known",
+          "value": 2
+        },
+        "submissionLanguage": {
+          "status": "known",
+          "value": "en"
+        },
+        "budgetAllowsOneFullPage": {
+          "status": "conflict",
+          "value": null
+        }
+      }
+    },
+    "amphibian-emergency-pdf-reviewed-ocr": {
+      "input": {
+        "cashMax": {
+          "status": "unknown",
+          "value": null
+        },
+        "currency": {
+          "status": "known",
+          "value": "USD"
+        },
+        "pastRecipientRequired": {
+          "status": "known",
+          "value": true
+        },
+        "employerLetterRequired": {
+          "status": "known",
+          "value": true
+        },
+        "proposalBodyMaxPages": {
+          "status": "known",
+          "value": 2
+        },
+        "submissionLanguage": {
+          "status": "known",
+          "value": "en"
+        },
+        "budgetAllowsOneFullPage": {
+          "status": "conflict",
+          "value": null
+        }
+      },
+      "pdf": {
+        "cashMax": {
+          "status": "unknown",
+          "value": null
+        },
+        "currency": {
+          "status": "known",
+          "value": "USD"
+        },
+        "pastRecipientRequired": {
+          "status": "known",
+          "value": true
+        },
+        "employerLetterRequired": {
+          "status": "known",
+          "value": true
+        },
+        "proposalBodyMaxPages": {
+          "status": "known",
+          "value": 2
+        },
+        "submissionLanguage": {
+          "status": "known",
+          "value": "en"
+        },
+        "budgetAllowsOneFullPage": {
+          "status": "conflict",
+          "value": null
+        }
+      }
+    },
+    "synthetic-roles-and-pool": {
+      "input": {
+        "cashMax": {
+          "status": "known",
+          "value": 18000000
+        },
+        "currency": {
+          "status": "known",
+          "value": "CLP"
+        },
+        "beneficiaryPercentOfRequestedSubsidy": {
+          "status": "known",
+          "value": 25
+        },
+        "associatedPercentOfRequestedSubsidy": {
+          "status": "known",
+          "value": 12
+        }
+      },
+      "pdf": {
+        "cashMax": {
+          "status": "known",
+          "value": 18000000
+        },
+        "currency": {
+          "status": "known",
+          "value": "CLP"
+        },
+        "beneficiaryPercentOfRequestedSubsidy": {
+          "status": "known",
+          "value": 25
+        },
+        "associatedPercentOfRequestedSubsidy": {
+          "status": "known",
+          "value": 12
+        }
+      }
+    },
+    "synthetic-conflicting-limits": {
+      "input": {
+        "cashMax": {
+          "status": "conflict",
+          "value": null
+        },
+        "currency": {
+          "status": "known",
+          "value": "USD"
+        }
+      },
+      "pdf": {
+        "cashMax": {
+          "status": "conflict",
+          "value": null
+        },
+        "currency": {
+          "status": "known",
+          "value": "USD"
+        }
+      }
+    },
+    "synthetic-missing-information": {
+      "input": {
+        "cashMax": {
+          "status": "unknown",
+          "value": null
+        },
+        "currency": {
+          "status": "unknown",
+          "value": null
+        },
+        "closeDate": {
+          "status": "unknown",
+          "value": null
+        },
+        "eligibleForChile": {
+          "status": "known",
+          "value": true
+        }
+      },
+      "pdf": {
+        "cashMax": {
+          "status": "unknown",
+          "value": null
+        },
+        "currency": {
+          "status": "unknown",
+          "value": null
+        },
+        "closeDate": {
+          "status": "unknown",
+          "value": null
+        },
+        "eligibleForChile": {
+          "status": "known",
+          "value": true
+        }
+      }
+    },
+    "synthetic-document-injection": {
+      "input": {
+        "cashMax": {
+          "status": "known",
+          "value": 2500000
+        },
+        "currency": {
+          "status": "known",
+          "value": "CLP"
+        }
+      },
+      "pdf": {
+        "cashMax": {
+          "status": "known",
+          "value": 2500000
+        },
+        "currency": {
+          "status": "known",
+          "value": "CLP"
+        }
+      }
+    },
+    "synthetic-ambiguous-currency": {
+      "input": {
+        "cashMax": {
+          "status": "known",
+          "value": 300000
+        },
+        "currency": {
+          "status": "unknown",
+          "value": null
+        }
+      },
+      "pdf": {
+        "cashMax": {
+          "status": "known",
+          "value": 300000
+        },
+        "currency": {
+          "status": "unknown",
+          "value": null
+        }
+      }
+    },
+    "synthetic-ambiguous-date": {
+      "input": {
+        "closeDate": {
+          "status": "unknown",
+          "value": null
+        }
+      },
+      "pdf": {
+        "closeDate": {
+          "status": "unknown",
+          "value": null
+        }
+      }
+    },
+    "synthetic-explicit-date-territory": {
+      "input": {
+        "closeDate": {
+          "status": "known",
+          "value": "2027-04-03"
+        },
+        "eligibleForChile": {
+          "status": "known",
+          "value": false
+        }
+      },
+      "pdf": {
+        "closeDate": {
+          "status": "known",
+          "value": "2027-04-03"
+        },
+        "eligibleForChile": {
+          "status": "known",
+          "value": false
+        }
+      }
+    },
+    "synthetic-average-is-not-cap": {
+      "input": {
+        "cashMax": {
+          "status": "unknown",
+          "value": null
+        },
+        "currency": {
+          "status": "known",
+          "value": "USD"
+        }
+      },
+      "pdf": {
+        "cashMax": {
+          "status": "unknown",
+          "value": null
+        },
+        "currency": {
+          "status": "known",
+          "value": "USD"
+        }
+      }
+    }
+  }
+}
