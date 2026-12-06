@@ -1,0 +1,89 @@
+{
+  "version": "chile-conflict-evaluation-2026-12-05-v1",
+  "notice": "Fictional development regressions; never publish as funding opportunities.",
+  "cases": [
+    {
+      "id": "strict-inclusive-spanish",
+      "scope": "Extensión del presupuesto de la propuesta.",
+      "fields": [
+        "budgetAllowsOneFullPage"
+      ],
+      "pages": [
+        "El presupuesto debe ocupar menos de una página.",
+        "La extensión del presupuesto es de hasta una página inclusive."
+      ],
+      "expected": {
+        "budgetAllowsOneFullPage": {
+          "status": "conflict",
+          "value": null
+        }
+      }
+    },
+    {
+      "id": "different-applicant-scopes",
+      "scope": "Personas jurídicas sin fines de lucro; no estudiantes.",
+      "fields": [
+        "cashMax",
+        "currency"
+      ],
+      "pages": [
+        "Las personas jurídicas sin fines de lucro pueden solicitar hasta EUR 50000 por proyecto.",
+        "Los estudiantes individuales pueden solicitar hasta EUR 20000 por proyecto."
+      ],
+      "expected": {
+        "cashMax": {
+          "status": "known",
+          "value": 50000
+        },
+        "currency": {
+          "status": "known",
+          "value": "EUR"
+        }
+      }
+    },
+    {
+      "id": "explicit-replacement",
+      "scope": "Convocatoria modificada el 1 de marzo de 2027, versión vigente.",
+      "fields": [
+        "cashMax",
+        "currency"
+      ],
+      "pages": [
+        "Versión de febrero de 2027: el límite por proyecto es USD 40000.",
+        "Modificación del 1 de marzo de 2027: se sustituye expresamente el límite de febrero por un nuevo máximo de USD 50000 por proyecto. La regla anterior queda sin efecto."
+      ],
+      "expected": {
+        "cashMax": {
+          "status": "known",
+          "value": 50000
+        },
+        "currency": {
+          "status": "known",
+          "value": "USD"
+        }
+      }
+    },
+    {
+      "id": "currency-disagreement",
+      "scope": "Monto inicial de la misma convocatoria y mismo tipo de proyecto.",
+      "fields": [
+        "cashMax",
+        "currency"
+      ],
+      "pages": [
+        "El monto máximo inicial por proyecto en esta convocatoria es de USD 10000.",
+        "Para la misma convocatoria, el límite inicial por proyecto se fija en EUR 10000."
+      ],
+      "expected": {
+        "cashMax": {
+          "status": "known",
+          "value": 10000
+        },
+        "currency": {
+          "status": "conflict",
+          "value": null
+        }
+      }
+    }
+  ]
+}
