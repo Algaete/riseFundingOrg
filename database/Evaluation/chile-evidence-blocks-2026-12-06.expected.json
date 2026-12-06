@@ -1,0 +1,357 @@
+{
+  "version": "chile-conflict-evaluation-2026-12-05-v1",
+  "cases": {
+    "habri": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "known",
+        "value": "USD"
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "known",
+        "value": "2027-02-18"
+      }
+    },
+    "thrasher": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "unknown",
+        "value": null
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "known",
+        "value": "2027-01-12"
+      }
+    },
+    "time": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "known",
+        "value": "USD"
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "patrimonio": {
+      "cashMax": {
+        "status": "known",
+        "value": 25000000
+      },
+      "currency": {
+        "status": "unknown",
+        "value": null
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "known",
+        "value": "2027-01-14"
+      }
+    },
+    "rainforest": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "unknown",
+        "value": null
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "conservation-food-health": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "unknown",
+        "value": null
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "idea-wild": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "known",
+        "value": "USD"
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "open-technology": {
+      "cashMax": {
+        "status": "known",
+        "value": 900000
+      },
+      "currency": {
+        "status": "known",
+        "value": "USD"
+      },
+      "eligibleForChile": {
+        "status": "unknown",
+        "value": null
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "equipment-not-cash": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "known",
+        "value": "USD"
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "hard-cap-and-guidance": {
+      "cashMax": {
+        "status": "known",
+        "value": 50000
+      },
+      "currency": {
+        "status": "known",
+        "value": "USD"
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "known",
+        "value": "2027-01-15"
+      }
+    },
+    "donation-and-navigation": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "unknown",
+        "value": null
+      },
+      "eligibleForChile": {
+        "status": "unknown",
+        "value": null
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "explicit-country-exclusion": {
+      "cashMax": {
+        "status": "known",
+        "value": 5000
+      },
+      "currency": {
+        "status": "known",
+        "value": "EUR"
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": false
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "descubreme": {
+      "cashMax": {
+        "status": "known",
+        "value": 10000000
+      },
+      "currency": {
+        "status": "known",
+        "value": "CLP"
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "known",
+        "value": "2026-12-01"
+      }
+    },
+    "fpa-forjadores": {
+      "cashMax": {
+        "status": "known",
+        "value": 1000000
+      },
+      "currency": {
+        "status": "unknown",
+        "value": null
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "known",
+        "value": "2026-12-15"
+      }
+    },
+    "actiefonds": {
+      "cashMax": {
+        "status": "known",
+        "value": 2500
+      },
+      "currency": {
+        "status": "known",
+        "value": "EUR"
+      },
+      "eligibleForChile": {
+        "status": "unknown",
+        "value": null
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "seafarers": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "unknown",
+        "value": null
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "reporters-es": {
+      "cashMax": {
+        "status": "unknown",
+        "value": null
+      },
+      "currency": {
+        "status": "unknown",
+        "value": null
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "hgt-iquique": {
+      "cashMax": {
+        "status": "known",
+        "value": 2000000
+      },
+      "currency": {
+        "status": "unknown",
+        "value": null
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "known",
+        "value": "2026-11-22"
+      }
+    },
+    "transfund-seed": {
+      "cashMax": {
+        "status": "known",
+        "value": 25000
+      },
+      "currency": {
+        "status": "known",
+        "value": "USD"
+      },
+      "eligibleForChile": {
+        "status": "known",
+        "value": true
+      },
+      "closeDate": {
+        "status": "known",
+        "value": "2026-12-07"
+      }
+    }
+  },
+  "reviewNotes": {
+    "descubreme": "Pages 3, 4, 5 visually inspected: 14 named Chilean regions (not all regions); institutions and inclusion themes constrained; 7-10 million Chilean pesos per project versus 80 million aggregate. Section 6.1 closes Dec 1 2026. Not a claim the call is currently open.",
+    "fpa-forjadores": "One million pesos is the single project financing, not total program budget. No unambiguous currency code/Chilean denomination in this capture. National territory; registration by Nov 20 2026 and legal personality/representation constraints remain. Closing Dec 15 2026.",
+    "actiefonds": "Regular-form maximum EUR 2500; urgent EUR 250 is another scope. A country selector is not an admission policy. No geographic conclusion without linked criteria; no fixed closing date. AI-written applications forbidden; only source extraction is tested.",
+    "seafarers": "Worldwide fishing projects, maritime-standard conditions. No monetary amount, currency or closing date in full captured page.",
+    "reporters-es": "Worldwide journalists/media affected by work-related emergencies, nonstructural support. No money maximum, currency or closing date in full captured page.",
+    "development": "Original expected values preserved for the eight previous documents. Prior dataset is consumed development; holds still count as mismatches.",
+    "hgt-iquique": "Full captured page: sections 6 and 10 specify transfer of up to 2,000,000 per project, including cash used to purchase equipment; no explicit denomination beyond $ in grant text. Geographic scope limited to Iquique/Alto Hospicio. Closing Nov 22 2026, not a claim currently open.",
+    "transfund-seed": "SEED mandatory USD 10,000-25,000 interval; THRIVE USD 25,000-50,000 is another scope. Annual operating budget US$100,000 is organizational eligibility, not the grant cap. Worldwide trans-led groups subject to stated requirements. Page closes Dec 7 2026."
+  }
+}

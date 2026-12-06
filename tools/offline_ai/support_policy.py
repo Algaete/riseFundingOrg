@@ -69,3 +69,22 @@ def contains_amount(value, quotes):
             if candidate == value:
                 return True
     return False
+
+
+def contains_currency(code, quotes):
+    """Require an explicit denomination, not country inference or bare symbols.
+
+    This is a lexical gate only. It cannot prove the money belongs to the grant.
+    Unknown denominations remain on hold instead of guessing a currency.
+    """
+    aliases = {
+        "USD": r"(?<!\w)US\$|(?<!\w)U\.S\.\s*dollars?\b|\bUS\s+dollars?\b|\bUnited States dollars?\b|\bdólares estadounidenses\b|\$\s*\d[\d., ]*\s*U\.S\.",
+        "CLP": r"\bpesos chilenos\b",
+        "EUR": r"€|\beuros?\b",
+        "GBP": r"£|\bpounds? sterling\b|\bBritish pounds?\b|\blibras esterlinas\b",
+    }
+    # Match the entire code (not USDC, a URL path, or a word ending with USD).
+    exact = rf"(?<![\w/]){re.escape(code)}(?![\w/])"
+    return any(re.search(exact, quote, re.IGNORECASE) or
+               (code in aliases and re.search(aliases[code], quote, re.IGNORECASE))
+               for quote in quotes)

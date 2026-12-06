@@ -12,6 +12,8 @@ La [evaluación de contradicciones y documentos nuevos](../../docs/runbooks/clai
 
 La [mejora de interpretación del apoyo](../../docs/runbooks/support-scope-evaluation-2026-12-06.md) añade la política optativa `support-scope-v1`: separa dinero, equipamiento y montos orientativos; conserva condiciones geográficas y retiene listas externas sin verificar. Normaliza citas superpuestas sin descartar contradicciones. Incluye una revalidación local y un ensayo acotado con fuentes nuevas, sin activar IA pública.
 
+La [evaluación con citas por identificador](../../docs/runbooks/evidence-block-evaluation-2026-12-06.md) añade `evidence-ids-v1`: el modelo elige fragmentos permitidos por el esquema y el programa recupera su texto y posiciones originales. Incluye verificación léxica de moneda y reglas para montos fijos e intervalos obligatorios. Conserva la política previa y mantiene la revisión editorial.
+
 Este primer banco comprueba el contrato de resultados y errores editoriales críticos sobre **15 notas resumidas y revisadas**, fechadas al 02-12-2026. No es un extractor de páginas/PDF, no prueba OCR ni la calidad de un modelo real. Las fuentes y descartes están en `database/Curation/chile-catalog-research-2026-12-02.json`.
 
 El programa `evaluate.py` solo lee archivos locales. No consulta redes, proveedores, credenciales, perfiles de ONG ni SQL, y no publica fichas. La IA y el matching semántico continúan desactivados. Está separado de las evaluaciones de ranking semántico existentes: mide extracción editorial, no Recall@10 ni calidad de recomendaciones.
