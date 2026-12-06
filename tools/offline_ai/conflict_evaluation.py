@@ -10,13 +10,14 @@ import re
 import time
 
 import evidence_evaluation as evidence
+import support_policy
 
 base = evidence.base
 VERSION = "chile-conflict-evaluation-2026-12-05-v1"
 MODEL = "gpt-6-luna"
 CAP = Decimal("1.00")
 MAX_OUTPUT = 8192
-VALUE_VALIDATION = "typed-literals-per-field-v3"
+VALUE_VALIDATION = "typed-literals-normalized-citations-support-inventory-v5"
 FIELDS = dict(evidence.FIELDS)
 FIELDS["cashMax"] = ("integer", "Tope rígido inicial de dinero por proyecto en el ámbito solicitado; excluye presupuesto total, equipo en especie, importes típicos/históricos, límites orientativos y suplementos posteriores.")
 FIELDS["currency"] = ("string", "Moneda ISO del apoyo solicitado; US$/USD/US dollars=USD, €/euros=EUR y £/pounds sterling=GBP. No inferir de $, pesos, país, donaciones o importes ajenos al apoyo.")
@@ -55,6 +56,8 @@ def validate_bundle(bundle, references):
     if len(set(ids)) != len(ids) or set(ids) != set(references["cases"]):
         base.reject("Duplicate or missing references")
     for c in cases:
+        if c.get("evidencePolicy") not in (None, support_policy.NAME):
+            base.reject("Unknown evidence policy")
         if not re.fullmatch(r"[a-z0-9-]+", c["id"]) or c["split"] not in ("development", "unseen"):
             base.reject("Invalid case identity")
         if not re.fullmatch(r"[0-9a-f]{64}", c["sourceSha256"]):
@@ -91,9 +94,18 @@ def schema(case):
     fields = {}
     for f in case["fields"]:
         kind, definition = FIELDS[f]
+        scoped = case.get("evidencePolicy") == support_policy.NAME and f in support_policy.ROLES
+        if scoped:
+            definition = support_policy.DEFINITIONS[f]
         claim = base.obj({"value": {"type": kind, "description": definition},
                           "scope": {"type": "string", "enum": ["requested", "other", "ambiguous"]},
                           "scopeReason": {"type": "string"}, "citations": {"type": "array", "items": cite}})
+        if scoped:
+            claim["properties"]["evidenceRole"] = {"type": "string", "enum": list(support_policy.ROLES[f])}
+            claim["required"].append("evidenceRole")
+        if scoped and f == "eligibleForChile":
+            claim["properties"]["conditions"] = {"type": "array", "items": {"type": "string"}}
+            claim["required"].append("conditions")
         fields[f] = base.obj({"claims": {"type": "array", "items": claim}})
     return base.obj({"action": {"type": "string", "enum": ["review"]}, "fields": base.obj(fields)})
 
@@ -105,9 +117,10 @@ def request_body(case, order):
     document["requestedScope"] = case["requestedScope"]
     if order == "reverse":
         document["segments"].reverse()
+    prompt = PROMPT + (support_policy.PROMPT if case.get("evidencePolicy") == support_policy.NAME else "")
     return {"model": MODEL, "store": False, "service_tier": "default", "max_output_tokens": MAX_OUTPUT,
             "reasoning": {"effort": "low"},
-            "input": [{"role": "developer", "content": PROMPT}, {"role": "user", "content": base.encoded(document).decode()}],
+            "input": [{"role": "developer", "content": prompt}, {"role": "user", "content": base.encoded(document).decode()}],
             "text": {"format": {"type": "json_schema", "name": "grant_claim_inventory", "strict": True, "schema": schema(case)}}}
 
 
@@ -162,20 +175,61 @@ def resolve_claims(case, prediction):
         base.reject("Invalid field coverage")
     resolved = {}
     for f, item in prediction["fields"].items():
-        if not isinstance(item, dict) or set(item) != {"claims"} or not isinstance(item["claims"], list) or len(item["claims"]) > 8:
+        scoped = case.get("evidencePolicy") == support_policy.NAME and f in support_policy.ROLES
+        # Categorized inventories include equipment/other amounts for exclusion.
+        # Validate every claim; never truncate and risk hiding a later conflict.
+        max_claims = 32 if scoped else 8
+        if not isinstance(item, dict) or set(item) != {"claims"} or not isinstance(item["claims"], list) or len(item["claims"]) > max_claims:
             base.reject("Invalid claim inventory")
         resolved[f] = []
         for claim in item["claims"]:
-            if not isinstance(claim, dict) or set(claim) != {"value", "scope", "scopeReason", "citations"}:
+            keys = {"value", "scope", "scopeReason", "citations"}
+            if scoped:
+                keys.add("evidenceRole")
+            if scoped and f == "eligibleForChile":
+                keys.add("conditions")
+            if not isinstance(claim, dict) or set(claim) != keys:
                 base.reject("Invalid claim")
             if claim["scope"] not in ("requested", "other", "ambiguous") or not isinstance(claim["scopeReason"], str) or not 1 <= len(claim["scopeReason"]) <= 500:
                 base.reject("Invalid scope")
             selected = dict(case, fields=[f])
-            single = {"action": "review", "fields": {f: {"status": "known", "value": claim["value"], "citations": claim["citations"]}}}
+            # Validate EVERY original span before unioning overlaps. This preserves
+            # exact coverage without letting invalid short/oversized ranges hide.
+            citations = normalize_citations(selected, f, claim)
+            single = {"action": "review", "fields": {f: {"status": "known", "value": claim["value"], "citations": citations}}}
             spans = evidence.resolve(selected, single)[f]
             validate_literal(f, claim["value"])
-            resolved[f].append(dict(claim, resolvedEvidence=spans))
+            result = dict(claim, resolvedEvidence=spans)
+            if scoped:
+                if claim["evidenceRole"] not in support_policy.ROLES[f]:
+                    base.reject("Invalid evidence role")
+                if f == "eligibleForChile":
+                    conditions = claim["conditions"]
+                    if not isinstance(conditions, list) or len(conditions) > 6 or any(not isinstance(x, str) or not 1 <= len(x) <= 500 for x in conditions):
+                        base.reject("Invalid geographic conditions")
+                    if (claim["evidenceRole"] == "explicit_inclusion" and claim["value"] is not True) or (claim["evidenceRole"] == "explicit_exclusion" and claim["value"] is not False):
+                        base.reject("Geographic role contradicts value")
+                result.update(declaredScope=claim["scope"], scope=support_policy.effective_scope(f, claim))
+                if f == "cashMax" and result["scope"] == "requested" and not support_policy.contains_amount(claim["value"], [s["quote"] for s in spans]):
+                    base.reject("Cash amount absent from its evidence")
+            resolved[f].append(result)
     return resolved
+
+
+def normalize_citations(case, field, claim):
+    citations = claim["citations"]
+    if not isinstance(citations, list) or not 1 <= len(citations) <= 4:
+        base.reject("Invalid citation count")
+    for cite in citations:
+        evidence.resolve(case, {"action": "review", "fields": {field: {
+            "status": "known", "value": claim["value"], "citations": [cite]}}})
+    merged = []
+    for cite in sorted(citations, key=lambda x: (x["segmentId"], x["startLine"], x["endLine"])):
+        if merged and merged[-1]["segmentId"] == cite["segmentId"] and cite["startLine"] <= merged[-1]["endLine"]:
+            merged[-1]["endLine"] = max(merged[-1]["endLine"], cite["endLine"])
+        else:
+            merged.append(dict(cite))
+    return merged
 
 
 def parse_response(case, raw, job):
