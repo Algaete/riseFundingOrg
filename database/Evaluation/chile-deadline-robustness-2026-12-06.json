@@ -1,0 +1,14 @@
+{
+  "version": "chile-conflict-evaluation-2026-12-05-v1",
+  "cases": [
+    {
+      "id": "ambiguous-numeric-date",
+      "requestedScope": "Cierre de postulaciones de la convocatoria actual.",
+      "text": "Cierre de postulaciones: 04/05/2027. No se especifica el orden de día y mes.\n",
+      "expected": {
+        "status": "unknown",
+        "value": null
+      }
+    }
+  ]
+}

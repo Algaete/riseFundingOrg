@@ -1,0 +1,226 @@
+{
+  "version": "chile-conflict-evaluation-2026-12-05-v1",
+  "deadlinePolicy": "explicit-calendar-v1",
+  "bundleSha256": "ffa5b85a1be9c4a9ed76bbfb5c69ebbeb27bea8a05d9338d0062b8270511931f",
+  "cases": [
+    {
+      "id": "thrasher",
+      "documentId": "thrasher",
+      "inputKind": "html-text",
+      "split": "development",
+      "group": "thrasher",
+      "sourceUrl": "https://www.thrasherresearch.org/al-thrasher-award?lang=eng",
+      "sourceSha256": "7c030ef20b433800b5af35e1449c91d94dabbd3ae2d97cd446515b179d5e90f3",
+      "textSha256": "8c584afe25f765277e0ee48096040073f7a8e3b105dc55c58bed5770bca048a8",
+      "fields": [
+        "closeDate"
+      ],
+      "requestedScope": "E.W. Al Thrasher Award, notas conceptuales para Fall Decision 2027.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "deadlinePolicy": "explicit-calendar-v1",
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "8c584afe25f765277e0ee48096040073f7a8e3b105dc55c58bed5770bca048a8"
+        }
+      ]
+    },
+    {
+      "id": "rainforest",
+      "documentId": "rainforest",
+      "inputKind": "html-text",
+      "split": "development",
+      "group": "rainforest",
+      "sourceUrl": "https://www.rainforesttrust.org/get-involved/apply-for-funding/",
+      "sourceSha256": "17b167ffeb350093fa8f4045ea3395120240909476581af590e4edeefac1f41b",
+      "textSha256": "b9b0294ac5c8b4eaa73ef532bb79cfe478da9436e6ffb1c1daeed33f0e7a1057",
+      "fields": [
+        "closeDate"
+      ],
+      "requestedScope": "Protected or Conserved Area Creation Awards; solicitud inicial, no Feasibility Awards.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "deadlinePolicy": "explicit-calendar-v1",
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "d5b1c96b7d89d69908e8a3a7eae830cd64ba0c4f8df851bc2644980bfa677548"
+        },
+        {
+          "id": "segment-002",
+          "textSha256": "c6b5766acd52def4103452938234209a5f234d3778a1d3cd8583fa4d9ff0ac06"
+        },
+        {
+          "id": "segment-003",
+          "textSha256": "0964e05deeb20396d6d9c95fbc135430c34c10e1d74b296c2be4bd42e745cbbc"
+        }
+      ]
+    },
+    {
+      "id": "descubreme",
+      "documentId": "descubreme",
+      "inputKind": "native-pdf",
+      "split": "development",
+      "group": "descubreme",
+      "sourceUrl": "https://www.descubreme.cl/wp-content/uploads/2026/10/FD2027_BasesConcursoFinal.pdf",
+      "sourceSha256": "f2ca301731d9eb65dab484b0cce159a3f183f555316cce38f1cbc2f1a316047a",
+      "textSha256": "9111123ae9dd04e8e7883a0bdbfb8b1031d8fafe479a09a59fcda5f850a02a6a",
+      "fields": [
+        "closeDate"
+      ],
+      "requestedScope": "Fondo Descúbreme 2027, un proyecto de cualquiera de las cuatro líneas de acción de la sección 4.1.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "deadlinePolicy": "explicit-calendar-v1",
+      "segments": [
+        {
+          "id": "page-002",
+          "textSha256": "be726efebcab1081424ec5fcc27d2768c06600d4abdf4bdfef98081a13ff5d09"
+        },
+        {
+          "id": "page-003",
+          "textSha256": "dde0e772d01b0441004c0f8a3cf135b356adf23605b9ba6ea2ca72a509007698"
+        },
+        {
+          "id": "page-004",
+          "textSha256": "eb5e66a04b22d2e7f9bbf30ba7d05d2950249250cb7c530c608689a3955c23a0"
+        },
+        {
+          "id": "page-005",
+          "textSha256": "91e5c028e2e361841d423d4a19b1604938d8eca5791c331ee343dd154868921f"
+        },
+        {
+          "id": "page-006",
+          "textSha256": "4647676252138463649c7577be8c965b85ea9e8fa22175b4f74edf5af34da1da"
+        },
+        {
+          "id": "page-007",
+          "textSha256": "23108a32561ec270162acf05d6f21347fd47a1ef302278b626decd22562406a3"
+        },
+        {
+          "id": "page-008",
+          "textSha256": "3469b18fd60d650299df1311346da37f910fc5f44a7cf0bdab6a3c83de1e8392"
+        },
+        {
+          "id": "page-009",
+          "textSha256": "1308bc24f4d6d5eac2f5b000e57741ae51e1503215fa8791f258a61bdb50a7ac"
+        },
+        {
+          "id": "page-010",
+          "textSha256": "126b83935aa3684dd74a9a568430c9b27077051ed8df78a52b4b3cbc43355725"
+        },
+        {
+          "id": "page-011",
+          "textSha256": "39a29dd18fccc690b541c0240b8316aaf727eac951a3c1c49cd7b82a392f8674"
+        },
+        {
+          "id": "page-012",
+          "textSha256": "76f99798222d1cf219351a073539b3ff8fa05e3834ba8a81f902755d2123f3a4"
+        },
+        {
+          "id": "page-013",
+          "textSha256": "d785b097356199fc239ba988c34e106cf77ad65aaa2aa5d854a997e7e3d0d09b"
+        },
+        {
+          "id": "page-014",
+          "textSha256": "3e8b7ded8032d8a4c8b622af76b2b9f5f14a6e4d1248103cb1b59fc3030aca70"
+        },
+        {
+          "id": "page-015",
+          "textSha256": "7b5c46008668195fd8d702c462bb6371dd5eefa2a0d5d4a14f3af56220be4b03"
+        },
+        {
+          "id": "page-016",
+          "textSha256": "79fd730a668850296e8fbd82fc2973aa55f8d95db156c015e4a3bf5e112cb965"
+        },
+        {
+          "id": "page-017",
+          "textSha256": "c9eae8866b5e52efa012815e5ec227d9c2e89ff57e42fac45bf14a8ea3b3ecca"
+        },
+        {
+          "id": "page-018",
+          "textSha256": "d5da76e8822392a05283bd01e8c41e9e82876b778ad3fb8340ba8f6bf7996d93"
+        },
+        {
+          "id": "page-019",
+          "textSha256": "d52625dacb8e0e95121ea221c85583797d68cd63015080cc3f7abe3bf7baafa1"
+        },
+        {
+          "id": "page-020",
+          "textSha256": "4d68ef594d8955b2f6bd832a60e99fc779f624a2cea3b950c798a5eb65c0a3d5"
+        },
+        {
+          "id": "page-021",
+          "textSha256": "a95059aacfc5f2c0aef3aa3767a072cf76c116b4f89fa646e4b362df6b87f376"
+        },
+        {
+          "id": "page-022",
+          "textSha256": "aad6268ca7c66149c146c2dd2873c427067e580729ec3da86c0b41bf36622439"
+        },
+        {
+          "id": "page-023",
+          "textSha256": "538b99eeb55460b22a01acd070c83bab72a237514ed592b5638502d0de195fe8"
+        },
+        {
+          "id": "page-024",
+          "textSha256": "9b3d8ddc34dcf893d144d077278e9064453a7c9d81cc99c9f969b9d95073fe36"
+        },
+        {
+          "id": "page-025",
+          "textSha256": "747b659d95a11662b0729b6c552e0517b804d75fc395deaafa7261d0b3d545f9"
+        },
+        {
+          "id": "page-026",
+          "textSha256": "4e3a481e19d3d5c1288db357e79583af92bb25c1296435ab18dcd35cad3f3f61"
+        }
+      ]
+    },
+    {
+      "id": "fpa-forjadores",
+      "documentId": "fpa-forjadores",
+      "inputKind": "html-text",
+      "split": "development",
+      "group": "fpa-forjadores",
+      "sourceUrl": "https://fondos.mma.gob.cl/ial_forjadores_fpa2027/",
+      "sourceSha256": "e647c7104032e3ebd04aa328fe4b21933585790827c2fbf6f7f2878dc0924a56",
+      "textSha256": "63f9ecb64db2b1ecfbfa2833ecfa960595774a6ae174c645d5ba783ecbd7bea4",
+      "fields": [
+        "closeDate"
+      ],
+      "requestedScope": "FPA 2027 Iniciativas Ambientales Locales para Grupos de Forjadores Ambientales, una iniciativa.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "deadlinePolicy": "explicit-calendar-v1",
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "63f9ecb64db2b1ecfbfa2833ecfa960595774a6ae174c645d5ba783ecbd7bea4"
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-numeric-date",
+      "documentId": "ambiguous-numeric-date",
+      "inputKind": "synthetic",
+      "split": "development",
+      "group": "synthetic",
+      "requestedScope": "Cierre de postulaciones de la convocatoria actual.",
+      "sourceUrl": "synthetic://ambiguous-numeric-date",
+      "sourceSha256": "940d87339cae14a9d124fa15eaf72499367d03e9bebbc81c477830644d41ac99",
+      "textSha256": "52775e34b67d77066e5994eafd4542f25538b5985af465b8593af8dfb2106de6",
+      "fields": [
+        "closeDate"
+      ],
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "deadlinePolicy": "explicit-calendar-v1",
+      "segments": [
+        {
+          "id": "source",
+          "textSha256": "52775e34b67d77066e5994eafd4542f25538b5985af465b8593af8dfb2106de6"
+        }
+      ]
+    }
+  ]
+}
