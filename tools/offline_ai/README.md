@@ -10,6 +10,8 @@ La [comparación con evidencia por líneas](../../docs/runbooks/source-line-eval
 
 La [evaluación de contradicciones y documentos nuevos](../../docs/runbooks/claim-conflict-evaluation-2026-12-05.md) incorpora `conflict_evaluation.py`. Recoge afirmaciones con su ámbito, realiza dos lecturas sin compartir respuestas y combina los valores localmente. Los desacuerdos o ámbitos ambiguos quedan retenidos para revisión. La ronda tiene 14 casos de desarrollo y 15 documentos nuevos de financiadores distintos, con fuentes y referencias congeladas antes de llamar al modelo. Conserva intactos los bancos y resultados anteriores.
 
+La [mejora de interpretación del apoyo](../../docs/runbooks/support-scope-evaluation-2026-12-06.md) añade la política optativa `support-scope-v1`: separa dinero, equipamiento y montos orientativos; conserva condiciones geográficas y retiene listas externas sin verificar. Normaliza citas superpuestas sin descartar contradicciones. Incluye una revalidación local y un ensayo acotado con fuentes nuevas, sin activar IA pública.
+
 Este primer banco comprueba el contrato de resultados y errores editoriales críticos sobre **15 notas resumidas y revisadas**, fechadas al 02-12-2026. No es un extractor de páginas/PDF, no prueba OCR ni la calidad de un modelo real. Las fuentes y descartes están en `database/Curation/chile-catalog-research-2026-12-02.json`.
 
 El programa `evaluate.py` solo lee archivos locales. No consulta redes, proveedores, credenciales, perfiles de ONG ni SQL, y no publica fichas. La IA y el matching semántico continúan desactivados. Está separado de las evaluaciones de ranking semántico existentes: mide extracción editorial, no Recall@10 ni calidad de recomendaciones.
