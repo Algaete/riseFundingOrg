@@ -332,6 +332,7 @@ public static class AdminFundingEditorialEndpoints
         FundingOpportunityEditorialService service,
         CancellationToken cancellationToken)
     {
+        if (request.AiReview is not null && !context.Request.Path.StartsWithSegments("/api/v1/admin/funding-opportunities")) return Forbidden();
         if (!TryGetUser(principal, out var userId, out var sessionError)) return sessionError!;
         if (!FundingEditorialEndpointResults.TryGetMutationHeaders(
                 context, false, out _, out var idempotencyKey, out var headerError))
@@ -351,6 +352,7 @@ public static class AdminFundingEditorialEndpoints
         FundingOpportunityEditorialService service,
         CancellationToken cancellationToken)
     {
+        if (request.AiReview is not null && !context.Request.Path.StartsWithSegments("/api/v1/admin/funding-opportunities")) return Forbidden();
         if (!TryGetUser(principal, out var userId, out var sessionError)) return sessionError!;
         if (!FundingEditorialEndpointResults.TryGetMutationHeaders(
                 context, true, out var rowVersion, out var idempotencyKey, out var headerError))
@@ -549,7 +551,7 @@ public static class AdminFundingEditorialEndpoints
             request.CategoryIds ?? [],
             request.BeneficiaryTypeIds ?? [],
             request.ProjectTypeIds ?? [], request.OtherCategoryDescription, request.CoverKey,
-            MapPolicy(request.EligibilityPolicy));
+            MapPolicy(request.EligibilityPolicy), request.AiReview);
     }
 
     private static FunderAdminSummaryResponse Map(FunderSummary funder) => new(

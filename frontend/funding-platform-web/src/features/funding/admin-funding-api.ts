@@ -191,6 +191,7 @@ export interface AdminFundingOpportunityDetail {
 }
 
 export interface FundingOpportunityWriteInput {
+  aiReview?: import('./funding-ai-review').AiReview
   eligibilityPolicy?: FundingEligibilityPolicy
   otherCategoryDescription?: string | null
   coverKey?: string | null

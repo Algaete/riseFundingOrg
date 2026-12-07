@@ -1,0 +1,275 @@
+{
+  "schema": "editorial-ai-report-v1",
+  "caseId": "synthetic-editorial-review",
+  "origin": "offline-evaluation",
+  "sourceUrl": "https://foundation.example/fondo",
+  "sourceSha256": "e1a3e16bdfc7976384f0904cc1aff6b0414fe6a07df6f0eb36baaf65207a4a67",
+  "textSha256": "e1a3e16bdfc7976384f0904cc1aff6b0414fe6a07df6f0eb36baaf65207a4a67",
+  "planSha256": "19074be4ced9ec331c45b61dc6d8114f3dffbd5387c006941ab3e8b08b13e0a6",
+  "requestedScope": "Synthetic draft for a Spain-registered NGO and a project in Kenya. Not a real funding opportunity.",
+  "geographyContext": {
+    "applicantCountry": "ES",
+    "projectCountry": "KE"
+  },
+  "segments": [
+    {
+      "id": "source",
+      "text": "🧪 Synthetic review only. Organizations registered in Spain cannot apply. Projects must be in countries on the external approved list. The cash ceiling is USD 1,000 per project. Another rule gives a cash ceiling of USD 2,000 for the same project.\n",
+      "textSha256": "e1a3e16bdfc7976384f0904cc1aff6b0414fe6a07df6f0eb36baaf65207a4a67"
+    }
+  ],
+  "fields": {
+    "cashMax": {
+      "status": "conflict",
+      "value": null,
+      "reason": "different-values-for-requested-scope",
+      "claims": [
+        {
+          "order": "forward",
+          "scope": "requested",
+          "value": 1000,
+          "reason": "Explicit synthetic rule; needs human review.",
+          "conditions": [],
+          "countryCode": null,
+          "dimension": null,
+          "basis": null,
+          "role": "cash_hard_cap",
+          "citations": [
+            {
+              "id": "e26409342df8df971",
+              "segmentId": "source",
+              "start": 0,
+              "end": 246,
+              "quote": "🧪 Synthetic review only. Organizations registered in Spain cannot apply. Projects must be in countries on the external approved list. The cash ceiling is USD 1,000 per project. Another rule gives a cash ceiling of USD 2,000 for the same project.\n",
+              "textSha256": "e1a3e16bdfc7976384f0904cc1aff6b0414fe6a07df6f0eb36baaf65207a4a67"
+            }
+          ]
+        },
+        {
+          "order": "forward",
+          "scope": "requested",
+          "value": 2000,
+          "reason": "Explicit synthetic rule; needs human review.",
+          "conditions": [],
+          "countryCode": null,
+          "dimension": null,
+          "basis": null,
+          "role": "cash_hard_cap",
+          "citations": [
+            {
+              "id": "e26409342df8df971",
+              "segmentId": "source",
+              "start": 0,
+              "end": 246,
+              "quote": "🧪 Synthetic review only. Organizations registered in Spain cannot apply. Projects must be in countries on the external approved list. The cash ceiling is USD 1,000 per project. Another rule gives a cash ceiling of USD 2,000 for the same project.\n",
+              "textSha256": "e1a3e16bdfc7976384f0904cc1aff6b0414fe6a07df6f0eb36baaf65207a4a67"
+            }
+          ]
+        },
+        {
+          "order": "reverse",
+          "scope": "requested",
+          "value": 1000,
+          "reason": "Explicit synthetic rule; needs human review.",
+          "conditions": [],
+          "countryCode": null,
+          "dimension": null,
+          "basis": null,
+          "role": "cash_hard_cap",
+          "citations": [
+            {
+              "id": "e26409342df8df971",
+              "segmentId": "source",
+              "start": 0,
+              "end": 246,
+              "quote": "🧪 Synthetic review only. Organizations registered in Spain cannot apply. Projects must be in countries on the external approved list. The cash ceiling is USD 1,000 per project. Another rule gives a cash ceiling of USD 2,000 for the same project.\n",
+              "textSha256": "e1a3e16bdfc7976384f0904cc1aff6b0414fe6a07df6f0eb36baaf65207a4a67"
+            }
+          ]
+        },
+        {
+          "order": "reverse",
+          "scope": "requested",
+          "value": 2000,
+          "reason": "Explicit synthetic rule; needs human review.",
+          "conditions": [],
+          "countryCode": null,
+          "dimension": null,
+          "basis": null,
+          "role": "cash_hard_cap",
+          "citations": [
+            {
+              "id": "e26409342df8df971",
+              "segmentId": "source",
+              "start": 0,
+              "end": 246,
+              "quote": "🧪 Synthetic review only. Organizations registered in Spain cannot apply. Projects must be in countries on the external approved list. The cash ceiling is USD 1,000 per project. Another rule gives a cash ceiling of USD 2,000 for the same project.\n",
+              "textSha256": "e1a3e16bdfc7976384f0904cc1aff6b0414fe6a07df6f0eb36baaf65207a4a67"
+            }
+          ]
+        }
+      ]
+    },
+    "currency": {
+      "status": "known",
+      "value": "USD",
+      "reason": "consistent-claims-needs-editorial-review",
+      "claims": [
+        {
+          "order": "forward",
+          "scope": "requested",
+          "value": "USD",
+          "reason": "Explicit synthetic rule; needs human review.",
+          "conditions": [],
+          "countryCode": null,
+          "dimension": null,
+          "basis": null,
+          "role": "support_currency",
+          "citations": [
+            {
+              "id": "e26409342df8df971",
+              "segmentId": "source",
+              "start": 0,
+              "end": 246,
+              "quote": "🧪 Synthetic review only. Organizations registered in Spain cannot apply. Projects must be in countries on the external approved list. The cash ceiling is USD 1,000 per project. Another rule gives a cash ceiling of USD 2,000 for the same project.\n",
+              "textSha256": "e1a3e16bdfc7976384f0904cc1aff6b0414fe6a07df6f0eb36baaf65207a4a67"
+            }
+          ]
+        },
+        {
+          "order": "reverse",
+          "scope": "requested",
+          "value": "USD",
+          "reason": "Explicit synthetic rule; needs human review.",
+          "conditions": [],
+          "countryCode": null,
+          "dimension": null,
+          "basis": null,
+          "role": "support_currency",
+          "citations": [
+            {
+              "id": "e26409342df8df971",
+              "segmentId": "source",
+              "start": 0,
+              "end": 246,
+              "quote": "🧪 Synthetic review only. Organizations registered in Spain cannot apply. Projects must be in countries on the external approved list. The cash ceiling is USD 1,000 per project. Another rule gives a cash ceiling of USD 2,000 for the same project.\n",
+              "textSha256": "e1a3e16bdfc7976384f0904cc1aff6b0414fe6a07df6f0eb36baaf65207a4a67"
+            }
+          ]
+        }
+      ]
+    },
+    "closeDate": {
+      "status": "unknown",
+      "value": null,
+      "reason": "no-requested-scope-claim",
+      "claims": []
+    },
+    "applicantCountryEligible": {
+      "status": "known",
+      "value": false,
+      "reason": "consistent-claims-needs-editorial-review",
+      "claims": [
+        {
+          "order": "forward",
+          "scope": "requested",
+          "value": false,
+          "reason": "Explicit synthetic rule; needs human review.",
+          "conditions": [
+            "Spain-registered organizations are excluded."
+          ],
+          "countryCode": "ES",
+          "dimension": "applicant_registration",
+          "basis": "named_country",
+          "role": null,
+          "citations": [
+            {
+              "id": "e26409342df8df971",
+              "segmentId": "source",
+              "start": 0,
+              "end": 246,
+              "quote": "🧪 Synthetic review only. Organizations registered in Spain cannot apply. Projects must be in countries on the external approved list. The cash ceiling is USD 1,000 per project. Another rule gives a cash ceiling of USD 2,000 for the same project.\n",
+              "textSha256": "e1a3e16bdfc7976384f0904cc1aff6b0414fe6a07df6f0eb36baaf65207a4a67"
+            }
+          ]
+        },
+        {
+          "order": "reverse",
+          "scope": "requested",
+          "value": false,
+          "reason": "Explicit synthetic rule; needs human review.",
+          "conditions": [
+            "Spain-registered organizations are excluded."
+          ],
+          "countryCode": "ES",
+          "dimension": "applicant_registration",
+          "basis": "named_country",
+          "role": null,
+          "citations": [
+            {
+              "id": "e26409342df8df971",
+              "segmentId": "source",
+              "start": 0,
+              "end": 246,
+              "quote": "🧪 Synthetic review only. Organizations registered in Spain cannot apply. Projects must be in countries on the external approved list. The cash ceiling is USD 1,000 per project. Another rule gives a cash ceiling of USD 2,000 for the same project.\n",
+              "textSha256": "e1a3e16bdfc7976384f0904cc1aff6b0414fe6a07df6f0eb36baaf65207a4a67"
+            }
+          ]
+        }
+      ]
+    },
+    "projectCountryEligible": {
+      "status": "hold",
+      "value": null,
+      "reason": "ambiguous-scope",
+      "claims": [
+        {
+          "order": "forward",
+          "scope": "ambiguous",
+          "value": true,
+          "reason": "Explicit synthetic rule; needs human review.",
+          "conditions": [
+            "External approved country list must be checked."
+          ],
+          "countryCode": "KE",
+          "dimension": "project_location",
+          "basis": "external_country_rule",
+          "role": null,
+          "citations": [
+            {
+              "id": "e26409342df8df971",
+              "segmentId": "source",
+              "start": 0,
+              "end": 246,
+              "quote": "🧪 Synthetic review only. Organizations registered in Spain cannot apply. Projects must be in countries on the external approved list. The cash ceiling is USD 1,000 per project. Another rule gives a cash ceiling of USD 2,000 for the same project.\n",
+              "textSha256": "e1a3e16bdfc7976384f0904cc1aff6b0414fe6a07df6f0eb36baaf65207a4a67"
+            }
+          ]
+        },
+        {
+          "order": "reverse",
+          "scope": "ambiguous",
+          "value": true,
+          "reason": "Explicit synthetic rule; needs human review.",
+          "conditions": [
+            "External approved country list must be checked."
+          ],
+          "countryCode": "KE",
+          "dimension": "project_location",
+          "basis": "external_country_rule",
+          "role": null,
+          "citations": [
+            {
+              "id": "e26409342df8df971",
+              "segmentId": "source",
+              "start": 0,
+              "end": 246,
+              "quote": "🧪 Synthetic review only. Organizations registered in Spain cannot apply. Projects must be in countries on the external approved list. The cash ceiling is USD 1,000 per project. Another rule gives a cash ceiling of USD 2,000 for the same project.\n",
+              "textSha256": "e1a3e16bdfc7976384f0904cc1aff6b0414fe6a07df6f0eb36baaf65207a4a67"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

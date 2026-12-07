@@ -449,7 +449,7 @@ public sealed class SqlFundingOpportunityEditorialRepository(
         parameters.Add("ProjectTypeIds", ToIdTable(data.ProjectTypeIds)
             .AsTableValuedParameter("dbo.FundingPlatform_IntIdList"));
         parameters.Add("FunderLinksJson", SerializeFunders(data.Funders));
-        parameters.Add("EvidenceJson", "[]");
+        parameters.Add("EvidenceJson", SerializeAiReviewEvidence(data.AiReview));
         parameters.Add("IdempotencyKeyHash", idempotencyKeyHash, DbType.Binary, size: 32);
         parameters.Add("RequestHash", requestHash, DbType.Binary, size: 32);
         return parameters;
@@ -522,6 +522,16 @@ public sealed class SqlFundingOpportunityEditorialRepository(
         row.ReviewedByUserPublicId,
         ToUtc(row.PublishedAtUtc),
         row.RejectionReason);
+
+    public static string SerializeAiReviewEvidence(JsonElement? review) => review is null ? "[]" :
+        JsonSerializer.Serialize(new[] { new {
+            fieldPath = FundingAiReviewRules.EvidencePath,
+            valueJson = review.Value,
+            evidenceText = "Imported offline AI advisory; manual review record. Not an eligibility or publication decision.",
+            sourceLocator = (string?)null,
+            confidence = (decimal?)null,
+            isManualLock = true
+        } }, JsonOptions);
 
     private static string SerializeFunders(IReadOnlyList<FundingOpportunityFunderLink> funders) =>
         JsonSerializer.Serialize(

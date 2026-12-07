@@ -1,3 +1,4 @@
+import { registerAiEditorialTests } from './ai-editorial-checks'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { registerWorkspaceLanguageTests } from './workspace-checks'
@@ -145,6 +146,7 @@ registerTrackingBillingTests(expectNoSeriousAccessibilityViolations)
 registerCatalogTests(expectNoSeriousAccessibilityViolations)
 registerCatalogConsumerTests(expectNoSeriousAccessibilityViolations)
 registerEditorialTests(expectNoSeriousAccessibilityViolations)
+registerAiEditorialTests(expectNoSeriousAccessibilityViolations)
 registerOperationalTests(expectNoSeriousAccessibilityViolations)
 registerValidationTests(expectNoSeriousAccessibilityViolations)
 registerLazyLanguageTests(expectNoSeriousAccessibilityViolations)

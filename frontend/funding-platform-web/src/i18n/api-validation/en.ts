@@ -1,6 +1,7 @@
 import type { apiValidationEs } from './es'
 
 export const apiValidationEn = {
+  "invalid-ai-review": "The AI report does not match this record, source or version, or contains invalid evidence. Load a valid report and review it again.",
   "funding-eligibility-source-invalid": "Provide an HTTPS URL for the reviewed guidelines.",
   "funding-eligibility-budget-invalid": "The limit requires a positive amount with up to four decimals and a three-letter ISO currency.",
   "funding-eligibility-categories-invalid": "Select specific categories; Other does not establish a mandatory requirement.",

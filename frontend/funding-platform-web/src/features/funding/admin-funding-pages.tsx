@@ -1,3 +1,5 @@
+import { FundingAiReviewPanel } from './funding-ai-review-panel'
+import type { AiReview } from './funding-ai-review'
 import { FundingEligibilityEditor } from './funding-eligibility-editor'
 import { eligibilityPolicySchema } from './funding-eligibility-policy'
 import { useFundingEditorialScope } from '@/features/funder-workspace/editorial-scope'
@@ -554,6 +556,7 @@ function AdminOpportunityForm({
   const { funders: adminFundersApi, opportunities: adminFundingOpportunitiesApi, sources: adminFundingSourcesApi } = editorialScope.apis
   const navigate = useNavigate()
   const queryClient = useQueryClient()
+  const [aiReview, setAiReview] = useState<AiReview>()
   const [funderSearch, setFunderSearch] = useState('')
   const [timeZoneSearch, setTimeZoneSearch] = useState('')
   const [debouncedFunderSearch, setDebouncedFunderSearch] = useState('')
@@ -585,7 +588,7 @@ function AdminOpportunityForm({
     const manual = sources.data?.find(source => source.name === 'Manual editorial' && source.isEnabled)
     if (!item && manual && !form.getValues('fundingSourceId')) form.setValue('fundingSourceId', String(manual.id))
   }, [form, item, sources.data])
-  useEffect(() => { onDirtyChange?.(form.formState.isDirty) }, [form.formState.isDirty, onDirtyChange])
+  useEffect(() => { onDirtyChange?.(form.formState.isDirty || !!aiReview) }, [form.formState.isDirty, aiReview, onDirtyChange])
   useEffect(() => {
     const timeout = window.setTimeout(() => {
       setDebouncedFunderSearch(funderSearch.trim())
@@ -605,7 +608,7 @@ function AdminOpportunityForm({
   const save = useMutation({
     mutationFn: (values: OpportunityFormValues) => {
       setSaveMessage(null)
-      const input = toWriteInput(values, item)
+      const input = { ...toWriteInput(values, item), ...(!editorialScope.owner && aiReview ? { aiReview } : {}) }
       const scope = item ? `opportunity:${item.opportunityId}:update` : 'opportunity:create'
       return executeEditorialCommand(editorialScope.key(scope), { eTag: item?.eTag, input }, (idempotencyKey) => (
         item
@@ -614,6 +617,7 @@ function AdminOpportunityForm({
       ))
     },
     onSuccess: async (result) => {
+      setAiReview(undefined)
       setInvalidSubmitCount(0)
       await queryClient.invalidateQueries({ queryKey: [editorialScope.key('admin-funding-opportunities')] })
       if (!item) {
@@ -702,6 +706,7 @@ function AdminOpportunityForm({
 
   return (
     <form className="space-y-5" noValidate onSubmit={form.handleSubmit(submit, reportInvalidSubmission)} ref={formElement}>
+      {item && !editorialScope.owner && <FundingAiReviewPanel key={item.opportunityId} item={item} sourceUrl={form.watch('sourceUrl').trim()} draft={aiReview} onChange={setAiReview} disabled={locked || save.isPending} />}
       <fieldset className="min-w-0 space-y-5 disabled:opacity-65" disabled={locked || save.isPending}>
         <FundingCoverPicker value={form.watch('coverKey')} onChange={key => form.setValue('coverKey', key, { shouldDirty: true, shouldValidate: true })}
           error={form.formState.errors.coverKey?.message ? editorialFieldMessage(form.formState.errors.coverKey.message) : undefined} />
@@ -935,7 +940,7 @@ function AdminOpportunityForm({
       )}
       {!locked && (
         <div className="flex justify-end">
-          <Button disabled={save.isPending || (Boolean(item) && !form.formState.isDirty)} type="submit">
+          <Button disabled={save.isPending || (Boolean(item) && !form.formState.isDirty && !aiReview)} type="submit">
             {save.isPending ? <LoaderCircle className="size-4 animate-spin" /> : <Save className="size-4" />}
             {item ? i18n.t('editorial.save') : i18n.t('adminFunding.create')}
           </Button>
