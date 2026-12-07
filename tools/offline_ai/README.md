@@ -1,4 +1,6 @@
-# Evaluación offline de extracción — piloto Chile
+# Evaluación offline de extracción — plataforma mundial, piloto Chile
+
+La [consulta geográfica por país](../../docs/runbooks/global-geography-evaluation-2026-12-06.md) distingue el registro de la organización del territorio del proyecto, sin país predeterminado. Reutiliza el catálogo mundial de 249 países/territorios y conserva listas externas y reglas regionales para revisión. Los bancos históricos de Chile siguen siendo reproducibles; no representan un límite geográfico del producto.
 
 Para la prueba posterior con **tres PDF completos (115 páginas)**, el parser real y citas ligadas al texto extraído, consultar [la evaluación de documentos completos](../../docs/runbooks/full-document-evaluation-2026-12-02.md). Esa prueba detecta documentos que necesitan OCR; tampoco ejecuta un modelo ni acredita su precisión.
 

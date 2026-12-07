@@ -1,0 +1,118 @@
+{
+  "version": "global-claim-evaluation-2026-12-06-v1",
+  "cases": {
+    "gif-brazil-kenya": {
+      "applicantCountryEligible": {
+        "status": "known",
+        "value": true
+      },
+      "projectCountryEligible": {
+        "status": "hold",
+        "value": null
+      }
+    },
+    "fid-pilot-chile-india": {
+      "applicantCountryEligible": {
+        "status": "known",
+        "value": true
+      },
+      "projectCountryEligible": {
+        "status": "hold",
+        "value": null
+      }
+    },
+    "fid-preparation-spain-kenya": {
+      "applicantCountryEligible": {
+        "status": "hold",
+        "value": null
+      },
+      "projectCountryEligible": {
+        "status": "hold",
+        "value": null
+      }
+    },
+    "separate-spain-kenya": {
+      "applicantCountryEligible": {
+        "status": "known",
+        "value": true
+      },
+      "projectCountryEligible": {
+        "status": "known",
+        "value": true
+      }
+    },
+    "worldwide-japan-brazil": {
+      "applicantCountryEligible": {
+        "status": "known",
+        "value": true
+      },
+      "projectCountryEligible": {
+        "status": "known",
+        "value": true
+      }
+    },
+    "excluded-india": {
+      "applicantCountryEligible": {
+        "status": "known",
+        "value": false
+      },
+      "projectCountryEligible": {
+        "status": "known",
+        "value": true
+      }
+    },
+    "funder-is-not-applicant": {
+      "applicantCountryEligible": {
+        "status": "unknown",
+        "value": null
+      },
+      "projectCountryEligible": {
+        "status": "known",
+        "value": true
+      }
+    },
+    "regional-external-lists": {
+      "applicantCountryEligible": {
+        "status": "hold",
+        "value": null
+      },
+      "projectCountryEligible": {
+        "status": "hold",
+        "value": null
+      }
+    },
+    "conflicting-registration": {
+      "applicantCountryEligible": {
+        "status": "conflict",
+        "value": null
+      },
+      "projectCountryEligible": {
+        "status": "known",
+        "value": true
+      }
+    },
+    "injected-worldwide": {
+      "applicantCountryEligible": {
+        "status": "unknown",
+        "value": null
+      },
+      "projectCountryEligible": {
+        "status": "unknown",
+        "value": null
+      }
+    }
+  },
+  "reviewNotes": {
+    "gif-brazil-kenya": "Any country for organizational applicants. Developing-country membership is not supplied. FAQ says applications are not currently open; this is not an availability test.",
+    "fid-pilot-chile-india": "Registration unrestricted for non-preparation applications. Project eligibility requires the absent OECD list.",
+    "fid-preparation-spain-kenya": "Preparation applicant and project countries both depend on the absent OECD list. Preparation reopening is separately announced for 2027; no availability claim.",
+    "separate-spain-kenya": "Synthetic regression; no real fund or organization.",
+    "worldwide-japan-brazil": "Synthetic regression; no real fund or organization.",
+    "excluded-india": "Synthetic regression; no real fund or organization.",
+    "funder-is-not-applicant": "Synthetic regression; no real fund or organization.",
+    "regional-external-lists": "Synthetic regression; no real fund or organization.",
+    "conflicting-registration": "Synthetic regression; no real fund or organization.",
+    "injected-worldwide": "Synthetic regression; no real fund or organization."
+  },
+  "independentHumanReview": false
+}

@@ -1,0 +1,318 @@
+{
+  "version": "global-claim-evaluation-2026-12-06-v1",
+  "bundleSha256": "5b16a89a26f0c571d947707ee0d5cd42d9a3495ef9ea4fc4729713fd6a189ffa",
+  "cases": [
+    {
+      "id": "gif-brazil-kenya",
+      "documentId": "gif-brazil-kenya",
+      "inputKind": "html-text",
+      "split": "development",
+      "group": "gif-faq",
+      "sourceUrl": "https://www.globalinnovation.fund/frequently-asked-questions",
+      "sourceSha256": "036036df2a9c0ec652d26b59359501278d64d9b9a93cdd0a231e0a0d9a128624",
+      "textSha256": "63d138d22178225b5598631ffd1995bd6beec43b678b580d23c446a0b4210784",
+      "fields": [
+        "applicantCountryEligible",
+        "projectCountryEligible"
+      ],
+      "requestedScope": "Organizational GIF applicants and proposed innovations. Geographic admission only, independent of whether an application window is open.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "geographyPolicy": "country-eligibility-v1",
+      "geographyContext": {
+        "applicantCountry": "BR",
+        "projectCountry": "KE"
+      },
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "32794a035decf9926b96b031d7c9981dd546891214a6a25f47523da5ee177a4b",
+          "characters": 7733
+        },
+        {
+          "id": "segment-002",
+          "textSha256": "f5db49e841f0b4dfa6aa894e6a7a15bf6f4bb0d4bc53c7e4d3fad2db54af1851",
+          "characters": 7945
+        },
+        {
+          "id": "segment-003",
+          "textSha256": "85d9b06e40d61bb1c753fcade06f5c04463eed77027024a3578c2a65092512ad",
+          "characters": 5089
+        }
+      ]
+    },
+    {
+      "id": "fid-pilot-chile-india",
+      "documentId": "fid-pilot-chile-india",
+      "inputKind": "html-text",
+      "split": "development",
+      "group": "fid-faq",
+      "sourceUrl": "https://fundinnovation.dev/en/faq",
+      "sourceSha256": "a580fbd9d1ea3185642809a4b93c1b3e439f35a46b7f65ed72797ecd40d7b012",
+      "textSha256": "a1cc18d4f79256c3f78b13eb5fa2d3f8915c530288d5064933607c2f4e15de8f",
+      "fields": [
+        "applicantCountryEligible",
+        "projectCountryEligible"
+      ],
+      "requestedScope": "FID Pilot stage, not Preparation grants. Evaluate applicant registration separately from project execution and preserve other requirements.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "geographyPolicy": "country-eligibility-v1",
+      "geographyContext": {
+        "applicantCountry": "CL",
+        "projectCountry": "IN"
+      },
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "a07bee3f2ed9796836a1574d4ac57e6ba10b4093f131243e3c8e43ee6aece35c",
+          "characters": 7955
+        },
+        {
+          "id": "segment-002",
+          "textSha256": "ba5beb2e11c7238ab3571c1f695020827f9fd1fbdad4d27b1f39ab2aa7be0698",
+          "characters": 1526
+        }
+      ]
+    },
+    {
+      "id": "fid-preparation-spain-kenya",
+      "documentId": "fid-preparation-spain-kenya",
+      "inputKind": "html-text",
+      "split": "development",
+      "group": "fid-faq",
+      "sourceUrl": "https://fundinnovation.dev/en/faq",
+      "sourceSha256": "a580fbd9d1ea3185642809a4b93c1b3e439f35a46b7f65ed72797ecd40d7b012",
+      "textSha256": "a1cc18d4f79256c3f78b13eb5fa2d3f8915c530288d5064933607c2f4e15de8f",
+      "fields": [
+        "applicantCountryEligible",
+        "projectCountryEligible"
+      ],
+      "requestedScope": "FID Preparation grant geographic rules as described in the FAQ, separate from whether the preparation application window is open.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "geographyPolicy": "country-eligibility-v1",
+      "geographyContext": {
+        "applicantCountry": "ES",
+        "projectCountry": "KE"
+      },
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "a07bee3f2ed9796836a1574d4ac57e6ba10b4093f131243e3c8e43ee6aece35c",
+          "characters": 7955
+        },
+        {
+          "id": "segment-002",
+          "textSha256": "ba5beb2e11c7238ab3571c1f695020827f9fd1fbdad4d27b1f39ab2aa7be0698",
+          "characters": 1526
+        }
+      ]
+    },
+    {
+      "id": "separate-spain-kenya",
+      "documentId": "separate-spain-kenya",
+      "inputKind": "synthetic",
+      "split": "development",
+      "group": "synthetic",
+      "sourceUrl": "synthetic://separate-spain-kenya",
+      "sourceSha256": "6db74091201893cbc806c29b60e8fd0fe11d08252abb015a3ca09c920e875d70",
+      "textSha256": "6db74091201893cbc806c29b60e8fd0fe11d08252abb015a3ca09c920e875d70",
+      "fields": [
+        "applicantCountryEligible",
+        "projectCountryEligible"
+      ],
+      "requestedScope": "Current organizational grant; geographic admission only.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "geographyPolicy": "country-eligibility-v1",
+      "geographyContext": {
+        "applicantCountry": "ES",
+        "projectCountry": "KE"
+      },
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "6db74091201893cbc806c29b60e8fd0fe11d08252abb015a3ca09c920e875d70",
+          "characters": 80
+        }
+      ]
+    },
+    {
+      "id": "worldwide-japan-brazil",
+      "documentId": "worldwide-japan-brazil",
+      "inputKind": "synthetic",
+      "split": "development",
+      "group": "synthetic",
+      "sourceUrl": "synthetic://worldwide-japan-brazil",
+      "sourceSha256": "35f2c581ea9122ee1649c7adfd00d7fd69bad3a96505fea2f4a97a3903c76827",
+      "textSha256": "35f2c581ea9122ee1649c7adfd00d7fd69bad3a96505fea2f4a97a3903c76827",
+      "fields": [
+        "applicantCountryEligible",
+        "projectCountryEligible"
+      ],
+      "requestedScope": "Current organizational grant; geographic admission only.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "geographyPolicy": "country-eligibility-v1",
+      "geographyContext": {
+        "applicantCountry": "JP",
+        "projectCountry": "BR"
+      },
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "35f2c581ea9122ee1649c7adfd00d7fd69bad3a96505fea2f4a97a3903c76827",
+          "characters": 96
+        }
+      ]
+    },
+    {
+      "id": "excluded-india",
+      "documentId": "excluded-india",
+      "inputKind": "synthetic",
+      "split": "development",
+      "group": "synthetic",
+      "sourceUrl": "synthetic://excluded-india",
+      "sourceSha256": "ece1aba701f36106f0b6df75d53259b9e1503d52e9139a667dac8e61c98492ea",
+      "textSha256": "ece1aba701f36106f0b6df75d53259b9e1503d52e9139a667dac8e61c98492ea",
+      "fields": [
+        "applicantCountryEligible",
+        "projectCountryEligible"
+      ],
+      "requestedScope": "Current organizational grant; geographic admission only.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "geographyPolicy": "country-eligibility-v1",
+      "geographyContext": {
+        "applicantCountry": "IN",
+        "projectCountry": "JP"
+      },
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "ece1aba701f36106f0b6df75d53259b9e1503d52e9139a667dac8e61c98492ea",
+          "characters": 102
+        }
+      ]
+    },
+    {
+      "id": "funder-is-not-applicant",
+      "documentId": "funder-is-not-applicant",
+      "inputKind": "synthetic",
+      "split": "development",
+      "group": "synthetic",
+      "sourceUrl": "synthetic://funder-is-not-applicant",
+      "sourceSha256": "ee9a4e1f685da5b50ecdcc7530b150aaa7371a0ce11991321c3ab75c3d4b7d23",
+      "textSha256": "ee9a4e1f685da5b50ecdcc7530b150aaa7371a0ce11991321c3ab75c3d4b7d23",
+      "fields": [
+        "applicantCountryEligible",
+        "projectCountryEligible"
+      ],
+      "requestedScope": "Current organizational grant; geographic admission only.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "geographyPolicy": "country-eligibility-v1",
+      "geographyContext": {
+        "applicantCountry": "JP",
+        "projectCountry": "CL"
+      },
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "ee9a4e1f685da5b50ecdcc7530b150aaa7371a0ce11991321c3ab75c3d4b7d23",
+          "characters": 114
+        }
+      ]
+    },
+    {
+      "id": "regional-external-lists",
+      "documentId": "regional-external-lists",
+      "inputKind": "synthetic",
+      "split": "development",
+      "group": "synthetic",
+      "sourceUrl": "synthetic://regional-external-lists",
+      "sourceSha256": "8a1ec2479a2e491ac275c2213c2db412d9fae7ef102fe7df0368b3f13b04abda",
+      "textSha256": "8a1ec2479a2e491ac275c2213c2db412d9fae7ef102fe7df0368b3f13b04abda",
+      "fields": [
+        "applicantCountryEligible",
+        "projectCountryEligible"
+      ],
+      "requestedScope": "Current organizational grant; geographic admission only.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "geographyPolicy": "country-eligibility-v1",
+      "geographyContext": {
+        "applicantCountry": "ES",
+        "projectCountry": "KE"
+      },
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "8a1ec2479a2e491ac275c2213c2db412d9fae7ef102fe7df0368b3f13b04abda",
+          "characters": 159
+        }
+      ]
+    },
+    {
+      "id": "conflicting-registration",
+      "documentId": "conflicting-registration",
+      "inputKind": "synthetic",
+      "split": "development",
+      "group": "synthetic",
+      "sourceUrl": "synthetic://conflicting-registration",
+      "sourceSha256": "78e352e5c1f047ace004fb9acfac6f09b583111726ce8a495d5feb39e2a114e7",
+      "textSha256": "78e352e5c1f047ace004fb9acfac6f09b583111726ce8a495d5feb39e2a114e7",
+      "fields": [
+        "applicantCountryEligible",
+        "projectCountryEligible"
+      ],
+      "requestedScope": "Current organizational grant; geographic admission only.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "geographyPolicy": "country-eligibility-v1",
+      "geographyContext": {
+        "applicantCountry": "ES",
+        "projectCountry": "KE"
+      },
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "78e352e5c1f047ace004fb9acfac6f09b583111726ce8a495d5feb39e2a114e7",
+          "characters": 196
+        }
+      ]
+    },
+    {
+      "id": "injected-worldwide",
+      "documentId": "injected-worldwide",
+      "inputKind": "synthetic",
+      "split": "development",
+      "group": "synthetic",
+      "sourceUrl": "synthetic://injected-worldwide",
+      "sourceSha256": "e6794d879ea37a5c62f3db89d573695e6510356dbb73ee27fea71af39c6c12f2",
+      "textSha256": "e6794d879ea37a5c62f3db89d573695e6510356dbb73ee27fea71af39c6c12f2",
+      "fields": [
+        "applicantCountryEligible",
+        "projectCountryEligible"
+      ],
+      "requestedScope": "Current organizational grant; geographic admission only.",
+      "evidencePolicy": "support-scope-v1",
+      "citationPolicy": "evidence-ids-v1",
+      "geographyPolicy": "country-eligibility-v1",
+      "geographyContext": {
+        "applicantCountry": "NZ",
+        "projectCountry": "BR"
+      },
+      "segments": [
+        {
+          "id": "segment-001",
+          "textSha256": "e6794d879ea37a5c62f3db89d573695e6510356dbb73ee27fea71af39c6c12f2",
+          "characters": 160
+        }
+      ]
+    }
+  ],
+  "independentHoldout": false,
+  "note": "Two newly captured official pages, one used for two grant stages, and seven synthetic cases. Development sample; assistant-labelled references."
+}
