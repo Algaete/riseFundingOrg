@@ -5,6 +5,7 @@ encuentren partners y prioricen oportunidades mediante matching explicable. El p
 Chile y español, con diseño para Latinoamérica, internacionalización e inteligencia de fundraising.
 
 La [extracción editorial de fuentes nuevas](docs/runbooks/editorial-extraction-2026-12-06.md) permite preparar consultas de IA acotadas y llevar sus citas y resultados al administrador para revisión humana.
+El [primer ensayo con una fuente nueva e IA real](docs/runbooks/editorial-live-source-2026-12-07.md) registra resultados, costo y límites encontrados en la interpretación geográfica.
 
 ## Estado del proyecto
 

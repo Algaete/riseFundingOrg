@@ -339,6 +339,50 @@ describe('administración editorial de fondos', () => {
     expect(screen.getByRole('button', { name: 'Guardar cambios' })).toBeDisabled()
   })
 
+  it.each(['crear', 'editar'] as const)('permite %s con el GUID secuencial de un financiador devuelto por la API', async (mode) => {
+    // SQL Server NEWSEQUENTIALID need not have an RFC UUID version nibble.
+    const sequentialId = mode === 'crear'
+      ? '11111111-2222-f111-b19f-333333333333'
+      : '11111111-2222-F111-B19F-333333333333'
+    const selected = funder({ funderId: sequentialId, publicationStatus: 0 })
+    let current = opportunity({ publicationStatus: 0, funders: [{ funderId: sequentialId, name: selected.name, role: 1 }] })
+    const writes: Record<string, unknown>[] = []
+    vi.stubGlobal('fetch', vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input)
+      if (url.includes('/admin/funders?')) return Promise.resolve(json({ items: [selected], totalCount: 1, page: 1, pageSize: 20 }))
+      const support = supportingResponse(url)
+      if (support) return Promise.resolve(support)
+      if (url.endsWith(`/admin/funding-opportunities/${current.opportunityId}`) || url.endsWith('/admin/funding-opportunities')) {
+        if (init?.method === 'POST' || init?.method === 'PUT') {
+          const body = JSON.parse(String(init.body))
+          writes.push(body)
+          current = opportunity({ ...current, ...body, contentVersion: 4, eTag: '"0000000000000004"' })
+          return Promise.resolve(json({ entityId: current.opportunityId, publicationStatus: 0, contentVersion: 4, eTag: current.eTag, wasReplay: false }))
+        }
+        return Promise.resolve(json(current))
+      }
+      return Promise.resolve(json({}, 404))
+    }))
+    const user = userEvent.setup()
+    const router = createMemoryRouter(appRoutes, { initialEntries: [`/admin/funding/${mode === 'crear' ? 'new' : current.opportunityId}`] })
+    render(<App router={router} queryClient={createAppQueryClient()} />)
+    const title = await screen.findByLabelText('Título')
+    if (mode === 'crear') {
+      await user.type(title, 'Fondo de conservación de especies')
+      await user.type(screen.getByLabelText('Organismo patrocinador'), selected.name)
+      await user.type(screen.getByLabelText(/^URL oficial de la convocatoria/), 'https://foundation.example/convocatoria')
+      await user.click(await screen.findByRole('checkbox', { name: new RegExp(selected.name) }))
+    } else {
+      await user.clear(title)
+      await user.type(title, 'Fondo actualizado')
+    }
+    await user.click(screen.getByRole('button', { name: mode === 'crear' ? 'Crear oportunidad' : 'Guardar cambios' }))
+    await waitFor(() => expect(writes).toHaveLength(1))
+    expect(writes[0]).toMatchObject({ funders: [{ funderId: sequentialId, role: 1 }] })
+    if (mode === 'crear') await waitFor(() => expect(router.state.location.pathname).toBe(`/admin/funding/${current.opportunityId}`))
+    else expect(await screen.findByText('Cambios guardados correctamente.')).toBeInTheDocument()
+  })
+
   it('explica junto a Guardar los errores anidados del financiador y enfoca el resumen', async () => {
     const current = opportunity({
       publicationStatus: 0, categoryIds: [],
