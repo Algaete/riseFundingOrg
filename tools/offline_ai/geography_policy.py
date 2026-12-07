@@ -89,7 +89,7 @@ def claim_schema(case, field):
     }
 
 
-def effective_scope(case, field, claim, spans):
+def effective_scope(case, field, claim, spans, *, check_wording=True):
     code = case["geographyContext"][CONTEXT_KEYS[field]]
     if claim["countryCode"] != code or claim["geographyDimension"] not in ALL_DIMENSIONS or claim["ruleBasis"] not in BASES:
         raise ValueError("Country, geographic dimension or rule basis is invalid")
@@ -107,7 +107,7 @@ def effective_scope(case, field, claim, spans):
         return "ambiguous"
     if basis == "worldwide" and claim["value"] is not True:
         raise ValueError("Worldwide inclusion cannot establish an exclusion")
-    if scope == "requested":
+    if scope == "requested" and check_wording:
         quotes = [s["quote"] for s in spans]
         if basis == "named_country":
             countries, _ = catalog()

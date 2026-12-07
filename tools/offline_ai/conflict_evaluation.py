@@ -14,6 +14,7 @@ import support_policy
 import evidence_blocks
 import deadline_policy
 import geography_policy
+import geography_evidence
 
 base = evidence.base
 VERSION = "chile-conflict-evaluation-2026-12-05-v1"
@@ -77,6 +78,10 @@ def validate_bundle(bundle, references):
 def validate_source_case(c, version):
     """Source and claim contract shared by evaluations and editorial extraction."""
     geographic = c.get("geographyPolicy") == geography_policy.NAME
+    if c.get("geographyEvidencePolicy") not in (None, geography_evidence.NAME):
+        base.reject("Unknown geographic evidence policy")
+    if c.get("geographyEvidencePolicy") and not geographic:
+        base.reject("Dimension evidence requires explicit country questions")
     if c.get("geographyPolicy") not in (None, geography_policy.NAME):
         base.reject("Unknown geography policy")
     if geographic:
@@ -170,6 +175,9 @@ def request_body(case, order):
     prompt = PROMPT + (support_prompt if case.get("evidencePolicy") == support_policy.NAME else "")
     if geographic:
         prompt += geography_policy.PROMPT
+    if case.get("geographyEvidencePolicy") == geography_evidence.NAME:
+        document["geographyEvidencePolicy"] = geography_evidence.NAME
+        prompt += geography_evidence.PROMPT
     if use_ids:
         prompt = prompt.replace("Cada afirmación tiene un valor y citas por segmentId/startLine/endLine inclusivos.",
                                 "Cada afirmación tiene un valor y citas por identificadores de evidencia.")
@@ -212,7 +220,7 @@ def plan(bundle, references):
             "runCapUsd": str(CAP), "reservedUsd": str(total), "jobs": jobs,
             "ratesCheckedOn": "2026-12-05", "inputUpperUsdPerMillion": "0.25", "outputUsdPerMillion": "0.50",
             "longContextThreshold": 272000, "longContextInputMultiplier": 2, "longContextOutputMultiplier": "1.5",
-            "valueValidationVersion": geography_policy.NAME if any(c.get("geographyPolicy") == geography_policy.NAME for c in bundle["cases"]) else deadline_policy.NAME if any(c.get("deadlinePolicy") == deadline_policy.NAME for c in bundle["cases"]) else "evidence-ids-and-currency-v1" if any(c.get("citationPolicy") == evidence_blocks.NAME for c in bundle["cases"]) else VALUE_VALIDATION,
+            "valueValidationVersion": geography_evidence.NAME if any(c.get("geographyEvidencePolicy") == geography_evidence.NAME for c in bundle["cases"]) else geography_policy.NAME if any(c.get("geographyPolicy") == geography_policy.NAME for c in bundle["cases"]) else deadline_policy.NAME if any(c.get("deadlinePolicy") == deadline_policy.NAME for c in bundle["cases"]) else "evidence-ids-and-currency-v1" if any(c.get("citationPolicy") == evidence_blocks.NAME for c in bundle["cases"]) else VALUE_VALIDATION,
             "modelSnapshotImmutable": False, "humanEditorialReviewCompleted": False, "deploymentAuthorized": False}
     return dict(data, planSha256=base.sha(base.encoded(data)))
 
@@ -274,7 +282,8 @@ def resolve_claims(case, prediction):
                 base.reject("Complete calendar date absent or ambiguous in cited evidence")
             result = dict(claim, resolvedEvidence=spans)
             if f in geography_policy.FIELDS:
-                result.update(declaredScope=claim["scope"], scope=geography_policy.effective_scope(case, f, claim, spans))
+                policy = geography_evidence if case.get("geographyEvidencePolicy") == geography_evidence.NAME else geography_policy
+                result.update(declaredScope=claim["scope"], scope=policy.effective_scope(case, f, claim, spans))
             if scoped:
                 if claim["evidenceRole"] not in support_policy.ROLES[f]:
                     base.reject("Invalid evidence role")
