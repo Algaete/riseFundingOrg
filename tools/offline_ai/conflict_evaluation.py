@@ -12,6 +12,7 @@ import time
 import evidence_evaluation as evidence
 import support_policy
 import evidence_blocks
+import deadline_policy
 
 base = evidence.base
 VERSION = "chile-conflict-evaluation-2026-12-05-v1"
@@ -63,6 +64,10 @@ def validate_bundle(bundle, references):
             base.reject("Unknown citation policy")
         if c.get("citationPolicy") and c.get("evidencePolicy") != support_policy.NAME:
             base.reject("Evidence IDs require support classification")
+        if c.get("deadlinePolicy") not in (None, deadline_policy.NAME):
+            base.reject("Unknown deadline policy")
+        if c.get("deadlinePolicy") and (c.get("citationPolicy") != evidence_blocks.NAME or "closeDate" not in c["fields"]):
+            base.reject("Calendar policy requires evidence IDs and closeDate")
         if not re.fullmatch(r"[a-z0-9-]+", c["id"]) or c["split"] not in ("development", "unseen"):
             base.reject("Invalid case identity")
         if not re.fullmatch(r"[0-9a-f]{64}", c["sourceSha256"]):
@@ -108,6 +113,8 @@ def schema(case):
         claim = base.obj({"value": {"type": kind, "description": definition},
                           "scope": {"type": "string", "enum": ["requested", "other", "ambiguous"]},
                           "scopeReason": {"type": "string"}, "citations": {"type": "array", "items": cite}})
+        if f == "closeDate" and case.get("deadlinePolicy") == deadline_policy.NAME:
+            claim["properties"]["value"].update(pattern=deadline_policy.ISO_PATTERN, format="date", description=deadline_policy.DEFINITION)
         if scoped:
             claim["properties"]["evidenceRole"] = {"type": "string", "enum": list(support_policy.ROLES[f])}
             claim["required"].append("evidenceRole")
@@ -140,6 +147,8 @@ def request_body(case, order):
         prompt = prompt.replace("Toda cita debe contener entre 8 y 1200 caracteres originales y suficiente contexto.",
                                 "Las citas deben aportar suficiente contexto para sostener el valor.")
         prompt = prompt.replace("selecciona líneas existentes", "selecciona bloques existentes") + evidence_blocks.PROMPT
+    if case.get("deadlinePolicy") == deadline_policy.NAME:
+        prompt += deadline_policy.PROMPT
     return {"model": MODEL, "store": False, "service_tier": "default", "max_output_tokens": MAX_OUTPUT,
             "reasoning": {"effort": "low"},
             "input": [{"role": "developer", "content": prompt}, {"role": "user", "content": base.encoded(document).decode()}],
@@ -174,7 +183,7 @@ def plan(bundle, references):
             "runCapUsd": str(CAP), "reservedUsd": str(total), "jobs": jobs,
             "ratesCheckedOn": "2026-12-05", "inputUpperUsdPerMillion": "0.25", "outputUsdPerMillion": "0.50",
             "longContextThreshold": 272000, "longContextInputMultiplier": 2, "longContextOutputMultiplier": "1.5",
-            "valueValidationVersion": "evidence-ids-and-currency-v1" if any(c.get("citationPolicy") == evidence_blocks.NAME for c in bundle["cases"]) else VALUE_VALIDATION,
+            "valueValidationVersion": deadline_policy.NAME if any(c.get("deadlinePolicy") == deadline_policy.NAME for c in bundle["cases"]) else "evidence-ids-and-currency-v1" if any(c.get("citationPolicy") == evidence_blocks.NAME for c in bundle["cases"]) else VALUE_VALIDATION,
             "modelSnapshotImmutable": False, "humanEditorialReviewCompleted": False, "deploymentAuthorized": False}
     return dict(data, planSha256=base.sha(base.encoded(data)))
 
@@ -228,6 +237,8 @@ def resolve_claims(case, prediction):
                 single = {"action": "review", "fields": {f: {"status": "known", "value": claim["value"], "citations": citations}}}
                 spans = evidence.resolve(selected, single)[f]
             validate_literal(f, claim["value"])
+            if f == "closeDate" and case.get("deadlinePolicy") == deadline_policy.NAME and claim["scope"] == "requested" and not deadline_policy.supported(claim["value"], spans):
+                base.reject("Complete calendar date absent or ambiguous in cited evidence")
             result = dict(claim, resolvedEvidence=spans)
             if scoped:
                 if claim["evidenceRole"] not in support_policy.ROLES[f]:
