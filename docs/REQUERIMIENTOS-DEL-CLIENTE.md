@@ -6,6 +6,8 @@
 
 **Decisiones confirmadas en la conversación, incorporadas el 02-12-2026:** piloto exclusivamente en Chile; eslogan «Conectamos tu causa con oportunidades»; presupuesto máximo total de infraestructura y servicios de US$200 mensuales, excluyendo desarrollo y comisiones por ventas. Nombre definitivo, dominio y fecha del piloto siguen pendientes.
 
+**Alcance mundial reafirmado el 06-12-2026:** el producto está pensado para organizaciones de cualquier país. Chile es el mercado inicial de la marcha blanca, no un límite permanente del catálogo, la arquitectura ni la IA. La elegibilidad debe consultar países explícitos y distinguir el registro de la organización del lugar de ejecución del proyecto, conservando las restricciones del fondo. Esta visión no implica que la operación, los pagos o el contenido estén ya habilitados en todos los países.
+
 **Origen de las respuestas:** requerimientos aportados por el cliente en esta conversación y presupuesto confirmado. Las respuestas describen el producto solicitado; no certifican que una función esté implementada o activada. Los precios son referenciales y la prueba Premium con tarjeta sigue siendo una propuesta por evaluar.
 
 **Instrucciones:** completar las decisiones que siguen pendientes con respuestas breves. No es necesario volver a decidir lo ya indicado. Si no existe una fecha acordada, mantenerla pendiente.

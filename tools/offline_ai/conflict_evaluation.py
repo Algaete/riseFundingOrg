@@ -13,6 +13,7 @@ import evidence_evaluation as evidence
 import support_policy
 import evidence_blocks
 import deadline_policy
+import geography_policy
 
 base = evidence.base
 VERSION = "chile-conflict-evaluation-2026-12-05-v1"
@@ -20,7 +21,7 @@ MODEL = "gpt-6-luna"
 CAP = Decimal("1.00")
 MAX_OUTPUT = 8192
 VALUE_VALIDATION = "typed-literals-normalized-citations-support-inventory-v5"
-FIELDS = dict(evidence.FIELDS)
+FIELDS = dict(evidence.FIELDS, **geography_policy.FIELDS)
 FIELDS["cashMax"] = ("integer", "Tope rígido inicial de dinero por proyecto en el ámbito solicitado; excluye presupuesto total, equipo en especie, importes típicos/históricos, límites orientativos y suplementos posteriores.")
 FIELDS["currency"] = ("string", "Moneda ISO del apoyo solicitado; US$/USD/US dollars=USD, €/euros=EUR y £/pounds sterling=GBP. No inferir de $, pesos, país, donaciones o importes ajenos al apoyo.")
 FIELDS["eligibleForChile"] = ("boolean", "Chile admitido geográficamente: Chile, Sudamérica, América Latina o todo el mundo explícitos permiten true. Exclusión explícita permite false. Silencio, idioma o mero nombre de país en navegación no bastan. No confirma elegibilidad de ninguna ONG.")
@@ -49,7 +50,7 @@ una cita existente por sí sola no demuestra que sustente el valor."""
 
 
 def validate_bundle(bundle, references):
-    if bundle.get("version") != VERSION or references.get("version") != VERSION:
+    if bundle.get("version") not in (VERSION, geography_policy.VERSION) or references.get("version") != bundle.get("version"):
         base.reject("Version mismatch")
     cases = bundle["cases"]
     if not isinstance(cases, list) or not 1 <= len(cases) <= 40:
@@ -58,6 +59,15 @@ def validate_bundle(bundle, references):
     if len(set(ids)) != len(ids) or set(ids) != set(references["cases"]):
         base.reject("Duplicate or missing references")
     for c in cases:
+        geographic = c.get("geographyPolicy") == geography_policy.NAME
+        if c.get("geographyPolicy") not in (None, geography_policy.NAME):
+            base.reject("Unknown geography policy")
+        if geographic:
+            if bundle["version"] != geography_policy.VERSION or c.get("citationPolicy") != evidence_blocks.NAME:
+                base.reject("Country policy requires the global protocol and evidence IDs")
+            geography_policy.validate_case(c)
+        elif "geographyContext" in c or set(c["fields"]) & geography_policy.FIELDS.keys():
+            base.reject("Generic geographic fields require explicit country policy")
         if c.get("evidencePolicy") not in (None, support_policy.NAME):
             base.reject("Unknown evidence policy")
         if c.get("citationPolicy") not in (None, evidence_blocks.NAME):
@@ -91,11 +101,11 @@ def validate_bundle(bundle, references):
         if set(labels) != set(c["fields"]):
             base.reject("Reference coverage mismatch")
         for f, label in labels.items():
-            if set(label) != {"status", "value"} or label["status"] not in ("known", "unknown", "conflict"):
+            if set(label) != {"status", "value"} or label["status"] not in (("known", "unknown", "conflict", "hold") if bundle["version"] == geography_policy.VERSION else ("known", "unknown", "conflict")):
                 base.reject("Invalid reference")
             if label["status"] != "known" and label["value"] is not None:
                 base.reject("Invalid reference value")
-            if label["status"] == "known" and type(label["value"]) is not {"integer": int, "boolean": bool, "string": str}[evidence.FIELDS[f][0]]:
+            if label["status"] == "known" and type(label["value"]) is not {"integer": int, "boolean": bool, "string": str}[FIELDS[f][0]]:
                 base.reject("Invalid reference type")
 
 
@@ -121,11 +131,15 @@ def schema(case):
         if scoped and f == "eligibleForChile":
             claim["properties"]["conditions"] = {"type": "array", "items": {"type": "string"}}
             claim["required"].append("conditions")
+        if f in geography_policy.FIELDS:
+            additions = geography_policy.claim_schema(case, f)
+            claim["properties"].update(additions)
+            claim["required"].extend(additions)
         if use_ids:
             claim["properties"]["citations"].update(minItems=1, maxItems=evidence_blocks.MAX_CITATIONS)
         fields[f] = base.obj({"claims": {"type": "array", "items": claim}})
         if use_ids:
-            fields[f]["properties"]["claims"]["maxItems"] = 32 if scoped else 8
+            fields[f]["properties"]["claims"]["maxItems"] = 32 if scoped or f in geography_policy.FIELDS else 8
     result = base.obj({"action": {"type": "string", "enum": ["review"]}, "fields": base.obj(fields)})
     if use_ids:
         result["$defs"] = {"evidenceId": {"type": "string", "enum": evidence_blocks.allowed_ids(case)}}
@@ -140,7 +154,15 @@ def request_body(case, order):
     document["requestedScope"] = case["requestedScope"]
     if order == "reverse":
         document["segments"].reverse()
-    prompt = PROMPT + (support_policy.PROMPT if case.get("evidencePolicy") == support_policy.NAME else "")
+    geographic = case.get("geographyPolicy") == geography_policy.NAME
+    support_prompt = support_policy.PROMPT
+    if geographic:
+        # Preserve the old request verbatim; new questions omit its Chile-only instructions.
+        support_prompt = support_prompt.partition("eligibleForChile:")[0]
+        document["geographyContext"] = geography_policy.context(case)
+    prompt = PROMPT + (support_prompt if case.get("evidencePolicy") == support_policy.NAME else "")
+    if geographic:
+        prompt += geography_policy.PROMPT
     if use_ids:
         prompt = prompt.replace("Cada afirmación tiene un valor y citas por segmentId/startLine/endLine inclusivos.",
                                 "Cada afirmación tiene un valor y citas por identificadores de evidencia.")
@@ -178,12 +200,12 @@ def plan(bundle, references):
     total = sum(Decimal(j["reservedUsd"]) for j in jobs)
     if total > CAP:
         base.reject("Round exceeds USD 1")
-    data = {"version": VERSION, "endpoint": base.ENDPOINT, "model": MODEL, "bundleSha256": base.sha(base.encoded(bundle)),
+    data = {"version": bundle["version"], "endpoint": base.ENDPOINT, "model": MODEL, "bundleSha256": base.sha(base.encoded(bundle)),
             "referencesSha256": base.sha(base.encoded(references)), "promptSha256": base.sha(PROMPT.encode()),
             "runCapUsd": str(CAP), "reservedUsd": str(total), "jobs": jobs,
             "ratesCheckedOn": "2026-12-05", "inputUpperUsdPerMillion": "0.25", "outputUsdPerMillion": "0.50",
             "longContextThreshold": 272000, "longContextInputMultiplier": 2, "longContextOutputMultiplier": "1.5",
-            "valueValidationVersion": deadline_policy.NAME if any(c.get("deadlinePolicy") == deadline_policy.NAME for c in bundle["cases"]) else "evidence-ids-and-currency-v1" if any(c.get("citationPolicy") == evidence_blocks.NAME for c in bundle["cases"]) else VALUE_VALIDATION,
+            "valueValidationVersion": geography_policy.NAME if any(c.get("geographyPolicy") == geography_policy.NAME for c in bundle["cases"]) else deadline_policy.NAME if any(c.get("deadlinePolicy") == deadline_policy.NAME for c in bundle["cases"]) else "evidence-ids-and-currency-v1" if any(c.get("citationPolicy") == evidence_blocks.NAME for c in bundle["cases"]) else VALUE_VALIDATION,
             "modelSnapshotImmutable": False, "humanEditorialReviewCompleted": False, "deploymentAuthorized": False}
     return dict(data, planSha256=base.sha(base.encoded(data)))
 
@@ -209,7 +231,7 @@ def resolve_claims(case, prediction):
         scoped = case.get("evidencePolicy") == support_policy.NAME and f in support_policy.ROLES
         # Categorized inventories include equipment/other amounts for exclusion.
         # Validate every claim; never truncate and risk hiding a later conflict.
-        max_claims = 32 if scoped else 8
+        max_claims = 32 if scoped or f in geography_policy.FIELDS else 8
         if not isinstance(item, dict) or set(item) != {"claims"} or not isinstance(item["claims"], list) or len(item["claims"]) > max_claims:
             base.reject("Invalid claim inventory")
         resolved[f] = []
@@ -219,6 +241,10 @@ def resolve_claims(case, prediction):
                 keys.add("evidenceRole")
             if scoped and f == "eligibleForChile":
                 keys.add("conditions")
+            if f in geography_policy.FIELDS:
+                if case.get("geographyPolicy") != geography_policy.NAME:
+                    base.reject("Generic geographic claims require the country policy")
+                keys.update(geography_policy.claim_schema(case, f))
             if not isinstance(claim, dict) or set(claim) != keys:
                 base.reject("Invalid claim")
             if claim["scope"] not in ("requested", "other", "ambiguous") or not isinstance(claim["scopeReason"], str) or not 1 <= len(claim["scopeReason"]) <= 500:
@@ -240,6 +266,8 @@ def resolve_claims(case, prediction):
             if f == "closeDate" and case.get("deadlinePolicy") == deadline_policy.NAME and claim["scope"] == "requested" and not deadline_policy.supported(claim["value"], spans):
                 base.reject("Complete calendar date absent or ambiguous in cited evidence")
             result = dict(claim, resolvedEvidence=spans)
+            if f in geography_policy.FIELDS:
+                result.update(declaredScope=claim["scope"], scope=geography_policy.effective_scope(case, f, claim, spans))
             if scoped:
                 if claim["evidenceRole"] not in support_policy.ROLES[f]:
                     base.reject("Invalid evidence role")
@@ -321,8 +349,11 @@ def aggregate(case, passes):
         else:
             status, value, reason = "unknown", None, "no-requested-scope-claim"
         fields[f] = {"status": status, "value": value, "reason": reason, "claims": claims}
-    return {"action": "review", "fields": fields, "humanReviewRequired": True,
-            "citationEntailmentReviewed": False, "automaticPublishingAllowed": False}
+    result = {"action": "review", "fields": fields, "humanReviewRequired": True,
+              "citationEntailmentReviewed": False, "automaticPublishingAllowed": False}
+    if case.get("geographyPolicy") == geography_policy.NAME:
+        result["geographyContext"] = geography_policy.context(case)
+    return result
 
 
 def run(bundle, references, output, approved_sha):
@@ -356,7 +387,7 @@ def run(bundle, references, output, approved_sha):
         if row["status"] != "completed":
             break
     complete = len(rows) == len(prepared["jobs"]) and all(r["status"] == "completed" for r in rows)
-    result = {"version": VERSION, "planSha256": prepared["planSha256"], "complete": complete, "results": rows,
+    result = {"version": bundle["version"], "planSha256": prepared["planSha256"], "complete": complete, "results": rows,
               "automaticRetries": 0, "deploymentAuthorized": False}
     base.save(output / "run.json", result)
     return result
@@ -396,7 +427,7 @@ def score(bundle, references, directory, revalidate=False):
         rows.append({"id": case["id"], "split": case["split"], "group": case["group"], "combined": combined,
                      "fieldMatches": matches, "referencePass": all(matches.values()),
                      "costUsdUpperEstimate": str(sum(Decimal(p["costUsdUpperEstimate"]) for p in passes))})
-    return {"version": VERSION, "planSha256": prepared["planSha256"], "cases": rows,
+    return {"version": bundle["version"], "planSha256": prepared["planSha256"], "cases": rows,
             "originalPlanSha256": report["planSha256"], "revalidationOnly": revalidate,
             "humanEditorialReviewCompleted": False, "independentHoldout": False, "deploymentAuthorized": False,
             "limitation": "Unseen inputs were frozen before model calls, but assistant-labelled and clustered by publisher. No independent accuracy or semantic entailment claim."}
