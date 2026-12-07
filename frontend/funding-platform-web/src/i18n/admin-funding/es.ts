@@ -1,5 +1,6 @@
 export const adminFundingEs = {
   ai: {
+  "extractionAdvisory": "Informe de extracción solicitado por un editor. Las citas coinciden con el texto adjunto, pero la autenticidad, vigencia e interpretación requieren revisión. No confirma elegibilidad ni publica la ficha.",
   "title": "Revisión asistida por IA",
   "help": "Carga un informe exportado para contrastar sus propuestas con la ficha. Registra decisiones y notas; edita los campos de la ficha cuando corresponda. Todo se guarda con el borrador y mantiene el flujo editorial.",
   "upload": "Cargar informe JSON (máximo 750 KB)",

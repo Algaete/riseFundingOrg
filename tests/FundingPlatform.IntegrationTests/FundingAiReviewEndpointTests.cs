@@ -18,6 +18,7 @@ public sealed partial class FundingEditorialEndpointTests
 
     [Theory]
     [InlineData("valid", 200)]
+    [InlineData("editorial", 200)]
     [InlineData("source", 422)]
     [InlineData("binding", 422)]
     [InlineData("non-admin", 403)]
@@ -26,6 +27,7 @@ public sealed partial class FundingEditorialEndpointTests
     public async Task Ai_review_is_authorized_bound_and_saved_in_the_same_version_as_the_draft(string scenario, int status)
     {
         var review = AiReviewPayload();
+        if (scenario == "editorial") review["report"]!["origin"] = "editorial-extraction";
         if (scenario == "binding") review["baseETag"] = NextETag;
         using var request = AuthenticatedRequest(HttpMethod.Put,
             $"/api/v1/admin/funding-opportunities/{OpportunityId:D}", scenario == "non-admin" ? "OrganizationOwner" : PlatformRoles.Admin, scenario != "no-mfa");

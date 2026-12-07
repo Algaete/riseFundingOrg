@@ -33,7 +33,10 @@ export function registerAiEditorialTests(accessibility: (page: Page) => Promise<
       })
       await page.goto('/admin/funding/' + item.opportunityId)
       const panel = page.locator('#revision-ia')
-      await panel.getByLabel('Cargar informe JSON (máximo 750 KB)').setInputFiles({ name: 'review.json', mimeType: 'application/json', buffer: readFileSync('../../database/Evaluation/editorial-review.synthetic.json') })
+      const report = JSON.parse(readFileSync('../../database/Evaluation/editorial-review.synthetic.json', 'utf8'))
+      if (width === 1280) report.origin = 'editorial-extraction'
+      await panel.getByLabel('Cargar informe JSON (máximo 750 KB)').setInputFiles({ name: 'review.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(report)) })
+      await expect(panel.getByText(width === 1280 ? /Informe de extracción solicitado por un editor/ : /Resultado importado de ensayos de IA/)).toBeVisible()
       await expect(panel.getByRole('heading', { name: 'País de registro de la organización · ES' })).toBeVisible()
       await expect(panel.getByRole('heading', { name: 'País de ejecución del proyecto · KE' })).toBeVisible()
       await panel.getByLabel('Decisión editorial').nth(4).selectOption('reviewed')

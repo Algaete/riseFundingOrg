@@ -21,7 +21,7 @@ const field = z.strictObject({
 export const aiFieldNames = ['cashMax', 'currency', 'closeDate', 'applicantCountryEligible', 'projectCountryEligible'] as const
 export type AiFieldName = typeof aiFieldNames[number]
 export const aiReportSchema = z.strictObject({
-  schema: z.literal('editorial-ai-report-v1'), origin: z.literal('offline-evaluation'), caseId: z.string().min(1).max(100),
+  schema: z.literal('editorial-ai-report-v1'), origin: z.enum(['offline-evaluation', 'editorial-extraction']), caseId: z.string().min(1).max(100),
   sourceUrl: z.string().max(2000).url().refine(s => { const u = new URL(s); return u.protocol === 'https:' && !u.username && !u.password }),
   sourceSha256: hash, textSha256: hash, planSha256: hash, requestedScope: z.string().min(1).max(500),
   geographyContext: z.strictObject({ applicantCountry: z.string().regex(/^[A-Z]{2}$/).optional(), projectCountry: z.string().regex(/^[A-Z]{2}$/).optional() }),

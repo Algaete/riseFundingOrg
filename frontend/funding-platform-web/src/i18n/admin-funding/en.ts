@@ -3,6 +3,7 @@ import type { TranslationShape } from '@/i18n/resource-types'
 
 export const adminFundingEn = {
   ai: {
+  "extractionAdvisory": "Extraction report requested by an editor. Citations match the attached text, but authenticity, freshness and interpretation need review. It does not confirm eligibility or publish the record.",
   "title": "AI-assisted review",
   "help": "Load an exported report to compare its proposals with this record. Record decisions and notes; edit the record fields where appropriate. Everything is saved with the draft and follows the editorial workflow.",
   "upload": "Load JSON report (maximum 750 KB)",

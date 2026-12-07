@@ -49,7 +49,7 @@ export function FundingAiReviewPanel({ item, sourceUrl, draft, onChange, disable
       {error && <p role="alert">{t('adminFunding.ai.invalid')}</p>}
       {(stale || mismatch) && <p role="alert" className="rounded-lg border border-amber-400 p-3 text-sm">{t('adminFunding.ai.stale')}</p>}
       {review && <>
-        <p className="rounded-lg bg-muted p-3 text-sm">{t('adminFunding.ai.advisory')}</p>
+        <p className="rounded-lg bg-muted p-3 text-sm">{t(review.report.origin === 'editorial-extraction' ? 'adminFunding.ai.extractionAdvisory' : 'adminFunding.ai.advisory')}</p>
         <div className="space-y-2 break-words text-sm [overflow-wrap:anywhere]">
           <p><strong>{t('adminFunding.ai.scope')}:</strong> {review.report.requestedScope}</p>
           <a href={review.report.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">{t('adminFunding.ai.source')}: {review.report.sourceUrl}</a>

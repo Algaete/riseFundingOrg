@@ -36,6 +36,16 @@ public sealed class FundingAiReviewTests
     }
 
     [Theory]
+    [InlineData("offline-evaluation", true)]
+    [InlineData("editorial-extraction", true)]
+    [InlineData("automatically-verified", false)]
+    public void Only_explicit_report_origins_are_accepted(string origin, bool valid)
+    {
+        var review = Review(); review["report"]!["origin"] = origin;
+        Assert.Equal(valid, Valid(review));
+    }
+
+    [Theory]
     [InlineData("quote")]
     [InlineData("offset")]
     [InlineData("hash")]

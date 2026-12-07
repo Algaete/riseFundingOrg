@@ -20,6 +20,14 @@ test('preserves non-BMP citations, exclusion, uncertainty, conflict and separate
   expect(result.geographyContext).toEqual({ applicantCountry: 'ES', projectCountry: 'KE' })
 })
 
+test('accepts editorial extraction reports and labels them separately from evaluation results', async () => {
+  const report = await parseAiReport(JSON.stringify({ ...reportJson, origin: 'editorial-extraction' }), source)
+  expect(report.origin).toBe('editorial-extraction')
+  render(<FundingAiReviewPanel item={editorialOpportunity()} sourceUrl={source} draft={{ ...review(), report }} onChange={vi.fn()} disabled={false} />)
+  expect(screen.getByText(/Informe de extracción solicitado por un editor/)).toBeVisible()
+  expect(screen.queryByText(/Resultado importado de ensayos de IA/)).not.toBeInTheDocument()
+})
+
 test.each(['source', 'quote', 'offset', 'country', 'promote', 'extra'])('rejects changed %s before offering a review', async change => {
   const report = structuredClone(reportJson)
   const claim = report.fields.applicantCountryEligible.claims[0]
