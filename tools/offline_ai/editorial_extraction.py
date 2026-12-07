@@ -13,11 +13,12 @@ import conflict_evaluation as claims
 import editorial_export
 
 base = claims.base
-VERSION = "editorial-extraction-2026-12-06-v1"
+VERSION = "editorial-extraction-2026-12-07-v2"
 MAX_INPUT_BYTES = 600_000
 CODE_FILES = ("editorial_extraction.py", "editorial_export.py", "conflict_evaluation.py",
               "evidence_evaluation.py", "model_evaluation.py", "evidence_blocks.py",
-              "geography_policy.py", "support_policy.py", "deadline_policy.py")
+              "geography_policy.py", "geography_evidence.py", "support_policy.py", "deadline_policy.py",
+              "evaluate.py", "full_documents.py", "ocr_review.py", "ocr/ocr_document.py")
 
 
 def prepare(raw, case_id, source_url, scope, fields, geography=None):
@@ -35,7 +36,8 @@ def prepare(raw, case_id, source_url, scope, fields, geography=None):
     if "closeDate" in fields:
         case["deadlinePolicy"] = claims.deadline_policy.NAME
     if geography:
-        case.update(geographyPolicy=claims.geography_policy.NAME, geographyContext=geography)
+        case.update(geographyPolicy=claims.geography_policy.NAME, geographyContext=geography,
+                    geographyEvidencePolicy=claims.geography_evidence.NAME)
     package = {"version": VERSION, "case": case}
     validate(package)
     return package
@@ -47,7 +49,7 @@ def validate(package):
     case = package["case"]
     required = {"id", "documentId", "inputKind", "sourceUrl", "sourceSha256", "textSha256",
                 "requestedScope", "fields", "segments", "evidencePolicy", "citationPolicy"}
-    if not isinstance(case, dict) or not required <= set(case) or set(case) - required - {"geographyPolicy", "geographyContext", "deadlinePolicy"}:
+    if not isinstance(case, dict) or not required <= set(case) or set(case) - required - {"geographyPolicy", "geographyContext", "deadlinePolicy", "geographyEvidencePolicy"}:
         raise ValueError("Unexpected source metadata")
     if not isinstance(case["id"], str) or not re.fullmatch(r"[a-z0-9-]{1,100}", case["id"]) or case["documentId"] != case["id"] or case["inputKind"] != "operator-text":
         raise ValueError("Invalid source identity")
@@ -67,6 +69,8 @@ def validate(package):
     if not isinstance(case["segments"], list) or len(case["segments"]) != 1 or set(case["segments"][0]) != {"id", "text", "textSha256"} or case["segments"][0]["id"] != "source":
         raise ValueError("One source text snapshot is required")
     claims.validate_source_case(case, claims.geography_policy.VERSION)
+    if case.get("geographyPolicy") and case.get("geographyEvidencePolicy") != claims.geography_evidence.NAME:
+        raise ValueError("Current editorial extraction requires dimension-bound geographic evidence")
     raw = case["segments"][0]["text"].encode("utf-8")
     if len(raw) > MAX_INPUT_BYTES or raw.startswith(b"\xef\xbb\xbf") or b"\x00" in raw or case["sourceSha256"] != base.sha(raw):
         raise ValueError("Source snapshot hash or size mismatch")
@@ -92,11 +96,12 @@ def plan(package, max_usd="1.00"):
     total = sum(Decimal(job["reservedUsd"]) for job in jobs)
     if total > cap:
         raise ValueError("The two-reading reservation exceeds the round limit")
-    code = {name: base.sha(Path(__file__).with_name(name).read_bytes()) for name in CODE_FILES}
+    code = {name: base.sha((Path(__file__).parent / name).read_bytes()) for name in CODE_FILES}
     result = {"version": VERSION, "inputSha256": base.sha(base.encoded(package)),
               "endpoint": base.ENDPOINT, "model": claims.MODEL,
               "runCapUsd": str(cap), "reservedUsd": str(total), "jobs": jobs,
-              "implementationSha256": code, "ratesCheckedOn": "2026-12-05",
+              "implementationSha256": code, "ratesCheckedOn": "2026-12-07",
+              "readingMethod": "two-repetitions-of-identical-input-not-independent-evidence",
               "pricingPolicy": "support-claim-conservative-estimate-v1",
               "billingLimitGuaranteed": False, "automaticRetries": 0,
               "humanReviewRequired": True, "automaticPublishingAllowed": False}

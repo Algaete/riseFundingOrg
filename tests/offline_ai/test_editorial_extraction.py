@@ -14,7 +14,7 @@ import editorial_extraction as e
 class EditorialExtractionTests(unittest.TestCase):
     def setUp(self):
         self.package = e.prepare(
-            '🧪 Organizations in Spain cannot apply. Projects in Kenya may apply with a local partner.\r\n'.encode(),
+            '🧪 Synthetic source. Organizations registered in Spain cannot apply. Projects in Kenya may apply with a local partner.\r\n'.encode(),
             'new-source', 'https://example.invalid/fund', 'The current grant; geographic admission only.',
             ['applicantCountryEligible', 'projectCountryEligible'], {'applicantCountry': 'ES', 'projectCountry': 'KE'})
 
