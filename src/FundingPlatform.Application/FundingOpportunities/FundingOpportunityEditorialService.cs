@@ -202,6 +202,8 @@ public sealed class FundingOpportunityEditorialService(
         ArgumentNullException.ThrowIfNull(input);
         var data = Normalize(input);
         var validationErrors = Validate(data);
+        if (data.AiReview is { } review && !FundingAiReviewRules.IsValid(review, opportunityPublicId, expectedRowVersion, data.SourceUrl))
+            validationErrors.Add("aiReview", "invalid-ai-review", "El informe de IA no corresponde a esta ficha, fuente o versión, o contiene evidencia inválida.");
         if (!FundingEditorialServiceSupport.TryPrepareCommand(
                 opportunityPublicId.HasValue ? "UpdateFundingOpportunity" : "CreateFundingOpportunity",
                 opportunityPublicId,

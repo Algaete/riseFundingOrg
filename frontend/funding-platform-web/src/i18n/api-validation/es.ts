@@ -1,4 +1,5 @@
 export const apiValidationEs = {
+  "invalid-ai-review": "El informe de IA no corresponde a esta ficha, fuente o versión, o contiene evidencia inválida. Carga un informe válido y vuelve a revisar.",
   "funding-eligibility-source-invalid": "Indica un enlace HTTPS a las bases revisadas.",
   "funding-eligibility-budget-invalid": "El límite requiere un monto positivo con hasta cuatro decimales y una moneda ISO de tres letras.",
   "funding-eligibility-categories-invalid": "Selecciona áreas específicas; «Otro» no confirma un requisito obligatorio.",

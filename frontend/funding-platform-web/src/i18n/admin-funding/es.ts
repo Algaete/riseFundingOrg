@@ -1,4 +1,56 @@
 export const adminFundingEs = {
+  ai: {
+  "title": "Revisión asistida por IA",
+  "help": "Carga un informe exportado para contrastar sus propuestas con la ficha. Registra decisiones y notas; edita los campos de la ficha cuando corresponda. Todo se guarda con el borrador y mantiene el flujo editorial.",
+  "upload": "Cargar informe JSON (máximo 750 KB)",
+  "loading": "Comprobando el informe y sus citas…",
+  "invalid": "No se pudo cargar el informe. Revisa su formato, tamaño, citas y que la URL de origen sea exactamente la fuente de esta ficha.",
+  "stale": "La fuente o la ficha cambió desde esta revisión. Conserva el informe como antecedente; carga un informe y revisa nuevamente antes de guardar decisiones.",
+  "advisory": "Resultado importado de ensayos de IA. Las citas coinciden con el texto adjunto, pero eso no acredita su autenticidad, vigencia ni interpretación. La revisión no publica ni confirma elegibilidad.",
+  "scope": "Ámbito consultado",
+  "source": "Abrir fuente",
+  "case": "Informe",
+  "current": "Valor guardado en la ficha",
+  "geography": "Esta respuesta se limita al país y dimensión consultados. No define el alcance geográfico general ni acredita que una ONG cumpla todos los requisitos.",
+  "noValue": "Sin valor confirmado",
+  "admitted": "País admitido",
+  "excluded": "País excluido",
+  "evidence": "Ver afirmaciones y citas ({{count}})",
+  "decision": "Decisión editorial",
+  "notes": "Notas de revisión",
+  "unsaved": "Revisión sin guardar. Usa «Guardar cambios» al final de la ficha.",
+  "saved": "Revisión guardada junto a la ficha. No modifica campos ni reemplaza la aprobación editorial.",
+  "discard": "Descartar revisión sin guardar",
+  "continue": "Continuar revisión",
+  "fields": {
+    "cashMax": "Tope de dinero por proyecto",
+    "currency": "Moneda del apoyo",
+    "closeDate": "Fecha de cierre",
+    "applicantCountryEligible": "País de registro de la organización",
+    "projectCountryEligible": "País de ejecución del proyecto"
+  },
+  "status": {
+    "known": "Propuesta consistente",
+    "unknown": "Sin evidencia suficiente",
+    "hold": "Requiere aclaración",
+    "conflict": "Fuentes o afirmaciones contradictorias"
+  },
+  "decisions": {
+    "pending": "Pendiente de revisión",
+    "reviewed": "Revisado (ver notas)",
+    "rejected": "Propuesta descartada"
+  },
+  "scopes": {
+    "requested": "Ámbito consultado",
+    "other": "Otro ámbito",
+    "ambiguous": "Ámbito incierto"
+  },
+  "orders": {
+    "forward": "Lectura 1",
+    "reverse": "Lectura 2"
+  }
+},
+
   eligibilityPolicy: {
   "title": "Requisitos adicionales de elegibilidad",
   "help": "Registra condiciones excluyentes verificadas en las bases. Se evalúan aparte del puntaje de afinidad.",

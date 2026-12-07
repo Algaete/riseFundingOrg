@@ -171,7 +171,8 @@ public sealed record FundingOpportunityWriteRequest(
     IReadOnlyList<int>? ProjectTypeIds,
     string? OtherCategoryDescription = null,
     string? CoverKey = null,
-    FundingEligibilityPolicyDto? EligibilityPolicy = null);
+    FundingEligibilityPolicyDto? EligibilityPolicy = null,
+    System.Text.Json.JsonElement? AiReview = null);
 
 public sealed record FundingOpportunityAdminListResponse(
     IReadOnlyList<FundingOpportunityAdminSummaryResponse> Items,

@@ -294,7 +294,8 @@ public sealed record FundingOpportunityEditorialData(
     IReadOnlyList<int> ProjectTypeIds,
     string? OtherCategoryDescription = null,
     string? CoverKey = null,
-    FundingEligibilityPolicy? EligibilityPolicy = null);
+    FundingEligibilityPolicy? EligibilityPolicy = null,
+    System.Text.Json.JsonElement? AiReview = null);
 
 public sealed record FundingOpportunityAdminSummary(
     Guid PublicId,

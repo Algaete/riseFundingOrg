@@ -2,6 +2,58 @@ import type { adminFundingEs } from './es'
 import type { TranslationShape } from '@/i18n/resource-types'
 
 export const adminFundingEn = {
+  ai: {
+  "title": "AI-assisted review",
+  "help": "Load an exported report to compare its proposals with this record. Record decisions and notes; edit the record fields where appropriate. Everything is saved with the draft and follows the editorial workflow.",
+  "upload": "Load JSON report (maximum 750 KB)",
+  "loading": "Checking report and citations…",
+  "invalid": "Unable to load the report. Check its format, size, citations and that its source URL exactly matches this record’s source.",
+  "stale": "The source or record has changed since this review. Keep the report as historical evidence; load a report and review again before saving decisions.",
+  "advisory": "Imported AI evaluation result. Citations match the attached text, but this does not establish authenticity, freshness or interpretation. Review does not publish or confirm eligibility.",
+  "scope": "Requested scope",
+  "source": "Open source",
+  "case": "Report",
+  "current": "Saved record value",
+  "geography": "This answer only addresses the requested country and dimension. It does not set the general geographic scope or establish that an NGO meets every requirement.",
+  "noValue": "No confirmed value",
+  "admitted": "Country admitted",
+  "excluded": "Country excluded",
+  "evidence": "View claims and citations ({{count}})",
+  "decision": "Editorial decision",
+  "notes": "Review notes",
+  "unsaved": "Unsaved review. Use “Save changes” at the end of the record.",
+  "saved": "Review saved with the record. It does not change fields or replace editorial approval.",
+  "discard": "Discard unsaved review",
+  "continue": "Continue review",
+  "fields": {
+    "cashMax": "Maximum cash per project",
+    "currency": "Support currency",
+    "closeDate": "Closing date",
+    "applicantCountryEligible": "Organization registration country",
+    "projectCountryEligible": "Project implementation country"
+  },
+  "status": {
+    "known": "Consistent proposal",
+    "unknown": "Insufficient evidence",
+    "hold": "Clarification required",
+    "conflict": "Conflicting sources or claims"
+  },
+  "decisions": {
+    "pending": "Pending review",
+    "reviewed": "Reviewed (see notes)",
+    "rejected": "Proposal rejected"
+  },
+  "scopes": {
+    "requested": "Requested scope",
+    "other": "Other scope",
+    "ambiguous": "Uncertain scope"
+  },
+  "orders": {
+    "forward": "Reading 1",
+    "reverse": "Reading 2"
+  }
+},
+
   eligibilityPolicy: {
   "title": "Additional eligibility requirements",
   "help": "Record mandatory conditions verified in the official guidelines. They are assessed separately from the affinity score.",
