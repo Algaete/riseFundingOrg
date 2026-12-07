@@ -2,6 +2,8 @@
 
 El administrador puede cargar un resultado de extracción, contrastar sus propuestas con la ficha y guardar decisiones y notas junto al borrador. La primera integración utiliza los resultados de los ensayos offline: abrir una ficha o cargar un informe no llama a OpenAI ni consume créditos. Los valores de la ficha se editan manualmente y conservan el flujo de aprobación editorial.
 
+Para fuentes nuevas sin respuestas esperadas, usar la [extracción editorial independiente](editorial-extraction-2026-12-06.md). Ese flujo produce el mismo contrato, con un origen explícito y un aviso propio.
+
 ## Preparar e importar un informe
 
 El exportador vuelve a interpretar las respuestas originales contra el plan congelado. No utiliza los valores de conveniencia de `score.json` ni exporta las respuestas esperadas de la evaluación.

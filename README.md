@@ -4,6 +4,8 @@ FundingPlatform es una plataforma SaaS para que ONG estructuren proyectos, descu
 encuentren partners y prioricen oportunidades mediante matching explicable. El producto parte en
 Chile y español, con diseño para Latinoamérica, internacionalización e inteligencia de fundraising.
 
+La [extracción editorial de fuentes nuevas](docs/runbooks/editorial-extraction-2026-12-06.md) permite preparar consultas de IA acotadas y llevar sus citas y resultados al administrador para revisión humana.
+
 ## Estado del proyecto
 
 El repositorio completó la **implementación local de FASE 11**: catálogo de planes, entitlements por

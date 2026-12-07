@@ -24,7 +24,7 @@ public static class FundingAiReviewRules
             Text(review, "note", 2000, allowEmpty: true);
             var report = review.GetProperty("report");
             Keys(report, "schema", "caseId", "origin", "sourceUrl", "sourceSha256", "textSha256", "planSha256", "requestedScope", "geographyContext", "segments", "fields");
-            Require(Text(report, "schema", 40) == "editorial-ai-report-v1" && Text(report, "origin", 40) == "offline-evaluation");
+            Require(Text(report, "schema", 40) == "editorial-ai-report-v1" && (Text(report, "origin", 40) is "offline-evaluation" or "editorial-extraction"));
             Text(report, "caseId", 100);
             Require(Text(report, "sourceUrl", 2000) == sourceUrl && Uri.TryCreate(sourceUrl, UriKind.Absolute, out var uri) && uri.Scheme == "https" && uri.UserInfo.Length == 0);
             Text(report, "requestedScope", 500);

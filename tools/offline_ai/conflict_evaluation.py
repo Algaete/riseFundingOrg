@@ -59,44 +59,9 @@ def validate_bundle(bundle, references):
     if len(set(ids)) != len(ids) or set(ids) != set(references["cases"]):
         base.reject("Duplicate or missing references")
     for c in cases:
-        geographic = c.get("geographyPolicy") == geography_policy.NAME
-        if c.get("geographyPolicy") not in (None, geography_policy.NAME):
-            base.reject("Unknown geography policy")
-        if geographic:
-            if bundle["version"] != geography_policy.VERSION or c.get("citationPolicy") != evidence_blocks.NAME:
-                base.reject("Country policy requires the global protocol and evidence IDs")
-            geography_policy.validate_case(c)
-        elif "geographyContext" in c or set(c["fields"]) & geography_policy.FIELDS.keys():
-            base.reject("Generic geographic fields require explicit country policy")
-        if c.get("evidencePolicy") not in (None, support_policy.NAME):
-            base.reject("Unknown evidence policy")
-        if c.get("citationPolicy") not in (None, evidence_blocks.NAME):
-            base.reject("Unknown citation policy")
-        if c.get("citationPolicy") and c.get("evidencePolicy") != support_policy.NAME:
-            base.reject("Evidence IDs require support classification")
-        if c.get("deadlinePolicy") not in (None, deadline_policy.NAME):
-            base.reject("Unknown deadline policy")
-        if c.get("deadlinePolicy") and (c.get("citationPolicy") != evidence_blocks.NAME or "closeDate" not in c["fields"]):
-            base.reject("Calendar policy requires evidence IDs and closeDate")
-        if not re.fullmatch(r"[a-z0-9-]+", c["id"]) or c["split"] not in ("development", "unseen"):
+        validate_source_case(c, bundle["version"])
+        if c["split"] not in ("development", "unseen"):
             base.reject("Invalid case identity")
-        if not re.fullmatch(r"[0-9a-f]{64}", c["sourceSha256"]):
-            base.reject("Source hash required")
-        if not c["fields"] or len(set(c["fields"])) != len(c["fields"]) or any(f not in FIELDS for f in c["fields"]):
-            base.reject("Invalid field selection")
-        if not isinstance(c.get("requestedScope"), str) or not 1 <= len(c["requestedScope"]) <= 500:
-            base.reject("Requested scope required")
-        segments = c["segments"]
-        if not segments or len(segments) > 100 or len({s["id"] for s in segments}) != len(segments):
-            base.reject("Invalid segment coverage")
-        for s in segments:
-            if not re.fullmatch(r"[a-z0-9-]+", s["id"]) or not isinstance(s["text"], str) or not s["text"].strip():
-                base.reject("Invalid segment")
-            if base.sha(s["text"].encode()) != s["textSha256"]:
-                base.reject("Segment hash mismatch")
-        full = "\n\n".join(s["text"] for s in segments)
-        if len(full) > 500_000 or base.sha(full.encode()) != c["textSha256"]:
-            base.reject("Document hash mismatch")
         labels = references["cases"][c["id"]]
         if set(labels) != set(c["fields"]):
             base.reject("Reference coverage mismatch")
@@ -107,6 +72,48 @@ def validate_bundle(bundle, references):
                 base.reject("Invalid reference value")
             if label["status"] == "known" and type(label["value"]) is not {"integer": int, "boolean": bool, "string": str}[FIELDS[f][0]]:
                 base.reject("Invalid reference type")
+
+
+def validate_source_case(c, version):
+    """Source and claim contract shared by evaluations and editorial extraction."""
+    geographic = c.get("geographyPolicy") == geography_policy.NAME
+    if c.get("geographyPolicy") not in (None, geography_policy.NAME):
+        base.reject("Unknown geography policy")
+    if geographic:
+        if version != geography_policy.VERSION or c.get("citationPolicy") != evidence_blocks.NAME:
+            base.reject("Country policy requires the global protocol and evidence IDs")
+        geography_policy.validate_case(c)
+    elif "geographyContext" in c or set(c["fields"]) & geography_policy.FIELDS.keys():
+        base.reject("Generic geographic fields require explicit country policy")
+    if c.get("evidencePolicy") not in (None, support_policy.NAME):
+        base.reject("Unknown evidence policy")
+    if c.get("citationPolicy") not in (None, evidence_blocks.NAME):
+        base.reject("Unknown citation policy")
+    if c.get("citationPolicy") and c.get("evidencePolicy") != support_policy.NAME:
+        base.reject("Evidence IDs require support classification")
+    if c.get("deadlinePolicy") not in (None, deadline_policy.NAME):
+        base.reject("Unknown deadline policy")
+    if c.get("deadlinePolicy") and (c.get("citationPolicy") != evidence_blocks.NAME or "closeDate" not in c["fields"]):
+        base.reject("Calendar policy requires evidence IDs and closeDate")
+    if not re.fullmatch(r"[a-z0-9-]+", c["id"]):
+        base.reject("Invalid case identity")
+    if not re.fullmatch(r"[0-9a-f]{64}", c["sourceSha256"]):
+        base.reject("Source hash required")
+    if not c["fields"] or len(set(c["fields"])) != len(c["fields"]) or any(f not in FIELDS for f in c["fields"]):
+        base.reject("Invalid field selection")
+    if not isinstance(c.get("requestedScope"), str) or not 1 <= len(c["requestedScope"]) <= 500:
+        base.reject("Requested scope required")
+    segments = c["segments"]
+    if not segments or len(segments) > 100 or len({s["id"] for s in segments}) != len(segments):
+        base.reject("Invalid segment coverage")
+    for s in segments:
+        if not re.fullmatch(r"[a-z0-9-]+", s["id"]) or not isinstance(s["text"], str) or not s["text"].strip():
+            base.reject("Invalid segment")
+        if base.sha(s["text"].encode()) != s["textSha256"]:
+            base.reject("Segment hash mismatch")
+    full = "\n\n".join(s["text"] for s in segments)
+    if len(full) > 500_000 or base.sha(full.encode()) != c["textSha256"]:
+        base.reject("Document hash mismatch")
 
 
 def schema(case):

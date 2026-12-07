@@ -18,6 +18,12 @@ def export(bundle, references, directory, case_id):
     if case.get("citationPolicy") != "evidence-ids-v1" or not set(case["fields"]) <= FIELDS:
         raise ValueError("Unsupported editorial fields or citation policy")
     combined = next(c["combined"] for c in scored["cases"] if c["id"] == case_id)
+    return report_from_claims(case, combined, scored["planSha256"])
+
+
+def report_from_claims(case, combined, plan_sha, origin="offline-evaluation"):
+    if origin not in ("offline-evaluation", "editorial-extraction"):
+        raise ValueError("Unsupported report origin")
     fields = {}
     for name, field in combined["fields"].items():
         fields[name] = {
@@ -31,9 +37,9 @@ def export(bundle, references, directory, case_id):
             } for c in field["claims"]],
         }
     report = {
-        "schema": VERSION, "caseId": case_id, "origin": "offline-evaluation",
+        "schema": VERSION, "caseId": case["id"], "origin": origin,
         "sourceUrl": case["sourceUrl"], "sourceSha256": case["sourceSha256"],
-        "textSha256": case["textSha256"], "planSha256": scored["planSha256"],
+        "textSha256": case["textSha256"], "planSha256": plan_sha,
         "requestedScope": case["requestedScope"],
         "geographyContext": case.get("geographyContext", {}),
         "segments": case["segments"], "fields": fields,
