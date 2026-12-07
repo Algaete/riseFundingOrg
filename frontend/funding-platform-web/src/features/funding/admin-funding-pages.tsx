@@ -143,7 +143,8 @@ const opportunitySchema = (original?: AdminFundingOpportunityDetail) => z.object
   remoteApplication,
   sourceUrl: requiredHttpUrl,
   lastVerifiedAtUtc: z.string(),
-  funders: z.array(z.object({ funderId: z.string().uuid(), role: z.union([z.literal(1), z.literal(2), z.literal(3)]) })),
+  // SQL Server NEWSEQUENTIALID values are GUIDs, not necessarily RFC UUIDs.
+  funders: z.array(z.object({ funderId: z.guid(), role: z.union([z.literal(1), z.literal(2), z.literal(3)]) })),
   countryIds: z.array(z.number().int().positive()),
   regionIds: z.array(z.number().int().positive()),
   categoryIds: z.array(z.number().int().positive()),
