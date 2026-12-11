@@ -49,7 +49,7 @@ export function registerAiEditorialTests(accessibility: (page: Page) => Promise<
       await panel.evaluate(element => window.scrollTo(0, window.scrollY + element.getBoundingClientRect().top - 90))
       await page.screenshot({ path: info.outputPath(`ai-review-viewport-${width}.png`) })
       await page.getByRole('button', { name: 'Guardar cambios', exact: true }).click()
-      await expect(panel.getByRole('status')).toContainText('Revisión guardada junto a la ficha')
+      await expect(panel.getByRole('status').filter({ hasText: 'Revisión guardada junto a la ficha' })).toBeVisible()
       expect(writes).toBe(1)
       await page.reload()
       await expect(panel.getByLabel('Notas de revisión')).toHaveValue('Revisar la lista externa para Kenia; no acredita elegibilidad de la ONG.')
