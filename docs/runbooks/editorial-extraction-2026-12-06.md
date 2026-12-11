@@ -2,6 +2,8 @@
 
 El operador puede preparar un texto de una fuente nueva, consultar sus campos y exportar un informe para el administrador sin crear respuestas esperadas de evaluación. La herramienta conserva el país de registro de la ONG y el país de ejecución del proyecto por separado. Cada informe requiere contraste con la fuente y decisión editorial antes de modificar o publicar una ficha.
 
+Para partir de una página oficial sin copiar su texto, utilizar el [conector de captura HTML](editorial-source-capture-2026-12-11.md). Archiva la fuente, prepara este mismo protocolo y entrega su informe al flujo de revisión existente; también detecta entradas sin cambios para evitar consultas pagadas repetidas.
+
 ## Preparar la fuente y el presupuesto
 
 Guardar una captura completa y pertinente del texto en UTF-8, sin BOM ni caracteres NUL, con un máximo de 600.000 bytes. Registrar la URL HTTPS oficial y el ámbito exacto de la consulta. La herramienta trabaja con el archivo local: no descarga la URL, no verifica su autenticidad y no resuelve enlaces o listas externas. No incluir datos personales ni secretos en la captura.

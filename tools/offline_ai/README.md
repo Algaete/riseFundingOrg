@@ -4,6 +4,8 @@ La [consulta geográfica por país](../../docs/runbooks/global-geography-evaluat
 
 La [extracción editorial con evidencia por dimensión](../../docs/runbooks/geography-evidence-2026-12-07.md) añade una comprobación conservadora del sujeto de la regla en las citas. Una afirmación sobre proyectos globales no basta para admitir entidades registradas en cualquier país. Las nuevas extracciones usan el protocolo v2; las evaluaciones y rondas anteriores se reproducen con sus políticas e implementaciones originales.
 
+El [conector de captura HTML y revisión editorial](../../docs/runbooks/editorial-source-capture-2026-12-11.md) parte de una URL pública seleccionada por el operador, respeta robots, archiva HTML y texto y prepara el presupuesto de extracción. `editorial_source.py capture` descarga la fuente sin llamar a OpenAI; `verify` es local; `run` requiere la huella del flujo y genera el informe para el administrador. Una recaptura idéntica a una ejecución completada reutiliza su informe con cero llamadas de IA.
+
 Para la prueba posterior con **tres PDF completos (115 páginas)**, el parser real y citas ligadas al texto extraído, consultar [la evaluación de documentos completos](../../docs/runbooks/full-document-evaluation-2026-12-02.md). Esa prueba detecta documentos que necesitan OCR; tampoco ejecuta un modelo ni acredita su precisión.
 
 La siguiente etapa añade [OCR local y revisión visual de los dos PDF escaneados](../../docs/runbooks/local-ocr-evaluation-2026-12-03.md): 22 páginas, correcciones explícitas y exportación bloqueada si quedan páginas retenidas. Las capturas originales se conservan y no se confunde la confianza del OCR con precisión comprobada.
