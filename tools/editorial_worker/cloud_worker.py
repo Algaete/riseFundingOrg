@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+import urllib.error
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'offline_ai'))
 import editorial_source as flow
@@ -152,7 +153,20 @@ class Worker:
             attempt = self.store.read(f'jobs/{job}/artifacts/{attempt_path}', 32000)
             if attempt is None or attempt[0] != (directory / attempt_path).read_bytes():
                 raise ValueError('attempt-not-durable')
-            raw = send(body, key, organization)
+            try:
+                raw = send(body, key, organization)
+            except (OSError, ValueError) as error:
+                # Preserve only bounded transport metadata, never the response body,
+                # exception message, request URL, credentials or arbitrary headers.
+                diagnostic = {'kind': 'http' if isinstance(error, urllib.error.HTTPError) else
+                              'network' if isinstance(error, OSError) else 'protocol'}
+                if isinstance(error, urllib.error.HTTPError):
+                    diagnostic['status'] = error.code
+                    retry = error.headers.get('Retry-After', '') if error.headers else ''
+                    if retry.isascii() and retry.isdigit() and len(retry) <= 5:
+                        diagnostic['retryAfterSeconds'] = min(int(retry), 86400)
+                artifacts.immutable(self.store, f"jobs/{job}/artifacts/round/{request['id']}.transport.json", artifacts.encoded(diagnostic))
+                raise
             # Persist the raw provider response BEFORE parsing and before the next call.
             artifacts.immutable(self.store, f"jobs/{job}/artifacts/round/{request['id']}.response.json", raw)
             return raw
