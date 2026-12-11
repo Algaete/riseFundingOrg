@@ -36,5 +36,21 @@ jobs:
             az bicep install --version v0.46.1
             az bicep build --file infra/main.bicep --stdout > /dev/null
             az bicep build --file infra/modules/pilot-email.bicep --stdout > /dev/null
+            az bicep build --file infra/modules/editorial-capture.bicep --stdout > /dev/null
       - name: Build the non-root API container without publishing it
         run: docker build --file src/FundingPlatform.Api/Dockerfile --tag rise-funding-api:ci .
+      - name: Build the non-root editorial worker with locked dependencies
+        run: docker build --file tools/editorial_worker/Dockerfile --tag rise-funding-editorial:ci .
+      - name: Verify real Blob CAS and queue encoding against loopback Azurite
+        run: |
+          set -euo pipefail
+          docker run --rm --detach --name editorial-azurite --network host \
+            --env AZURITE_ACCOUNTS=editorialtest:c3ludGhldGljLWxvY2FsLXRlc3Qta2V5LW9ubHktMTIzNDU2Nzg5MA== \
+            mcr.microsoft.com/azure-storage/azurite@sha256:647c63a91102a9d8e8000aab803436e1fc85fbb285e7ce830a82ee5d6661cf37 \
+            azurite --blobHost 127.0.0.1 --queueHost 127.0.0.1 --blobPort 11000 --queuePort 11001 --skipApiVersionCheck --silent
+          trap 'docker stop editorial-azurite >/dev/null' EXIT
+          for attempt in {1..20}; do
+            if curl --silent --output /dev/null http://127.0.0.1:11000/; then break; fi
+            sleep 1
+          done
+          docker run --rm --network host --entrypoint python rise-funding-editorial:ci /app/tools/editorial_worker/verify_local_storage.py

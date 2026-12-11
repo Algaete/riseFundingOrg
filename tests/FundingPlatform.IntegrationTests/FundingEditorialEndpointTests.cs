@@ -54,6 +54,7 @@ public sealed partial class FundingEditorialEndpointTests : IClassFixture<ApiFac
                 services.AddSingleton<IFundingTranslationRepository>(translations);
                 services.AddSingleton(new FundingTranslationOptions { Enabled = true });
                 ConfigureTranslationGeneration(services);
+                ConfigureCapture(services);
                 services.AddKeyedSingleton<FunderEditorialService>("funder-workspace", new FunderEditorialService(workspaceFunders));
                 services.AddKeyedSingleton<FundingOpportunityEditorialService>("funder-workspace", new FundingOpportunityEditorialService(workspaceOpportunities, TimeProvider.System));
             }));

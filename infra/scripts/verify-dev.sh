@@ -82,7 +82,11 @@ require_count Microsoft.App/managedEnvironments 1
 require_count Microsoft.Sql/servers 1
 require_count Microsoft.KeyVault/vaults 1
 require_count Microsoft.Storage/storageAccounts 4
-require_count Microsoft.ManagedIdentity/userAssignedIdentities 5
+# The isolated editorial pilot adds exactly one known identity when provisioned.
+editorial_identity_count="$(az resource list --resource-group "$resource_group" \
+  --query "[?type=='Microsoft.ManagedIdentity/userAssignedIdentities' && name=='id-rf-dev-${AZURE_UNIQUE_SUFFIX}-editorial' && tags.purpose=='editorial-html-pilot' && tags.application=='rise-funding-org' && tags.environment=='dev'] | length(@)" --output tsv)"
+[[ "$editorial_identity_count" == 0 || "$editorial_identity_count" == 1 ]] || exit 3
+require_count Microsoft.ManagedIdentity/userAssignedIdentities "$((5 + editorial_identity_count))"
 require_count Microsoft.Web/staticSites 1
 require_count Microsoft.Web/sites 2
 
