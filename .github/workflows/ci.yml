@@ -123,6 +123,7 @@ jobs:
       - name: Public browser and accessibility tests
         env:
           VITE_FUNDING_TRANSLATIONS_ENABLED: 'true'
+          VITE_EDITORIAL_CAPTURE_ENABLED: 'true'
         run: npm run test:e2e:public
 
       - name: Reviewed translations without paid generation

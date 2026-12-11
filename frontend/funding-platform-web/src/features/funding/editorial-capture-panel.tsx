@@ -63,6 +63,7 @@ export function EditorialCapturePanel({ item, sourceUrl, countries, disabled, ha
   if (query.isPending) return <p role="status" className="text-sm">{t('adminFunding.capture.loading')}</p>
   if (query.isError && !data) return <div role="alert" className="space-y-2 text-sm"><p>{t('adminFunding.capture.readError')}</p><Button type="button" variant="outline" onClick={() => void query.refetch()}>{t('adminFunding.capture.refresh')}</Button></div>
   if (!data) return null
+  if (!data.available && !job) return <p className="text-sm text-muted-foreground">{t('adminFunding.capture.disabled')}</p>
   return <section aria-labelledby="capture-title" className="min-w-0 space-y-4 rounded-xl border bg-muted/30 p-4">
     <h3 id="capture-title" className="font-semibold">{t('adminFunding.capture.title')}</h3>
     <p className="text-sm text-muted-foreground">{t('adminFunding.capture.help')}</p>
