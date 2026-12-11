@@ -4,10 +4,14 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import type { AdminFundingOpportunityDetail } from './admin-funding-api'
 import { aiEvidencePath, aiFieldNames, aiReportSchema, parseAiReport, type AiReview, type AiDecision } from './funding-ai-review'
+import { editorialCaptureEnabled } from './editorial-capture-api'
+import { EditorialCapturePanel } from './editorial-capture-panel'
+import type { CatalogOption } from '@/features/organizations/organization-api'
 
-export function FundingAiReviewPanel({ item, sourceUrl, draft, onChange, disabled }: {
+export function FundingAiReviewPanel({ item, sourceUrl, draft, onChange, disabled, countries = [] }: {
   item: AdminFundingOpportunityDetail; sourceUrl: string; draft?: AiReview
   onChange: (review: AiReview | undefined) => void; disabled: boolean
+  countries?: CatalogOption<number>[]
 }) {
   const { t } = useTranslation()
   const [error, setError] = useState(false)
@@ -42,6 +46,7 @@ export function FundingAiReviewPanel({ item, sourceUrl, draft, onChange, disable
     <CardHeader><CardTitle>{t('adminFunding.ai.title')}</CardTitle></CardHeader>
     <CardContent className="min-w-0 space-y-4">
       <p className="text-sm text-muted-foreground">{t('adminFunding.ai.help')}</p>
+      {editorialCaptureEnabled && <EditorialCapturePanel item={item} sourceUrl={sourceUrl} countries={countries} disabled={disabled} hasDraft={!!draft} onChange={onChange} />}
       <label className="block space-y-2 text-sm font-semibold">{t('adminFunding.ai.upload')}
         <input className="block w-full min-w-0 text-sm" type="file" accept=".json,application/json" disabled={disabled || loading} onChange={e => { void load(e.target.files?.[0]); e.target.value = '' }} />
       </label>

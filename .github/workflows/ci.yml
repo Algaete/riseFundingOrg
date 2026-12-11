@@ -130,6 +130,11 @@ jobs:
           VITE_FUNDING_TRANSLATIONS_ENABLED: 'true'
         run: npm run test:e2e -- e2e/translations.spec.ts --workers=1
 
+      - name: Editorial capture approval and report review without paid AI
+        env:
+          VITE_EDITORIAL_CAPTURE_ENABLED: 'true'
+        run: npm run test:e2e -- e2e/editorial-capture.spec.ts --workers=1
+
       - name: Upload the public Playwright report on failure
         if: failure()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

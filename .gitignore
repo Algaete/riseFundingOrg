@@ -81,3 +81,6 @@ temp/
 *.dacpac
 *.mdf
 *.ldf
+
+# Python editorial queue runtime caches
+tools/editorial_worker/__pycache__/

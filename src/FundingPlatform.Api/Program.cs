@@ -259,6 +259,17 @@ builder.Services.AddScoped<IFundingDiscoveryRepository, SqlFundingDiscoveryRepos
 builder.Services.AddScoped<IFundingOpportunityEditorialRepository,
     SqlFundingOpportunityEditorialRepository>();
 builder.Services.AddScoped<FundingOpportunityEditorialService>();
+var editorialCapture = builder.Configuration.GetSection("EditorialCapture").Get<EditorialCaptureOptions>() ?? new();
+if (editorialCapture.Enabled &&
+    (!FundingPlatform.Infrastructure.FundingOpportunities.AzureEditorialCaptureStore.ValidEndpoint(editorialCapture.BlobServiceUri, "blob") ||
+     !FundingPlatform.Infrastructure.FundingOpportunities.AzureEditorialCaptureStore.ValidEndpoint(editorialCapture.QueueServiceUri, "queue") ||
+     !Guid.TryParse(editorialCapture.ManagedIdentityClientId, out _) ||
+     editorialCapture.MaximumRunUsd != 0.10m || editorialCapture.MonthlyBudgetUsd != 1m ||
+     editorialCapture.DailyCaptureLimit is < 1 or > 20 || editorialCapture.ApprovalExpiresAtUtc is null))
+    throw new InvalidOperationException("EditorialCapture configuration is invalid.");
+builder.Services.AddSingleton(editorialCapture);
+builder.Services.AddSingleton<IEditorialCaptureStore, FundingPlatform.Infrastructure.FundingOpportunities.AzureEditorialCaptureStore>();
+builder.Services.AddScoped<EditorialCaptureService>();
 builder.Services.AddScoped<IFundingDuplicateReviewRepository,
     SqlFundingDuplicateReviewRepository>();
 builder.Services.AddScoped<FundingDuplicateReviewService>();
@@ -871,6 +882,7 @@ app.MapInquiryEndpoints();
 app.MapOrganizationFundingOpportunityEndpoints();
 app.MapFunderEndpoints();
 app.MapAdminFundingEditorialEndpoints();
+app.MapEditorialCaptureEndpoints();
 app.MapFunderWorkspaceEndpoints();
 app.MapProfessionalProfileEndpoints();
 app.MapConsortiumEndpoints();

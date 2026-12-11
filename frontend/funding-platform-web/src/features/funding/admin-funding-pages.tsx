@@ -707,7 +707,7 @@ function AdminOpportunityForm({
 
   return (
     <form className="space-y-5" noValidate onSubmit={form.handleSubmit(submit, reportInvalidSubmission)} ref={formElement}>
-      {item && !editorialScope.owner && <FundingAiReviewPanel key={item.opportunityId} item={item} sourceUrl={form.watch('sourceUrl').trim()} draft={aiReview} onChange={setAiReview} disabled={locked || save.isPending} />}
+      {item && !editorialScope.owner && <FundingAiReviewPanel key={item.opportunityId} item={item} sourceUrl={form.watch('sourceUrl').trim()} draft={aiReview} onChange={setAiReview} disabled={locked || save.isPending} countries={catalogs.data.countries} />}
       <fieldset className="min-w-0 space-y-5 disabled:opacity-65" disabled={locked || save.isPending}>
         <FundingCoverPicker value={form.watch('coverKey')} onChange={key => form.setValue('coverKey', key, { shouldDirty: true, shouldValidate: true })}
           error={form.formState.errors.coverKey?.message ? editorialFieldMessage(form.formState.errors.coverKey.message) : undefined} />

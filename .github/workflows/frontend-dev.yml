@@ -15,6 +15,11 @@ on:
         description: Approved 40-character main commit to build and publish
         required: true
         type: string
+      editorial_capture:
+        description: Enable the bounded editorial capture UI (API and queue worker must already be configured)
+        required: true
+        type: boolean
+        default: false
       editorial_translations:
         description: Enable reviewed ES/EN content (API editorial flag must already be enabled; does not activate paid AI)
         required: true
@@ -78,6 +83,7 @@ jobs:
           AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
           AZURE_UNIQUE_SUFFIX: ${{ vars.AZURE_UNIQUE_SUFFIX }}
           EDITORIAL_TRANSLATIONS: ${{ inputs.editorial_translations && 'true' || 'false' }}
+          EDITORIAL_CAPTURE: ${{ inputs.editorial_capture && 'true' || 'false' }}
         with:
           azcliversion: 2.88.0
           inlineScript: |
@@ -134,6 +140,14 @@ jobs:
               }
             fi
 
+            if [[ "$EDITORIAL_CAPTURE" == 'true' ]]; then
+              jq -e 'any(.properties.template.containers[0].env[];
+                .name == "EditorialCapture__Enabled" and .value == "true")' <<<"$api" >/dev/null || {
+                echo 'Configure the editorial capture API and worker before publishing its UI.' >&2
+                exit 1
+              }
+            fi
+
             api_min_replicas="$(jq -er '.properties.template.scale.minReplicas' <<<"$api")"
             printf 'frontend_origin=%s\n' "$frontend_origin" >> "$GITHUB_OUTPUT"
             printf 'api_base_url=%s\n' "$api_base_url" >> "$GITHUB_OUTPUT"
@@ -174,6 +188,7 @@ jobs:
           VITE_API_BASE_URL: ${{ needs.resolve_targets.outputs.api_base_url }}
           VITE_EXTERNAL_AUTH_BASE_URL: ${{ needs.resolve_targets.outputs.api_base_url }}
           VITE_FUNDING_TRANSLATIONS_ENABLED: ${{ inputs.editorial_translations && 'true' || 'false' }}
+          VITE_EDITORIAL_CAPTURE_ENABLED: ${{ inputs.editorial_capture && 'true' || 'false' }}
         run: npm run build
 
       - name: Add immutable deployment metadata

@@ -2,6 +2,53 @@ import type { adminFundingEs } from './es'
 import type { TranslationShape } from '@/i18n/resource-types'
 
 export const adminFundingEn = {
+  capture: {
+  "loading": "Loading the source capture…",
+  "title": "Capture official source",
+  "help": "Retrieve the text from the page saved in this record and review it before requesting AI analysis. Use official sources that permit automated access.",
+  "readError": "The capture could not be loaded. You can refresh its status.",
+  "disabled": "Automatic capture is unavailable or the pilot approval has expired. You can still upload reviewed reports.",
+  "saveSource": "Save the new source URL before capturing it.",
+  "scope": "Grant or application period to review",
+  "applicant": "Organization registration country",
+  "project": "Project location country",
+  "noCountry": "Do not query this dimension",
+  "start": "Capture page, no AI charge",
+  "preview": "View captured text",
+  "budget": "Review the text before continuing. Analysis cap: {{maximum}}; monthly pilot budget: {{monthly}}. Each attempt reserves its cap, including failed attempts.",
+  "approve": "Approve AI analysis · up to {{maximum}}",
+  "stale": "The record or its source changed. Keep this capture as background information and start a new one to continue.",
+  "reused": "The source and query did not change. The previous report was reused with no new AI calls.",
+  "existingDraft": "You already have a review in progress. Save or discard it before using this report.",
+  "useReport": "Use report in the review",
+  "reviewOnly": "The report starts an unsaved review. It does not fill record fields or publish the opportunity.",
+  "refresh": "Refresh status",
+  "redispatch": "Redispatch pending request",
+  "close": "Discard this capture",
+  "closeStalled": "Close stalled attempt",
+  "status": {
+    "captureQueued": "Capture queued",
+    "captureProcessing": "Reading the official source…",
+    "ready": "Text ready for review",
+    "aiQueued": "AI analysis queued",
+    "aiProcessing": "Analyzing the text…",
+    "completed": "Report ready for review",
+    "failed": "Capture stopped",
+    "uncertain": "AI attempt without a confirmed result",
+    "cancelled": "Capture discarded"
+  },
+  "errors": {
+    "generic": "The operation could not be completed. Refresh its status before trying again.",
+    "capture-stale": "The record or its source changed. Keep this capture as background information and start a new one to continue.",
+    "capture-daily-limit": "The daily capture limit was reached. Try again on another day.",
+    "capture-monthly-limit": "The monthly pilot budget was reached. No new AI calls were made.",
+    "capture-disabled": "Automatic capture is unavailable or the pilot approval has expired. You can still upload reviewed reports.",
+    "capture-already-active": "This record already has an active capture. Refresh its status or discard it when available.",
+    "capture-plan-changed": "The text or plan changed. Prepare a new capture before analyzing it.",
+    "capture-paid-attempt-uncertain": "The result of this attempt could not be confirmed. Its budget reservation is retained and it will not retry automatically.",
+    "capture-stopped": "The source could not be read or verified. Check the page, access permissions and requested scope."
+  }
+},
   ai: {
   "extractionAdvisory": "Extraction report requested by an editor. Citations match the attached text, but authenticity, freshness and interpretation need review. It does not confirm eligibility or publish the record.",
   "title": "AI-assisted review",
