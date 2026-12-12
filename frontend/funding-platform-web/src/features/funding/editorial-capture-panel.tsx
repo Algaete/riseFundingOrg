@@ -92,7 +92,7 @@ export function EditorialCapturePanel({ item, sourceUrl, countries, disabled, ha
       {job.reused && <p className="text-sm">{t('adminFunding.capture.reused')}</p>}
       {job.errorCode && <p role="alert" className="text-sm">{t(`adminFunding.capture.errors.${errorCode(job.errorCode)}`)}</p>}
       {data.sourceText && <details className="text-sm"><summary className="cursor-pointer font-medium">{t('adminFunding.capture.preview')}</summary>
-        <pre className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-lg border bg-background p-3 font-sans [overflow-wrap:anywhere]">{data.sourceText}</pre>
+        <pre tabIndex={0} role="region" aria-label={t('adminFunding.capture.preview')} className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-lg border bg-background p-3 font-sans [overflow-wrap:anywhere] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{data.sourceText}</pre>
       </details>}
       {job.status === 'ready' && <>
         <p className="text-sm">{t('adminFunding.capture.budget', { maximum: dollars(data.maximumRunUsd), monthly: dollars(data.monthlyBudgetUsd) })}</p>
