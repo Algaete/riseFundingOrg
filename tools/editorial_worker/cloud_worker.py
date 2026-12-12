@@ -135,24 +135,37 @@ class Worker:
     def durable_provider(self, state, directory, plan):
         save, send = flow.base.save, flow.base.send_request
         job = state['jobId']
+        attempts = {f"round/{request['id']}.attempt.json": request for request in plan['jobs']}
+        pending_request = None
 
         def durable_save(path, value):
+            nonlocal pending_request
             save(path, value)
             relative = path.relative_to(directory).as_posix()
             if not artifacts.allowed_path(relative):
                 raise ValueError('invalid-artifact-path')
             artifacts.immutable(self.store, f'jobs/{job}/artifacts/{relative}', path.read_bytes())
+            if relative in attempts:
+                if pending_request is not None:
+                    raise ValueError('previous-attempt-not-consumed')
+                pending_request = attempts[relative]
 
         def durable_send(body, key, organization):
+            nonlocal pending_request
             current, _ = self.state(job)
             if not current or current.get('status') != 'aiProcessing' or current.get('workflowSha256') != state['workflowSha256']:
                 raise ValueError('capture-state-changed')
             self.approved(current, paid=True)
-            request = next(x for x in plan['jobs'] if x['requestSha256'] == artifacts.sha(body))
+            # Two readings can have identical bodies. Bind each response to the
+            # durable attempt just written, never to the first matching hash.
+            request = pending_request
+            if request is None or request['requestSha256'] != artifacts.sha(body):
+                raise ValueError('request-does-not-match-pending-attempt')
             attempt_path = f"round/{request['id']}.attempt.json"
             attempt = self.store.read(f'jobs/{job}/artifacts/{attempt_path}', 32000)
             if attempt is None or attempt[0] != (directory / attempt_path).read_bytes():
                 raise ValueError('attempt-not-durable')
+            pending_request = None
             try:
                 raw = send(body, key, organization)
             except (OSError, ValueError) as error:
