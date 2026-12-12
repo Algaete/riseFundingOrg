@@ -24,7 +24,7 @@ for (const width of [320, 1280]) {
     await page.route(path, route => {
       if (route.request().method() === 'GET') return route.fulfill({ json: {
         available: true, maximumRunUsd: 0.1, monthlyBudgetUsd: 1, job, stale, canCloseStalled: false,
-        sourceText: job ? 'Synthetic source text. <script>window.captureXss=true</script> Review this grant.' : null,
+        sourceText: job ? 'Synthetic source text. <script>window.captureXss=true</script> Review this grant.' + '\nLong source paragraph for keyboard reading.\n'.repeat(40) : null,
         report: completed ? report : null,
       } satisfies CaptureView })
       expect(route.request().method()).toBe('POST')
@@ -59,6 +59,12 @@ for (const width of [320, 1280]) {
     await expect(capture.getByText('Texto listo para revisar', { exact: true })).toBeVisible()
     await capture.getByText('Ver el texto capturado', { exact: true }).click()
     await expect(capture.locator('pre')).toContainText('<script>')
+    await page.keyboard.press('Tab')
+    await expect(capture.locator('pre')).toBeFocused()
+    await page.keyboard.press('End')
+    await expect.poll(() => capture.locator('pre').evaluate(element => element.scrollTop)).toBeGreaterThan(0)
+    await page.keyboard.press('Home')
+    await expect.poll(() => capture.locator('pre').evaluate(element => element.scrollTop)).toBe(0)
     expect(await page.evaluate(() => Object.hasOwn(window, 'captureXss'))).toBe(false)
     expect(approvals).toBe(0)
     await fits(page)

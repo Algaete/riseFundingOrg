@@ -119,6 +119,30 @@ class CloudEditorialTests(unittest.TestCase):
         self.assertEqual(2, self.analyze(job))
         for _ in range(3): self.assertEqual(0, self.analyze(job))
 
+    def test_identical_request_bodies_keep_distinct_provider_responses_under_each_attempt(self):
+        job = self.create(); self.capture(job); self.approve(job)
+        plan, _ = a.read_json(self.store, f'jobs/{job}/artifacts/plan.json')
+        self.assertEqual(plan['jobs'][0]['requestSha256'], plan['jobs'][1]['requestSha256'])
+        responses = [a.encoded(dict(json.loads(self.response()), id='synthetic-response-' + str(i))) for i in range(2)]
+        sent = []
+        def provider(body, *_):
+            attempt = plan['jobs'][len(sent)]
+            self.assertIn(f"jobs/{job}/artifacts/round/{attempt['id']}.attempt.json", self.store.data)
+            if sent:
+                self.assertEqual(responses[0], self.store.data[f"jobs/{job}/artifacts/round/{plan['jobs'][0]['id']}.response.json"][0])
+            sent.append(body)
+            return responses[len(sent)-1]
+        self.assertEqual(2, self.analyze(job, provider))
+        self.assertEqual(sent[0], sent[1])
+        self.assertEqual('completed', self.state(job)['status'])
+        for attempt, raw in zip(plan['jobs'], responses):
+            self.assertEqual(raw, self.store.data[f"jobs/{job}/artifacts/round/{attempt['id']}.response.json"][0])
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)/'replay'
+            a.download_tree(self.store, job, directory, 'result-manifest.json')
+            flow.delivered(directory)
+        self.assertEqual(0, self.analyze(job))
+
     def test_unchanged_source_reuses_completed_primary_without_monthly_reservation(self):
         first = self.create(); self.capture(first); self.approve(first); self.analyze(first)
         second = self.create(previous=first)
