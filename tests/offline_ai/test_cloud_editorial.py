@@ -9,6 +9,7 @@ import tempfile
 import threading
 import unittest
 import uuid
+import urllib.error
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools/editorial_worker'))
@@ -155,6 +156,18 @@ class CloudEditorialTests(unittest.TestCase):
                 if scenario == 'worker': self.change(job, workerSha256='0'*64)
                 self.assertEqual(0, self.analyze(job)); self.assertEqual('failed', self.state(job)['status'])
                 self.assertFalse(any(key.startswith('limits/ai/') for key in self.store.data))
+
+    def test_http_failure_records_safe_status_without_secrets_or_automatic_retry(self):
+        job = self.create(); self.capture(job); self.approve(job)
+        def fail(*_):
+            raise urllib.error.HTTPError('https://api.openai.com/v1/responses', 429,
+                'sensitive-provider-message', {'Retry-After': '3', 'Authorization': 'sensitive-token'}, None)
+        self.assertEqual(1, self.analyze(job, fail))
+        self.assertEqual('uncertain', self.state(job)['status'])
+        diagnostics = [json.loads(value[0]) for key, value in self.store.data.items() if key.endswith('.transport.json')]
+        self.assertEqual([{'kind': 'http', 'status': 429, 'retryAfterSeconds': 3}], diagnostics)
+        self.assertNotIn(b'sensitive', b''.join(value[0] for value in self.store.data.values()))
+        self.assertEqual(0, self.analyze(job, fail))
 
     def test_monthly_budget_is_atomic_across_jobs_and_retains_all_reservations(self):
         results = []

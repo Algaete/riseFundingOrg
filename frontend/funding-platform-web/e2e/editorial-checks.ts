@@ -20,6 +20,7 @@ export async function mockEditorial(page: Page, status: PublicationStatus = 0) {
     ['admin/funders/' + funder.funderId, funder],
     ['admin/funders?*', { items: [funder], totalCount: 41, page: 1, pageSize: 20 }],
     ['admin/funding-opportunities/' + item.opportunityId, item],
+    ['admin/funding-opportunities/' + item.opportunityId + '/source-capture', { available: false, maximumRunUsd: 0.1, monthlyBudgetUsd: 1, job: null, stale: false, canCloseStalled: false, sourceText: null, report: null }],
     ['admin/funding-opportunities?*', { items: [item], totalCount: 41, page: 1, pageSize: 20 }],
     ['admin/projects/review-queue?*', { items: [editorialProjectQueueItem], totalCount: 41, page: 1, pageSize: 20 }],
     ['admin/projects/' + editorialProject.projectId, editorialProject],

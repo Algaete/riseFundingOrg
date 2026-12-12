@@ -83,7 +83,7 @@ def main():
         save_parameters()
         common = ['--resource-group', GROUP, '--name', 'editorial-capture-' + args.release_sha[:12],
                   '--template-file', str(ROOT / 'infra/modules/editorial-capture.bicep'), '--parameters', '@' + str(parameters_file.resolve())]
-        changes = az('deployment', 'group', 'what-if', *common)
+        changes = az('deployment', 'group', 'what-if', *common, '--no-pretty-print')
         allowed = {'microsoft.storage/storageaccounts/blobservices/containers', 'microsoft.storage/storageaccounts/queueservices/queues',
                    'microsoft.managedidentity/userassignedidentities', 'microsoft.authorization/roleassignments', 'microsoft.app/jobs'}
         for change in changes.get('changes', []):
