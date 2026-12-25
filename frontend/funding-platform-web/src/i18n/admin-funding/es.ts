@@ -20,6 +20,7 @@ export const adminFundingEs = {
   "useReport": "Usar informe en la revisión",
   "reviewOnly": "El informe prepara una revisión sin guardar. No completa los campos de la ficha ni la publica.",
   "refresh": "Actualizar estado",
+  "pollingPaused": "La actualización automática se pausó tras dos minutos. Usa «Actualizar estado» para consultar el resultado.",
   "redispatch": "Reenviar solicitud pendiente",
   "close": "Descartar esta captura",
   "closeStalled": "Cerrar intento detenido",

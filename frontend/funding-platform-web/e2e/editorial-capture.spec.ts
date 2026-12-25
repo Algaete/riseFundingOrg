@@ -99,3 +99,47 @@ for (const width of [320, 1280]) {
     expect(approvals).toBe(1)
   })
 }
+
+test('pending capture polling pauses and manual refresh remains a single read', async ({ page }) => {
+  const unexpected: string[] = []
+  await page.route('**/api/v1/**', route => { unexpected.push(route.request().url()); return route.abort('blockedbyclient') })
+  await mockEditorial(page, 0)
+  const item = editorialOpportunity({ publicationStatus: 0 })
+  let reads = 0
+  let writes = 0
+  await page.route('**/api/v1/admin/funding-opportunities/' + item.opportunityId + '/source-capture', route => {
+    if (route.request().method() !== 'GET') {
+      writes++
+      return route.abort('blockedbyclient')
+    }
+    reads++
+    return route.fulfill({ json: {
+      available: true, maximumRunUsd: 0.1, monthlyBudgetUsd: 1,
+      stale: false, canCloseStalled: false, sourceText: null, report: null,
+      job: { jobId: 'a4f4157a-b9ac-40e0-9a30-ab9b35d25cd2', opportunityId: item.opportunityId,
+        sourceUrl: item.sourceUrl, baseETag: item.eTag, scope: 'Pending synthetic capture',
+        applicantCountry: null, projectCountry: null, status: 'captureQueued',
+        createdAtUtc: new Date().toISOString(), updatedAtUtc: new Date().toISOString(),
+        workflowSha256: null, reservedUsd: null, costUsdUpperEstimate: null, reused: false, errorCode: null },
+    } satisfies CaptureView })
+  })
+  await page.clock.install()
+  await page.setViewportSize({ width: 320, height: 960 })
+  await page.goto('/admin/funding/' + item.opportunityId)
+  const capture = page.getByRole('region', { name: 'Capturar fuente oficial' })
+  await expect(capture.getByText('Captura en cola', { exact: true })).toBeVisible()
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1_000))
+  await page.clock.runFor(120_000)
+  await expect(capture.getByText(/La actualización automática se pausó/)).toBeVisible()
+  const paused = reads
+  expect(paused).toBeGreaterThan(1)
+  await page.clock.runFor(30 * 60_000)
+  expect(reads).toBe(paused)
+  await capture.getByRole('button', { name: 'Actualizar estado' }).click()
+  await expect.poll(() => reads).toBe(paused + 1)
+  await page.clock.runFor(60_000)
+  expect(reads).toBe(paused + 1)
+  expect(writes).toBe(0)
+  expect(unexpected).toEqual([])
+  await fits(page)
+})

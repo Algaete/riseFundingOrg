@@ -39,6 +39,14 @@ Para detener solicitudes nuevas, deshabilitar `EditorialCapture__Enabled` y reti
 
 ## Validación
 
+La actualización local del 23 de diciembre limita las consultas automáticas del
+panel a dos minutos por fase de captura o análisis. Un cambio de cola a procesamiento,
+de idioma o una lectura manual conserva ese límite. Al agotarse aparece un aviso ES/EN
+y «Actualizar estado» permite una consulta manual. Los errores, la caducidad del piloto
+y los cambios de fuente o versión detienen el seguimiento automático. Una nueva fase
+de análisis autorizada inicia su propia ventana; no se vuelve a enviar la autorización.
+Este ajuste aún no está publicado en Azure. Ver [la validación del 23/12](editorial-acceptance-2026-12-23.md).
+
 Las pruebas unitarias verifican presupuesto concurrente, mensajes duplicados, captura sin IA, aprobación, reutilización, artefactos alterados, fallo de proveedor y persistencia antes de HTTP. Los endpoints se prueban con administrador/MFA, versiones vigentes, reintentos y ausencia de modificaciones a la ficha. `verify_local_storage.py` verifica ETags, escrituras inmutables, cuota y mensajes JSON usando exclusivamente Azurite en localhost con una clave sintética.
 
 La prueba Playwright `editorial-capture.spec.ts` usa API simulada, nunca credenciales ni IA reales. Recorre el flujo a 320 y 1280 píxeles, español/claro e inglés/oscuro, comprueba accesibilidad tras las transiciones, texto escapado, aprobación separada y revisión sin guardar. Los resultados reales de despliegue y aceptación se conservan aparte en `artifacts/admin-source-capture-20261211/`; una prueba local no acredita por sí sola la ejecución en Azure.
