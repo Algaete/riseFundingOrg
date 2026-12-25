@@ -23,6 +23,7 @@ export const adminFundingEn = {
   "useReport": "Use report in the review",
   "reviewOnly": "The report starts an unsaved review. It does not fill record fields or publish the opportunity.",
   "refresh": "Refresh status",
+  "pollingPaused": "Automatic updates paused after two minutes. Use “Refresh status” to check the result.",
   "redispatch": "Redispatch pending request",
   "close": "Discard this capture",
   "closeStalled": "Close stalled attempt",

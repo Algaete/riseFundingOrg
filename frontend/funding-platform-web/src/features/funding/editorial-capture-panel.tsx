@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { ApiError } from '@/api/http-client'
@@ -11,6 +11,7 @@ import { parseAiReport, type AiReview } from './funding-ai-review'
 
 const active: CaptureStatus[] = ['captureQueued', 'captureProcessing', 'ready', 'aiQueued', 'aiProcessing']
 const pending: CaptureStatus[] = ['captureQueued', 'captureProcessing', 'aiQueued', 'aiProcessing']
+const pollingWindowMs = 2 * 60_000
 const knownErrors = ['capture-stale', 'capture-daily-limit', 'capture-monthly-limit', 'capture-disabled', 'capture-already-active', 'capture-plan-changed', 'capture-paid-attempt-uncertain', 'capture-stopped'] as const
 type CaptureError = typeof knownErrors[number] | 'generic'
 const errorCode = (code: string | undefined): CaptureError => knownErrors.find(value => value === code) ?? 'generic'
@@ -25,15 +26,34 @@ export function EditorialCapturePanel({ item, sourceUrl, countries, disabled, ha
   const [applicant, setApplicant] = useState('')
   const [project, setProject] = useState('')
   const [error, setError] = useState<CaptureError | null>(null)
+  const [pollingPaused, setPollingPaused] = useState(false)
   const requestId = useRef<string | null>(null)
   const key = ['editorial-capture', item.opportunityId, item.eTag]
   const query = useQuery({ queryKey: key, queryFn: ({ signal }) => editorialCaptureApi.get(item.opportunityId, signal),
-    retry: false, refetchOnWindowFocus: false,
-    refetchInterval: q => q.state.data?.job && pending.includes(q.state.data.job.status) ? 3000 : false })
+    retry: false, refetchOnWindowFocus: false, refetchOnReconnect: false,
+    refetchIntervalInBackground: false,
+    refetchInterval: q => {
+      const view = q.state.data
+      const current = view?.job
+      return !pollingPaused && q.state.status !== 'error' && view?.available && !view.stale &&
+        current && pending.includes(current.status) && current.baseETag === item.eTag &&
+        current.sourceUrl === sourceUrl ? 3000 : false
+    } })
   const data = query.data
   const job = data?.job
   const sourceChanged = sourceUrl !== item.sourceUrl
   const stale = !!data?.stale || !!job && (job.baseETag !== item.eTag || job.sourceUrl !== sourceUrl)
+  // Queued → processing stays within one window. Approving AI starts a separate
+  // phase; language changes and manual reads never renew a pending phase.
+  const trackingKey = job && pending.includes(job.status)
+    ? `${item.opportunityId}:${job.jobId}:${job.status.startsWith('ai') ? 'ai' : 'capture'}`
+    : null
+  useEffect(() => {
+    setPollingPaused(false)
+    if (!trackingKey) return
+    const timer = window.setTimeout(() => setPollingPaused(true), pollingWindowMs)
+    return () => window.clearTimeout(timer)
+  }, [trackingKey])
   const setFailure = (cause: unknown) => {
     const code = cause instanceof ApiError ? cause.problem.type?.split('/').pop() : undefined
     setError(errorCode(code))
@@ -85,6 +105,8 @@ export function EditorialCapturePanel({ item, sourceUrl, countries, disabled, ha
     </>}
     {job && <div className="space-y-3">
       <p role="status" className="text-sm font-semibold">{t(`adminFunding.capture.status.${job.status}`)}</p>
+      {pollingPaused && pending.includes(job.status) && data.available && !stale &&
+        <p role="status" className="text-sm">{t('adminFunding.capture.pollingPaused')}</p>}
       <p className="text-sm">{job.scope}</p>
       {job.applicantCountry && <p className="text-sm">{t('adminFunding.capture.applicant')}: {job.applicantCountry}</p>}
       {job.projectCountry && <p className="text-sm">{t('adminFunding.capture.project')}: {job.projectCountry}</p>}
