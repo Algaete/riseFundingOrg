@@ -1,3 +1,5 @@
+using FundingPlatform.Application.Authentication;
+
 namespace FundingPlatform.Infrastructure.Identity.Configuration;
 
 public sealed class AuthenticationOptions
@@ -15,6 +17,18 @@ public sealed class AuthenticationOptions
     public SecurityHashOptions SecurityHash { get; set; } = new();
 
     public ExternalAuthenticationOptions External { get; set; } = new();
+
+    public AuthenticationPolicy ToPolicy() => new(
+        SecurityToken.VerificationHours,
+        SecurityToken.PasswordResetMinutes,
+        RefreshToken.LifetimeDays,
+        RefreshToken.RotationGraceSeconds,
+        Mfa.ChallengeMinutes,
+        Mfa.MaxAttempts,
+        Mfa.RecoveryCodeCount,
+        SecurityHash.RecoveryCodePepperVersion,
+        Mfa.AdminSessionMinutes,
+        External.HandoffMinutes);
 
     public static bool IsValid(AuthenticationOptions options)
     {

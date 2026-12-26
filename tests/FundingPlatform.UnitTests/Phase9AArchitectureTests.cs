@@ -18,6 +18,8 @@ public sealed class Phase9AArchitectureTests
             "Matching",
             "ProjectMatchingService.cs");
         var program = Read("src", "FundingPlatform.Api", "Program.cs");
+        Assert.Contains("builder.AddApiRateLimits()", program, StringComparison.Ordinal);
+        var limits = Read("src", "FundingPlatform.Api", "Configuration", "ApiRateLimits.cs");
 
         Assert.Contains(
             "/api/v1/organizations/{organizationId:guid}/projects/{projectId:guid}",
@@ -26,13 +28,12 @@ public sealed class Phase9AArchitectureTests
         Assert.Contains("RequireAuthorization(\"full-session\")", endpoints, StringComparison.Ordinal);
         Assert.Contains("RequireRateLimiting(\"matching-run-create\")", endpoints, StringComparison.Ordinal);
         Assert.Contains("Idempotency-Key", endpoints, StringComparison.Ordinal);
-        Assert.Contains("PermitLimit = 5", program, StringComparison.Ordinal);
-        Assert.Contains("Window = TimeSpan.FromMinutes(10)", program, StringComparison.Ordinal);
+        Assert.Contains("Limit(\"matching-run-create\", 5, TimeSpan.FromMinutes(10))", limits, StringComparison.Ordinal);
         Assert.True(
             program.IndexOf("app.UseAuthorization();", StringComparison.Ordinal) <
             program.IndexOf("app.UseRateLimiter();", StringComparison.Ordinal));
-        Assert.Contains("return $\"user:{userPublicId:D}\"", program, StringComparison.Ordinal);
-        Assert.Contains("return $\"ip:", program, StringComparison.Ordinal);
+        Assert.Contains("return $\"user:{userPublicId:D}\"", limits, StringComparison.Ordinal);
+        Assert.Contains("$\"ip:", limits, StringComparison.Ordinal);
         Assert.Contains("RequestContractVersion", service, StringComparison.Ordinal);
         Assert.DoesNotContain("matchingProfile", service, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("fundingOpportunity", service, StringComparison.OrdinalIgnoreCase);

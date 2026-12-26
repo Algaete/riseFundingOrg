@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using FundingPlatform.Application.Authentication;
 using FundingPlatform.Core.Identity;
 using FundingPlatform.Infrastructure.Identity.Configuration;
 using Microsoft.Extensions.Options;
@@ -8,7 +9,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace FundingPlatform.Infrastructure.Identity.Cryptography;
 
-public sealed class JwtTokenIssuer
+public sealed class JwtTokenIssuer : IAccessTokenIssuer
 {
     private readonly JwtOptions _options;
     private readonly TimeProvider _timeProvider;
@@ -72,8 +73,3 @@ public sealed class JwtTokenIssuer
             jwtId);
     }
 }
-
-public sealed record IssuedAccessToken(
-    string Token,
-    DateTime ExpiresAtUtc,
-    Guid JwtId);

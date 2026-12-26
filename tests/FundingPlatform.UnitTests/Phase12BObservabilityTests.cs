@@ -9,7 +9,9 @@ public sealed class Phase12BObservabilityTests
     {
         var packages = Read("Directory.Packages.props");
         var apiProject = Read("src", "FundingPlatform.Api", "FundingPlatform.Api.csproj");
-        var apiProgram = Read("src", "FundingPlatform.Api", "Program.cs");
+        var startup = Read("src", "FundingPlatform.Api", "Program.cs");
+        Assert.Contains("builder.AddApiTelemetry(azureCredential)", startup, StringComparison.Ordinal);
+        var apiProgram = Read("src", "FundingPlatform.Api", "Configuration", "ApiTelemetry.cs");
         var environment = Read("infra", "modules", "environment.bicep");
         var functionModule = Read("infra", "modules", "flex-function.bicep");
         var environmentRbac = Read("infra", "modules", "environment-rbac.bicep");
@@ -40,11 +42,11 @@ public sealed class Phase12BObservabilityTests
         Assert.Contains("options.TracesPerSecond = 1.0", apiProgram, StringComparison.Ordinal);
         Assert.Contains("options.RecordException = false", apiProgram, StringComparison.Ordinal);
         Assert.Contains("StartsWithSegments(\"/health\")", apiProgram, StringComparison.Ordinal);
-        Assert.Contains("Activity.DefaultIdFormat = ActivityIdFormat.W3C", apiProgram,
+        Assert.Contains("Activity.DefaultIdFormat = ActivityIdFormat.W3C", startup,
             StringComparison.Ordinal);
-        Assert.Contains("Activity.Current?.TraceId.ToString()", apiProgram, StringComparison.Ordinal);
+        Assert.Contains("Activity.Current?.TraceId.ToString()", startup, StringComparison.Ordinal);
         Assert.Contains("new JsonFormatter()", apiProgram, StringComparison.Ordinal);
-        Assert.Contains("builder.Logging.ClearProviders()", apiProgram, StringComparison.Ordinal);
+        Assert.Contains("builder.Logging.ClearProviders()", startup, StringComparison.Ordinal);
         Assert.Contains("writeToProviders: true", apiProgram, StringComparison.Ordinal);
 
         Assert.Contains("DisableLocalAuth: true", environment, StringComparison.Ordinal);

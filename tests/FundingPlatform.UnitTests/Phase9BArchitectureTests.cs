@@ -101,7 +101,7 @@ public sealed class Phase9BArchitectureTests
             contracts,
             "public sealed record CreateSemanticEvaluationRunRequest",
             "public sealed record SemanticEvaluationMetricsResponse");
-        var program = Read("src", "FundingPlatform.Api", "Program.cs");
+        var limits = Read("src", "FundingPlatform.Api", "Configuration", "ApiRateLimits.cs");
 
         Assert.Contains("/api/v1/admin/semantic-evaluation-runs", endpoints,
             StringComparison.Ordinal);
@@ -112,8 +112,7 @@ public sealed class Phase9BArchitectureTests
             StringComparison.Ordinal);
         Assert.Contains("Idempotency-Key", endpoints, StringComparison.Ordinal);
         Assert.Contains("modo sombra", endpoints, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("PermitLimit = 2", program, StringComparison.Ordinal);
-        Assert.Contains("Window = TimeSpan.FromHours(1)", program, StringComparison.Ordinal);
+        Assert.Contains("Limit(\"semantic-evaluation-create\", 2, TimeSpan.FromHours(1))", limits, StringComparison.Ordinal);
         Assert.DoesNotContain("ProviderCode", createContract, StringComparison.Ordinal);
         Assert.DoesNotContain("ModelCode", createContract, StringComparison.Ordinal);
         Assert.DoesNotContain("Canonical", createContract, StringComparison.OrdinalIgnoreCase);
@@ -171,7 +170,7 @@ public sealed class Phase9BArchitectureTests
         var aliases = Read(
             "src", "FundingPlatform.Infrastructure", "Configuration",
             "FundingPlatformConfiguration.cs");
-        var api = Read("src", "FundingPlatform.Api", "Program.cs");
+        var api = Read("src", "FundingPlatform.Api", "Configuration", "MatchingServices.cs");
         var worker = Read("src", "FundingPlatform.Workers", "Program.cs");
         var fake = Read(
             "src", "FundingPlatform.Infrastructure", "Semantics",

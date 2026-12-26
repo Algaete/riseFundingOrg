@@ -7,7 +7,7 @@ using Microsoft.Data.SqlClient;
 
 namespace FundingPlatform.Infrastructure.Identity.Persistence;
 
-public sealed class SqlAuthenticationRepository
+public sealed class SqlAuthenticationRepository : IAuthenticationRepository
 {
     private const string UserColumns = """
         Id, PublicId, Email, NormalizedEmail, DisplayName, PasswordHash,
@@ -779,22 +779,3 @@ public sealed class OperationRecord
 
     public Guid? PublicId { get; set; }
 }
-
-public sealed record SecurityTokenIssueRecord(
-    byte ResultCode,
-    long? UserId,
-    string? Email,
-    string? DisplayName);
-
-public sealed record LoginFailureRecord(
-    int AccessFailedCount,
-    DateTime? LockoutEndUtc);
-
-public sealed record MfaChallengeRecord(
-    long Id,
-    long UserId,
-    int SecurityVersion,
-    DateTime ExpiresAtUtc,
-    short AttemptCount,
-    short MaxAttempts,
-    DateTime? ConsumedAtUtc);

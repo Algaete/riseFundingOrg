@@ -1,4 +1,5 @@
 using System.Globalization;
+using FundingPlatform.Application.Authentication;
 using FundingPlatform.Infrastructure.Identity.Configuration;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Options;
@@ -12,8 +13,6 @@ public sealed class RecentMfaHandler(
     IOptions<AuthenticationOptions> authenticationOptions)
     : AuthorizationHandler<RecentMfaRequirement>
 {
-    private static readonly TimeSpan FutureClockSkew = TimeSpan.FromSeconds(30);
-
     protected override Task HandleRequirementAsync(
         AuthorizationHandlerContext context,
         RecentMfaRequirement requirement)
@@ -40,9 +39,10 @@ public sealed class RecentMfaHandler(
             return Task.CompletedTask;
         }
 
-        var now = timeProvider.GetUtcNow();
-        var maxAge = TimeSpan.FromMinutes(authenticationOptions.Value.Mfa.AdminSessionMinutes);
-        if (authenticationTime <= now.Add(FutureClockSkew) && now - authenticationTime <= maxAge)
+        if (AuthenticationPolicy.IsRecentMfa(
+                authenticationTime.UtcDateTime,
+                timeProvider.GetUtcNow().UtcDateTime,
+                authenticationOptions.Value.Mfa.AdminSessionMinutes))
         {
             context.Succeed(requirement);
         }

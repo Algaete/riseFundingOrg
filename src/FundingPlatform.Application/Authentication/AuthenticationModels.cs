@@ -5,7 +5,19 @@ namespace FundingPlatform.Application.Authentication;
 public sealed record ClientRequestContext(
     string? IpAddress,
     string? UserAgent,
-    string? CorrelationId);
+    string? CorrelationId)
+{
+    public string? NormalizedUserAgent()
+    {
+        if (string.IsNullOrWhiteSpace(UserAgent))
+        {
+            return null;
+        }
+
+        var trimmed = UserAgent.Trim();
+        return trimmed.Length <= 300 ? trimmed : trimmed[..300];
+    }
+}
 
 public sealed record AuthenticatedUser(
     Guid PublicId,

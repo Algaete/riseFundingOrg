@@ -1,11 +1,12 @@
 using System.Security.Cryptography;
 using System.Text;
+using FundingPlatform.Application.Authentication;
 using FundingPlatform.Infrastructure.Identity.Configuration;
 using Microsoft.Extensions.Options;
 
 namespace FundingPlatform.Infrastructure.Identity.Cryptography;
 
-public sealed class SecureTokenGenerator
+public sealed class SecureTokenGenerator : IAuthenticationTokens
 {
     private readonly byte[] _ipHashPepper;
     private readonly byte[] _recoveryCodePepper;
@@ -17,6 +18,10 @@ public sealed class SecureTokenGenerator
         _recoveryCodePepper = Convert.FromBase64String(
             options.Value.SecurityHash.RecoveryCodePepper);
     }
+
+    string IAuthenticationTokens.GenerateOpaqueToken(int byteLength) => GenerateOpaqueToken(byteLength);
+
+    byte[] IAuthenticationTokens.HashOpaqueToken(string token) => HashOpaqueToken(token);
 
     public static string GenerateOpaqueToken(int byteLength = 32)
     {

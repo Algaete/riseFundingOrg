@@ -46,14 +46,14 @@ public sealed class Phase10BArchitectureTests
     public void Api_is_private_no_store_rate_limited_and_has_no_public_connection_route()
     {
         var endpoints = Read("src", "FundingPlatform.Api", "Endpoints", "NetworkingEndpoints.cs");
-        var program = Read("src", "FundingPlatform.Api", "Program.cs");
+        var limits = Read("src", "FundingPlatform.Api", "Configuration", "ApiRateLimits.cs");
         var middleware = Read("src", "FundingPlatform.Api", "Middleware", "SecurityHeadersMiddleware.cs");
 
         Assert.Contains("RequireAuthorization(\"full-session\")", endpoints, StringComparison.Ordinal);
         Assert.Contains("network-connect-write", endpoints, StringComparison.Ordinal);
         Assert.Contains("Idempotency-Key", endpoints, StringComparison.Ordinal);
         Assert.Contains("IfMatch", endpoints, StringComparison.Ordinal);
-        Assert.Contains("PermitLimit = 5", program, StringComparison.Ordinal);
+        Assert.Contains("Limit(\"network-connect-write\", 5, TimeSpan.FromMinutes(10))", limits, StringComparison.Ordinal);
         Assert.Contains("no-store", middleware, StringComparison.Ordinal);
         Assert.DoesNotContain("/api/v1/marketplace/connections", endpoints, StringComparison.Ordinal);
     }
