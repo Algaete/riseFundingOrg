@@ -5,6 +5,11 @@ import { operationsJson, renderOperations } from '@/test/operations-test-harness
 import { operationsIds, operationsOrganization, operationsUser } from '@/test/fixtures/operations-workspace'
 
 describe('I18N05D operational read views', () => {
+  // Keep the first route assertion independent of Vite's cold compilation time.
+  beforeAll(async () => {
+    await Promise.all([import('@/components/app-shell'), import('@/pages/admin-pages')])
+  })
+
   afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals() })
 
   it.each([

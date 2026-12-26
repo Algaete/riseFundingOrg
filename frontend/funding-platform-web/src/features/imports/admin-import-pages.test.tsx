@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router-dom'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { createAppQueryClient } from '@/api/query-client'
 import { App } from '@/App'
@@ -117,6 +117,11 @@ function renderRoute(path: string) {
 }
 
 describe('consola administrativa de importaciones', () => {
+  // Compile the lazy modules outside the first assertion's wait for the rendered route.
+  beforeAll(async () => {
+    await Promise.all([import('@/components/app-shell'), import('./admin-import-pages')])
+  })
+
   beforeEach(() => {
     authenticateAdmin()
     sessionStorage.clear()

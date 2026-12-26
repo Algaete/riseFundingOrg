@@ -4,11 +4,6 @@ import {
 } from '@/features/admin-organizations/admin-organization-pages'
 import { AdminErrorsWorkspacePage } from '@/features/admin-errors/admin-error-pages'
 import {
-  AdminImportRunDetailPage,
-  AdminImportRunsPage,
-  AdminImportSourcesPage,
-} from '@/features/imports/admin-import-pages'
-import {
   AdminSourceDocumentDetailPage,
   AdminSourceDocumentUploadPage,
 } from '@/features/source-documents/source-document-pages'
@@ -18,18 +13,6 @@ import { AdminDashboardWorkspacePage } from '@/features/admin-dashboard/admin-da
 
 export function AdminDashboardPage() {
   return <AdminDashboardWorkspacePage />
-}
-
-export function AdminImportsPage() {
-  return <AdminImportRunsPage />
-}
-
-export function AdminImportDetailPage() {
-  return <AdminImportRunDetailPage />
-}
-
-export function AdminSourcesPage() {
-  return <AdminImportSourcesPage />
 }
 
 export function AdminSourceDocumentUploadRoutePage() {
