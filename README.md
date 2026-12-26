@@ -1341,10 +1341,10 @@ tools/
   FundingPlatform.AdminCli/
 ~~~
 
-Reglas principales:
+Reglas principales
 
-- Los endpoints de Minimal APIs coordinan HTTP.
-- Application concentra los casos de uso y las interfaces de los repositorios. AuthenticationService reside en Infrastructure y usa ASP.NET Core Identity.
+- Los endpoints de Minimal APIs coordinan HTTP. [Program.cs](src/FundingPlatform.Api/Program.cs) carga los [módulos de configuración](src/FundingPlatform.Api/Configuration/).
+- Application concentra los casos de uso y las interfaces de los repositorios. [AuthenticationService](src/FundingPlatform.Application/Authentication/AuthenticationService.cs) aplica las reglas de acceso. [IdentityCredentials](src/FundingPlatform.Infrastructure/Identity/IdentityCredentials.cs) integra ASP.NET Core Identity.
 - Core conserva dominio e interfaces sin dependencias de infraestructura.
 - Infrastructure implementa Dapper y proveedores externos.
 - Contracts contiene contratos públicos, no entidades persistentes.

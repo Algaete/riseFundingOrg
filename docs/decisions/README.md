@@ -12,6 +12,7 @@ se registran por separado.
 - [ADR-010 — Adquisición gobernada en lugar de crawler universal](ADR-010-governed-ingestion.md)
 - [ADR-011 — Separar Funder de FundingSource](ADR-011-funder-vs-source.md)
 - [ADR-012 — Agente semántico acotado y supervisado](ADR-012-bounded-semantic-agent.md)
+- [ADR-013 — Reglas de autenticación en Application](ADR-013-autenticacion.md)
 
 ## Convención
 
