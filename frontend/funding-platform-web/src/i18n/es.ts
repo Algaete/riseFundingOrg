@@ -9,6 +9,7 @@ import { collaborationEs } from './collaboration/es'
 import { validationEs } from './validation/es'
 import { operationsEs } from './operations/es'
 import { adminDashboardEs } from './admin-dashboard/es'
+import { adminGuideEs } from './admin-guide/es'
 import { adminUsersEs } from './admin-users/es'
 import { adminOrganizationsEs } from './admin-organizations/es'
 import { adminIncidentsEs } from './admin-incidents/es'
@@ -55,6 +56,7 @@ export const es = {
     validation: validationEs,
     operations: operationsEs,
     adminDashboard: adminDashboardEs,
+    adminGuide: adminGuideEs,
     adminUsers: adminUsersEs,
     adminOrganizations: adminOrganizationsEs,
     adminIncidents: adminIncidentsEs,

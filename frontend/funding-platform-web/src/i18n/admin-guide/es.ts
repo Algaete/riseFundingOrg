@@ -1,0 +1,62 @@
+export const adminGuideEs = {
+  title: 'Cómo funciona la plataforma',
+  intro: 'Las ONG buscan fondos y dan a conocer sus proyectos. El equipo revisa las publicaciones. Cada financiador decide a quién apoya.',
+  hint: 'Abre un recorrido para ver las decisiones y los accesos del equipo.',
+  expand: 'Mostrar todo',
+  collapse: 'Ocultar detalles',
+  paths: 'Recorridos de la plataforma',
+  support: 'Operación diaria',
+  account: {
+    title: 'Cuenta y ONG',
+    first: 'Crear cuenta', second: 'Confirmar correo', third: 'Registrar ONG', last: 'Revisar perfil',
+    story: 'La persona confirma su correo e inicia sesión. En el primer ingreso indica el nombre público, país y tipo de organización. Puede completar el perfil después.',
+    decision: 'El equipo marca la ONG como verificada, rechazada o pendiente y registra el motivo en privado. Si cambia el perfil, se revisa de nuevo.',
+    note: 'La verificación de la ONG no cambia permisos ni aprueba proyectos. Si falta el correo, revisa la carpeta de spam y solicita otro enlace tras cinco minutos.',
+  },
+  project: {
+    title: 'Proyectos',
+    first: 'Crear borrador', second: 'Pedir revisión', third: 'Revisar contenido', last: 'Publicar o corregir',
+    story: 'La ONG guarda un borrador privado. Cuando está listo, solicita su publicación. El equipo revisa el objetivo, el presupuesto y los datos que se harán públicos.',
+    decision: 'Si se aprueba, el proyecto queda visible. Si necesita cambios, explica el motivo para que la ONG lo corrija y vuelva a enviarlo.',
+    note: 'Publicar un proyecto es gratis. Para solicitar dinero hay que postular al fondo elegido por separado.',
+  },
+  catalog: {
+    title: 'Catálogo',
+    first: 'Identificar fuente', second: 'Preparar ficha', third: 'Revisar bases', last: 'Publicar fondo',
+    story: 'El financiador o el equipo prepara la ficha. También pueden llegar borradores por importación. Comprueba quién ofrece el apoyo y consulta la fuente oficial.',
+    decision: 'Antes de publicar, revisa a quién va dirigido, dónde se ejecuta el proyecto, monto, cierre y enlace. Si falta evidencia, deja la ficha en borrador.',
+    note: 'La IA puede sugerir datos con citas. Una persona decide qué guardar y publicar. Una ficha publicada puede estar cerrada.',
+  },
+  funding: {
+    title: 'Postulaciones',
+    first: 'Buscar fondos', second: 'Comparar requisitos', third: 'Postular al financiador', last: 'Seguir el resultado',
+    story: 'Cualquier visitante puede explorar el catálogo. La ONG puede guardar favoritos y comparar su perfil y proyecto con los requisitos. La compatibilidad es orientativa.',
+    decision: 'La ONG confirma las bases vigentes y postula por el canal oficial del financiador. Aquí puede registrar el estado, los montos y las fechas en su calendario.',
+    note: 'Guardar una postulación en la plataforma no la envía. El financiador evalúa y comunica el resultado.',
+  },
+  network: {
+    title: 'Alianzas',
+    first: 'Explorar perfiles', second: 'Buscar afinidad', third: 'Pedir contacto', last: 'Acordar apoyo',
+    story: 'Las organizaciones pueden mostrar proyectos e historias de impacto. Las historias requieren autorización y, si incluyen experiencias personales, consentimiento.',
+    decision: 'Una ONG puede buscar aliados o profesionales y proponer una colaboración. Las partes deciden si aceptan y qué aportará cada una.',
+    note: 'Una coincidencia no envía invitaciones ni compromete recursos. Un consorcio permite coordinar a las organizaciones que participan.',
+  },
+  plans: {
+    title: 'Planes y cobros',
+    text: 'Registrar la ONG y publicar proyectos es gratis y sin tarjeta. Premium, con catálogo completo y filtros avanzados, está previsto para más adelante. Los servicios se cotizan aparte.',
+  },
+  inquiries: {
+    title: 'Contacto y servicios',
+    text: 'Las consultas son privadas. Revisa la bandeja incluso si no llegó aviso por correo. Marca cada solicitud como nueva, en seguimiento o cerrada.',
+  },
+  incidents: {
+    title: 'Problemas y ayuda',
+    text: 'Si algo falla, identifica en qué paso ocurrió y revisa los errores registrados. Para investigar, pide la hora y la acción realizada. Nunca solicites claves ni códigos.',
+  },
+  links: {
+    users: 'Usuarios', organizations: 'Organizaciones', review: 'Revisar proyectos', projects: 'Proyectos públicos',
+    sources: 'Fuentes', imports: 'Importaciones', funders: 'Financiadores', funds: 'Fondos',
+    open: 'Fondos abiertos para Chile', stories: 'Historias', services: 'Servicios',
+    plans: 'Ver planes', subscriptions: 'Suscripciones', inbox: 'Ver solicitudes', errors: 'Revisar errores',
+  },
+} as const

@@ -117,8 +117,12 @@ describe('RegisterForm', () => {
     firstRender.unmount()
     renderRegisterForm()
 
-    expect(screen.getByText(/El envío ya fue aceptado/)).toBeInTheDocument()
+    expect(screen.getByText(/Abre el enlace y pulsa/)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Crear cuenta' })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Registrarme con otro correo' }))
+    expect(screen.getByLabelText(/^Correo/)).toHaveValue('')
+    expect(screen.getByLabelText(/^Contraseña/)).toHaveValue('')
+    expect(screen.getByRole('button', { name: 'Crear cuenta' })).toBeEnabled()
     expect(register).toHaveBeenCalledTimes(1)
   })
 })

@@ -1,7 +1,7 @@
 import { registerAiEditorialTests } from './ai-editorial-checks'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { registerWorkspaceLanguageTests } from './workspace-checks'
+import { mockWorkspace, registerWorkspaceLanguageTests } from './workspace-checks'
 import { registerProjectEnrichmentTests } from './project-enrichment-checks'
 import { registerProjectMapTests } from './project-map-checks'
 import { registerFunderWorkspaceTests } from './funder-workspace-checks'
@@ -155,6 +155,47 @@ registerUnifiedSearchTests(expectNoSeriousAccessibilityViolations)
 registerWorldCountryTests(expectNoSeriousAccessibilityViolations)
 registerEngagementTests(expectNoSeriousAccessibilityViolations)
 registerOrganizationVerificationTests(expectNoSeriousAccessibilityViolations)
+
+test('La guía de negocio requiere una sesión de administración', async ({ page }) => {
+  await page.goto('/admin/guide')
+  await expect(page).toHaveURL(/\/login$/)
+  await expect(page.getByText('Cómo funciona la plataforma')).toHaveCount(0)
+  await mockWorkspace(page, { empty: true })
+  await page.goto('/admin/guide')
+  await expect(page).toHaveURL(/\/dashboard$/)
+  await expect(page.getByRole('link', { name: 'Guía de negocio' })).toHaveCount(0)
+  await expect(page.getByText('Cómo funciona la plataforma')).toHaveCount(0)
+})
+
+test('El enlace vencido permite pedir otro sin volver a registrar a la persona', async ({ page }) => {
+  let messages = 0
+  await page.route('**/api/v1/auth/verify-email', route => route.fulfill({
+    status: 400, contentType: 'application/problem+json',
+    json: { type: 'https://fundingplatform.local/problems/invalid-security-token', status: 400 },
+  }))
+  await page.route('**/api/v1/auth/resend-verification', route => {
+    expect(route.request().postDataJSON()).toEqual({ email: 'prueba@example.invalid' })
+    messages++
+    return route.fulfill({ status: 202, json: { message: 'Internal response' } })
+  })
+  await page.goto('/verify-email?token=prueba')
+  await page.getByRole('button', { name: 'Verificar mi correo' }).click()
+  await page.getByText('Solicitar otro enlace').click()
+  await expect(page.getByText(/Espera cinco minutos/)).toBeVisible()
+  await page.locator('#resend-email').fill('prueba@example.invalid')
+  expect(messages).toBe(0)
+  await page.getByRole('button', { name: 'Enviar otro enlace' }).click()
+  await expect(page.getByText(/Solicitud recibida/)).toBeVisible()
+  await page.getByRole('combobox', { name: 'Idioma', exact: true }).selectOption('en')
+  await expect(page.getByText(/Request received/)).toBeVisible()
+  await expect(page.getByText('Internal response')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Back to the form' }).click()
+  await expect(page.locator('#resend-email')).toHaveValue('prueba@example.invalid')
+  expect(messages).toBe(1)
+  await page.getByRole('button', { name: 'Send another link' }).click()
+  await expect(page.getByText(/Request received/)).toBeVisible()
+  expect(messages).toBe(2)
+})
 
 for (const width of [1280, 390]) {
   test(`opening a funding detail from a scrolled list starts at the top at ${width}px`, async ({ page }) => {

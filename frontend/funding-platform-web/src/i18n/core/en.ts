@@ -17,6 +17,7 @@ export const coreEn = {
     application: 'Application',
     mobile: 'Mobile navigation',
     overview: 'Overview',
+    businessGuide: 'Business guide',
     opportunities: 'Opportunities',
     availableFunding: 'Available funding',
     projects: 'Projects',

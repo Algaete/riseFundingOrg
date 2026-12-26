@@ -1,5 +1,6 @@
 import {
   Bell,
+  BookOpen,
   Building2,
   CalendarDays,
   CircleUserRound,
@@ -58,6 +59,7 @@ const memberNavigation: NavigationItem[] = [
 
 const adminNavigation: NavigationItem[] = [
   { label: 'overview', to: '/admin', icon: ShieldCheck },
+  { label: 'businessGuide', to: '/admin/guide', icon: BookOpen },
   { label: 'projectReview', to: '/admin/projects', icon: Target },
   { label: 'funds', to: '/admin/funding', icon: WalletCards },
   { label: 'funders', to: '/admin/funders', icon: Building2 },
@@ -191,7 +193,7 @@ export function AppShell({ mode = 'member' }: { mode?: 'member' | 'admin' }) {
         </nav>
 
         {/* Navigation is bilingual; workspace page translations follow in separate blocks. */}
-        <main lang={translatedContent || ['/organization/stories', '/admin/inquiries'].includes(pathname) ? undefined : 'es'} className="mx-auto w-full max-w-7xl p-4 sm:p-6 lg:p-8">
+        <main lang={translatedContent || ['/organization/stories', '/admin/inquiries', '/admin/guide'].includes(pathname) ? undefined : 'es'} className="mx-auto w-full max-w-7xl p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>
       </div>
