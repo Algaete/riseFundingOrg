@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { english, fits } from './workspace-checks'
-import { operationsFixtures, operationsIds, operationsDocument, operationsOrganization } from '../src/test/fixtures/operations-workspace'
+import { operationsFixtures, operationsIds, operationsDocument, operationsOrganization, operationsPdfSource } from '../src/test/fixtures/operations-workspace'
 
 async function mockOperations(page: Page, overrides: Record<string, unknown> = {}) {
   await page.route('**/api/v1/auth/refresh', route => route.fulfill({ json: {
@@ -91,6 +91,11 @@ export function registerOperationalTests(accessibility: (page: Page) => Promise<
         await page.setViewportSize({ width, height: 900 })
         await page.goto(path)
         await expect(page.getByText(ready, { exact: path !== '/admin/subscriptions' }).first()).toBeVisible()
+        if (path === '/admin/imports/upload-document') {
+          // The heading renders before the initial source request finishes.
+          await expect(page.getByRole('combobox', { name: 'Fuente de procedencia' })).toHaveValue(String(operationsPdfSource.id))
+          expect(reads()).toBe(1)
+        }
         const initialUrl = page.url()
         const before = reads()
         await english(page)
