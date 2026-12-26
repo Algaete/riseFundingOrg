@@ -163,6 +163,7 @@ export function LoginForm() {
         {mutation.isPending ? t('auth.actions.signingIn') : t('actions.signIn')}
       </Button>
       </form>
+      {mutation.isError && getAuthErrorKey(mutation.error, 'login') === 'auth.errors.verificationRequired' && <ResendVerification />}
     </div>
   )
 }
@@ -207,6 +208,53 @@ export function ExternalAuthenticationCallback() {
 
 type RegisterValues = z.infer<typeof registerSchema>
 
+function ResendVerification() {
+  const { t } = useTranslation()
+  const locked = useRef(false)
+  const form = useForm<z.infer<typeof emailSchema>>({ resolver: zodResolver(emailSchema), defaultValues: { email: '' } })
+  const resend = useMutation({
+    mutationFn: (email: string) => authApi.resendVerification(email),
+    onError: () => { locked.current = false },
+  })
+  const submit = form.handleSubmit(({ email }) => {
+    if (locked.current) return
+    locked.current = true
+    resend.mutate(email)
+  })
+  function reopenForm() {
+    locked.current = false
+    resend.reset()
+  }
+  return (
+    <details className="rounded-lg border p-3 text-sm">
+      <summary className="cursor-pointer font-medium text-primary">{t('auth.actions.requestVerification')}</summary>
+      <div className="mt-3">
+        {resend.isSuccess ? (
+          <div className="space-y-3">
+            <SuccessMessage message={t('auth.notices.resendAccepted')} />
+            <Button type="button" variant="outline" className="w-full" onClick={reopenForm}>
+              {t('auth.actions.backToResend')}
+            </Button>
+          </div>
+        ) : (
+          <form className="space-y-3" noValidate onSubmit={submit}>
+            <p className="text-muted-foreground" id="resend-help">{t('auth.notices.resendHelp')}</p>
+            <label className="block font-medium" htmlFor="resend-email">{t('auth.fields.email')}</label>
+            <Input id="resend-email" type="email" autoComplete="email" required readOnly={resend.isPending}
+              aria-describedby={form.formState.errors.email ? 'resend-help resend-error' : 'resend-help'}
+              aria-invalid={Boolean(form.formState.errors.email)} {...form.register('email')} />
+            <FieldError id="resend-error" message={form.formState.errors.email?.message} />
+            <RequestError error={resend.error} />
+            <Button className="w-full" type="submit" disabled={resend.isPending}>
+              {resend.isPending ? t('auth.actions.sending') : t('auth.actions.resend')}
+            </Button>
+          </form>
+        )}
+      </div>
+    </details>
+  )
+}
+
 export function RegisterForm() {
   const { t } = useTranslation()
   const [accepted, setAccepted] = useState(hasAcceptedRegistration)
@@ -232,7 +280,20 @@ export function RegisterForm() {
   })
 
   if (accepted) {
-    return <div className="space-y-4"><SuccessMessage message={t('auth.notices.registrationAccepted')} /><p className="text-sm text-muted-foreground">{t('auth.notices.registrationHelp')}</p><Button className="w-full" variant="outline" asChild><Link to="/login">{t('auth.actions.goToSignIn')}</Link></Button></div>
+    function correctEmail() {
+      window.sessionStorage.removeItem(registrationAcceptedKey)
+      form.reset()
+      mutation.reset()
+      submissionLocked.current = false
+      setAccepted(false)
+    }
+    return <div className="space-y-4">
+      <SuccessMessage message={t('auth.notices.registrationAccepted')} />
+      <p className="text-sm text-muted-foreground">{t('auth.notices.registrationHelp')}</p>
+      <Button className="w-full" variant="outline" asChild><Link to="/login">{t('auth.actions.goToSignIn')}</Link></Button>
+      <ResendVerification />
+      <Button className="w-full whitespace-normal" type="button" variant="ghost" onClick={correctEmail}>{t('auth.actions.correctEmail')}</Button>
+    </div>
   }
 
   const submit = form.handleSubmit((values) => {
@@ -272,8 +333,18 @@ export function VerifyEmailForm() {
   const [searchParams] = useSearchParams()
   const token = searchParams.get('token') ?? ''
   const mutation = useMutation({ mutationFn: () => authApi.verifyEmail(token) })
-  if (!token) return <RequestError messageKey="auth.errors.missingVerifyToken" />
-  return <div className="space-y-4">{mutation.data && <SuccessMessage message={t('auth.notices.emailVerified')} />}<RequestError operation="verify" error={mutation.error} /><Button className="w-full" onClick={() => mutation.mutate()} disabled={mutation.isPending || Boolean(mutation.data)}>{mutation.isPending ? t('auth.actions.verifying') : mutation.data ? t('auth.actions.emailVerified') : t('auth.actions.verifyEmail')}</Button>{mutation.data && <Button className="w-full" variant="outline" asChild><Link to="/login">{t('auth.actions.signIn')}</Link></Button>}</div>
+  const invalid = mutation.isError && getAuthErrorKey(mutation.error, 'verify') === 'auth.errors.invalidVerifyToken'
+  return <div className="space-y-4">
+    {!token && <RequestError messageKey="auth.errors.missingVerifyToken" />}
+    {mutation.data && <SuccessMessage message={t('auth.notices.emailVerified')} />}
+    <RequestError operation="verify" error={mutation.error} />
+    {(!token || invalid) ? <ResendVerification /> : (
+      <Button className="w-full" onClick={() => mutation.mutate()} disabled={mutation.isPending || Boolean(mutation.data)}>
+        {mutation.isPending ? t('auth.actions.verifying') : mutation.data ? t('auth.actions.emailVerified') : t('auth.actions.verifyEmail')}
+      </Button>
+    )}
+    {(mutation.data || !token || invalid) && <Button className="w-full" variant="outline" asChild><Link to="/login">{t('auth.actions.signIn')}</Link></Button>}
+  </div>
 }
 
 export function ResetPasswordForm() {
@@ -282,12 +353,21 @@ export function ResetPasswordForm() {
   const token = searchParams.get('token') ?? ''
   const form = useForm<z.infer<typeof resetSchema>>({ resolver: zodResolver(resetSchema), defaultValues: { password: '', confirmPassword: '' } })
   const mutation = useMutation({ mutationFn: ({ password }: z.infer<typeof resetSchema>) => authApi.resetPassword(token, password) })
-  if (!token) return <RequestError messageKey="auth.errors.missingResetToken" />
+  if (mutation.isSuccess) return <div className="space-y-4">
+    <SuccessMessage message={t('auth.notices.passwordUpdated')} />
+    <Button className="w-full" asChild><Link to="/login" replace>{t('auth.actions.goToSignIn')}</Link></Button>
+  </div>
+  if (!token || (mutation.isError && getAuthErrorKey(mutation.error, 'reset') === 'auth.errors.invalidResetToken')) {
+    return <div className="space-y-4">
+      <RequestError messageKey={token ? 'auth.errors.invalidResetToken' : 'auth.errors.missingResetToken'} />
+      <Button className="w-full" asChild><Link to="/forgot-password" replace>{t('auth.actions.forgotPassword')}</Link></Button>
+    </div>
+  }
   return <form className="space-y-4" noValidate onSubmit={form.handleSubmit((values) => mutation.mutate(values))}>
     <div className="space-y-2"><label className="text-sm font-medium" htmlFor="reset-password">{t('auth.fields.newPassword')}</label><Input aria-describedby={form.formState.errors.password ? 'reset-password-error' : undefined} aria-invalid={Boolean(form.formState.errors.password)} id="reset-password" type="password" autoComplete="new-password" {...form.register('password')} /><FieldError id="reset-password-error" message={form.formState.errors.password?.message} /></div>
     <div className="space-y-2"><label className="text-sm font-medium" htmlFor="reset-confirm">{t('auth.fields.confirmPassword')}</label><Input aria-describedby={form.formState.errors.confirmPassword ? 'reset-confirm-error' : undefined} aria-invalid={Boolean(form.formState.errors.confirmPassword)} id="reset-confirm" type="password" autoComplete="new-password" {...form.register('confirmPassword')} /><FieldError id="reset-confirm-error" message={form.formState.errors.confirmPassword?.message} /></div>
-    {mutation.data && <SuccessMessage message={t('auth.notices.passwordUpdated')} />}<RequestError operation="reset" error={mutation.error} />
-    <Button className="w-full" type="submit" disabled={mutation.isPending || Boolean(mutation.data)}>{mutation.isPending ? t('auth.actions.updating') : t('auth.actions.updatePassword')}</Button>
+    <RequestError operation="reset" error={mutation.error} />
+    <Button className="w-full" type="submit" disabled={mutation.isPending}>{mutation.isPending ? t('auth.actions.updating') : t('auth.actions.updatePassword')}</Button>
   </form>
 }
 

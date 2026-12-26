@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   ArrowUpRight,
+  BookOpen,
   Building2,
   CircleAlert,
   FileSearch,
@@ -163,10 +164,13 @@ export function AdminDashboardWorkspacePage() {
         <h1 className="mt-1 text-3xl font-bold">{i18n.t('adminDashboard.title')}</h1>
         <p className="mt-2 max-w-3xl text-muted-foreground">{i18n.t('adminDashboard.intro')}</p>
       </div>
-      <Button disabled={refreshing} onClick={refresh} variant="outline">
-        {refreshing ? <LoaderCircle className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}
-        {i18n.t('operations.refresh')}
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button asChild><Link to="/admin/guide"><BookOpen aria-hidden="true" />{i18n.t('navigation.businessGuide')}</Link></Button>
+        <Button disabled={refreshing} onClick={refresh} variant="outline">
+          {refreshing ? <LoaderCircle className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}
+          {i18n.t('operations.refresh')}
+        </Button>
+      </div>
     </header>
 
     {unavailable > 0 && <SectionError>{unavailable === 1

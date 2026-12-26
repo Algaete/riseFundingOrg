@@ -38,6 +38,38 @@ export function registerOperationalTests(accessibility: (page: Page) => Promise<
     await fits(page)
   }
 
+  for (const width of [320, 1280]) {
+    test(`Guía de negocio en administración a ${width}px`, async ({ page }, testInfo) => {
+      const reads = await mockOperations(page)
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/admin')
+      const main = page.getByRole('main')
+      await expect(main.getByText('Grants.gov Ñandú').first()).toBeVisible()
+      await main.getByRole('link', { name: 'Guía de negocio' }).click()
+      await expect(page).toHaveURL(/\/admin\/guide$/)
+      const before = reads()
+      const account = main.getByRole('button', { name: /Cuenta y ONG/ })
+      await expect(account).toHaveAttribute('aria-expanded', 'false')
+      await expect(page.getByRole('link', { name: 'Guía de negocio', exact: true })).toHaveAttribute('aria-current', 'page')
+      await page.screenshot({ path: testInfo.outputPath(`guide-${width}.png`), fullPage: true })
+      await account.press('Enter')
+      await expect(main.getByText(/La verificación de la ONG no cambia permisos/)).toBeVisible()
+      await expect(main.getByRole('link', { name: 'Organizaciones' })).toHaveAttribute('href', '/admin/organizations')
+      await page.screenshot({ path: testInfo.outputPath(`guide-account-${width}.png`), fullPage: true })
+      await main.getByRole('button', { name: 'Mostrar todo' }).click()
+      await expect(main.getByText(/Guardar una postulación/)).toBeVisible()
+      await expect(main.getByRole('link', { name: 'Fondos abiertos para Chile' })).toHaveAttribute('href', '/funding/explore?countryId=152&onlyOpen=true')
+      await fits(page)
+      await english(page)
+      await expect(main.getByText(/Verification does not change permissions/)).toBeVisible()
+      await expect(main.getByRole('link', { name: 'Review projects' })).toHaveAttribute('href', '/admin/projects')
+      await bothThemes(page)
+      await main.getByRole('button', { name: 'Hide details' }).click()
+      await expect(main.getByText(/Verification does not change permissions/)).toBeHidden()
+      expect(reads()).toBe(before)
+    })
+  }
+
   const views = [
     ['/admin', 'Control panel', 'Grants.gov Ñandú'],
     ['/admin/users?q=original&status=1&role=Admin&page=2', 'Users', 'operator@example.invalid'],

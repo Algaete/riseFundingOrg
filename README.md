@@ -1,5 +1,7 @@
 # FundingPlatform
 
+**Para corregir un error**, abre la [guía de mantenimiento](docs/runbooks/corregir-errores.md). Incluye el recorrido de cada pantalla hasta SQL o correo, los archivos implicados y las pruebas por área.
+
 FundingPlatform es una plataforma SaaS para que ONG estructuren proyectos, descubran financiamiento,
 encuentren partners y prioricen oportunidades mediante matching explicable. El producto parte en
 Chile y español, con diseño para Latinoamérica, internacionalización e inteligencia de fundraising.
@@ -7,7 +9,9 @@ Chile y español, con diseño para Latinoamérica, internacionalización e intel
 La [extracción editorial de fuentes nuevas](docs/runbooks/editorial-extraction-2026-12-06.md) permite preparar consultas de IA acotadas y llevar sus citas y resultados al administrador para revisión humana.
 El [primer ensayo con una fuente nueva e IA real](docs/runbooks/editorial-live-source-2026-12-07.md) registra resultados, costo y límites encontrados en la interpretación geográfica.
 
-## Estado del proyecto
+## Historial de implementación
+
+Los estados de despliegue de esta sección describen entregas anteriores. Consulta el historial de GitHub Actions y la revisión activa en Azure para saber qué versión está en línea.
 
 El repositorio completó la **implementación local de FASE 11**: catálogo de planes, entitlements por
 organización, checkout/webhooks/reconciliación de Mercado Pago exclusivamente sandbox, pantalla de
@@ -189,7 +193,7 @@ integración, lint frontend, 30 archivos/119 pruebas Vitest y build de producci�
 afirmaciones de “sin validación DB” incluidas más abajo se conservan como snapshots históricos de los
 cierres locales del 2026-08-24/25.
 
-### Estado actual de Azure dev — 2026-08-29
+### Estado de Azure dev al 2026-08-29
 
 La base `risefunding-dev` registra `001`→`029`. La aplicación de `029` completó sus siete lotes;
 los 29 smokes SQL pasaron con rollback, Full-Text alcanzó estado listo y el reapply posterior informó
@@ -1301,22 +1305,18 @@ migraciones 002/003/004 de FASE 3.
 
 ## Arquitectura
 
-La solución es un monolito modular con tres procesos backend desplegables:
+La solución organiza el backend en una API y dos procesos de trabajo. Las flechas de este esquema indican dependencias de proyecto. Consulta también el [recorrido de una solicitud](docs/runbooks/corregir-errores.md#cómo-seguir-una-solicitud).
 
 ~~~text
-React SPA
-   |
-ASP.NET Core API
-   |
-Application -> Core
-   |
-Infrastructure -> Azure SQL / Blob / IA / email / pagos
-
-FundingPlatform.Workers -> Application + Infrastructure
-FundingPlatform.ExtractionWorkers -> Application + Infrastructure (superficie mínima)
+Api -> Application + Contracts + Infrastructure + ImageProcessing
+Application -> Core + Contracts
+Infrastructure -> Application + Core
+ImageProcessing -> Application + Core
+FundingPlatform.Workers -> Application + Infrastructure + ImageProcessing
+FundingPlatform.ExtractionWorkers -> Application + Infrastructure
 ~~~
 
-Proyectos previstos:
+Proyectos principales
 
 ~~~text
 src/
@@ -1324,6 +1324,7 @@ src/
   FundingPlatform.Application/
   FundingPlatform.Core/
   FundingPlatform.Infrastructure/
+  FundingPlatform.ImageProcessing/
   FundingPlatform.Workers/
   FundingPlatform.ExtractionWorkers/
   FundingPlatform.Contracts/
@@ -1342,8 +1343,8 @@ tools/
 
 Reglas principales:
 
-- Controllers coordinan HTTP; no contienen SQL ni reglas de negocio.
-- Application implementa casos de uso.
+- Los endpoints de Minimal APIs coordinan HTTP.
+- Application concentra los casos de uso y las interfaces de los repositorios. AuthenticationService reside en Infrastructure y usa ASP.NET Core Identity.
 - Core conserva dominio e interfaces sin dependencias de infraestructura.
 - Infrastructure implementa Dapper y proveedores externos.
 - Contracts contiene contratos públicos, no entidades persistentes.

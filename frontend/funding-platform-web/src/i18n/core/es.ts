@@ -17,6 +17,7 @@ export const coreEs = {
     application: 'Aplicación',
     mobile: 'Navegación móvil',
     overview: 'Resumen',
+    businessGuide: 'Guía de negocio',
     opportunities: 'Oportunidades',
     availableFunding: 'Concursos disponibles',
     projects: 'Proyectos',

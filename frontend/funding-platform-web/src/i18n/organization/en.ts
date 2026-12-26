@@ -11,7 +11,7 @@ export const organizationEn = {
   "saveFailure": "We could not save. Check your connection and try again.",
   "validationSummary": "We could not save. Check the following:",
   "loading": "Loading organization profile…",
-  "onboardingStep": "Onboarding · First step",
+  "onboardingStep": "Nonprofit registration · First step",
   "createTitle": "Create your organization’s workspace",
   "createHelp": "This workspace securely separates your organization’s data, members and future recommendations.",
   "essentials": "Essential information",

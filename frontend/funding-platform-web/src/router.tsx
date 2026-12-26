@@ -46,6 +46,7 @@ const NetworkPage = localizedLazy(() => import('@/features/network/network-pages
 const SubscriptionPage = localizedLazy(() => import('@/pages/app-pages').then((module) => ({ default: module.SubscriptionPage })), ["billing","tracking","workspaceFeedback","validation"])
 
 const AdminDashboardPage = localizedLazy(() => import('@/pages/admin-pages').then((module) => ({ default: module.AdminDashboardPage })), ["adminDashboard","operations","operationalLabels","validation","editorial","editorialValidation","workspaceFeedback","adminProjects","adminFunders","adminIncidents"])
+const BusinessGuidePage = localizedLazy(() => import('@/features/admin-dashboard/business-guide-page'), ['adminGuide'])
 const AdminProjectReviewPage = localizedLazy(() => import('@/features/projects/project-publication-pages').then((module) => ({ default: module.AdminProjectReviewPage })), ["adminProjects","projects","projectAssets","editorial","editorialValidation","catalogs","workspaceFeedback","validation","adminFunding"])
 const AdminProjectReviewDetailPage = localizedLazy(() => import('@/features/projects/project-publication-pages').then((module) => ({ default: module.AdminProjectReviewDetailPage })), ["adminProjects","projects","projectAssets","editorial","editorialValidation","catalogs","workspaceFeedback","validation","adminFunding"])
 const AdminErrorsPage = localizedLazy(() => import('@/pages/admin-pages').then((module) => ({ default: module.AdminErrorsPage })), ["adminIncidents","operations","operationalLabels","validation","editorial","editorialValidation","workspaceFeedback"])
@@ -164,6 +165,7 @@ export const appRoutes: RouteObject[] = [
     element: <ProtectedRoute requireAdmin><AppShell mode="admin" /></ProtectedRoute>,
     children: [
       { path: '/admin', element: <AdminDashboardPage /> },
+      { path: '/admin/guide', element: <BusinessGuidePage /> },
       { path: '/admin/inquiries', element: <AdminInquiriesPage /> },
       { path: '/admin/projects', element: <AdminProjectReviewPage /> },
       { path: '/admin/projects/:projectId', element: <AdminProjectReviewDetailPage /> },

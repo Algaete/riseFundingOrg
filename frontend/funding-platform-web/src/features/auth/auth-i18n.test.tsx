@@ -122,6 +122,7 @@ describe('authentication language changes', () => {
     fireEvent.change(screen.getByLabelText('Correo'), { target: { value: 'synthetic@example.test' } })
     await userEvent.click(screen.getByRole('button', { name: 'Enviar enlace' }))
     expect(await screen.findByRole('status')).toHaveTextContent('Si la cuenta existe')
+    expect(screen.getByRole('status')).toHaveTextContent('Spam o Correo no deseado')
     await english()
     expect(screen.getByRole('status')).toHaveTextContent('If the account exists, you will receive instructions to reset your password.')
     expect(screen.getByRole('button', { name: 'Link sent' })).toBeDisabled()
@@ -155,6 +156,17 @@ describe('authentication language changes', () => {
     expect(verify).toHaveBeenCalledExactlyOnceWith('synthetic-token')
   })
 
+  it('offers a fresh recovery link when the previous one has expired', async () => {
+    const reset = vi.spyOn(authApi, 'resetPassword').mockRejectedValue(apiError('invalid-security-token', 400))
+    renderForm(<ResetPasswordForm />, '/reset-password?token=expired')
+    fireEvent.change(screen.getByLabelText('Nueva contraseña'), { target: { value: 'Synthetic-test-only' } })
+    fireEvent.change(screen.getByLabelText('Confirmar contraseña'), { target: { value: 'Synthetic-test-only' } })
+    await userEvent.click(screen.getByRole('button', { name: 'Actualizar contraseña' }))
+    expect(await screen.findByRole('link', { name: 'Recuperar contraseña' })).toHaveAttribute('href', '/forgot-password')
+    expect(screen.queryByLabelText('Nueva contraseña')).not.toBeInTheDocument()
+    expect(reset).toHaveBeenCalledTimes(1)
+  })
+
   it('translates password reset success without changing the payload', async () => {
     const reset = vi.spyOn(authApi, 'resetPassword').mockResolvedValue({ message: 'Raw server acceptance' })
     await english()
@@ -163,8 +175,11 @@ describe('authentication language changes', () => {
     fireEvent.change(screen.getByLabelText('Confirm password'), { target: { value: 'Synthetic-test-only' } })
     await userEvent.click(screen.getByRole('button', { name: 'Update password' }))
     expect(await screen.findByRole('status')).toHaveTextContent('Your password has been updated.')
+    expect(screen.getByRole('link', { name: 'Go to sign in' })).toHaveAttribute('href', '/login')
+    expect(screen.queryByLabelText('New password')).not.toBeInTheDocument()
     await spanish()
     expect(screen.getByRole('status')).toHaveTextContent('La contraseña fue actualizada.')
+    expect(screen.getByRole('link', { name: 'Ir a iniciar sesión' })).toHaveAttribute('href', '/login')
     expect(reset).toHaveBeenCalledExactlyOnceWith('synthetic-token', 'Synthetic-test-only')
   })
 
